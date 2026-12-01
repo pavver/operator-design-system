@@ -2,8 +2,6 @@
 
 Interactive list row that reveals contextual left and right actions on swipe.
 
-Status: **draft** on web.
-
 ## Use
 
 Use SwipeItem inside lists to provide rapid inline actions such as archiving, marking as read, or deleting.

@@ -3,8 +3,6 @@
 Responsive frame for embedding external video streams and players.
 It preserves aspect ratio across varying screen viewports.
 
-Status: **draft** on web.
-
 ## Use
 
 Use `Video` for embedding video feeds, training material, tutorials, or surveillance camera monitors.

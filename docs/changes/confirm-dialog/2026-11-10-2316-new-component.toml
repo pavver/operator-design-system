@@ -1,0 +1,9 @@
+date = "2026-11-10T23:16:32+02:00"
+status = "approved"
+kind = "new"
+
+[en]
+summary = "New component: modal confirmation for an important or destructive action that runs asynchronously inside the dialog."
+
+[uk]
+summary = "Новий компонент: модальне підтвердження важливої або деструктивної дії, яка виконується асинхронно всередині діалогу."

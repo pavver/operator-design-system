@@ -3,8 +3,6 @@
 Form validation container through registered FormField boundaries.
 Groups fields, coordinates validation on submit or blur, focuses the first invalid field, and manages reset cycles.
 
-Status: **draft** on web.
-
 ## Use
 
 * Submitting user input with coordinated multi-field validation.

@@ -4,8 +4,6 @@ Discrete rating with pointer preview and roving keyboard focus.
 Enables quick visual selection of a discrete numeric score.
 Sitting directly on the page surface as an inline control without its own background or frame.
 
-Status: **draft** on web.
-
 ## Use
 
 * Gathering user feedback, reviews, or priority scores.

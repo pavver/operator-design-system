@@ -160,11 +160,10 @@ pub fn TopBar(dark: RwSignal<bool>, menu_open: RwSignal<bool>) -> impl IntoView 
 
 #[component]
 pub fn ChangeMarker(doc: &'static docs::Doc) -> impl IntoView {
-    if doc.status == Some("draft") {
-        view! { <span class="docs-nav-draft">{t("draft")}</span> }.into_any()
-    } else if doc.status == Some("reviewed") && doc.draft_changes() > 0 {
-        view! { <span class="docs-change-marker" title=t("has unreviewed changes") role="img" aria-label=t("has unreviewed changes")>"●"</span> }.into_any()
-    } else {
-        ().into_any()
+    // A reviewed component has no status and shows no marker.
+    match doc.status {
+        Some("draft") => view! { <span class="docs-nav-draft">{t("draft")}</span> }.into_any(),
+        Some("changes") => view! { <span class="docs-nav-draft" title=t("has unreviewed changes")>{t("changes")}</span> }.into_any(),
+        _ => ().into_any(),
     }
 }

@@ -3,8 +3,6 @@
 Container that preserves a specific aspect ratio regardless of container resizing.
 It fits video embeds, map previews, and photographic banners.
 
-Status: **draft** on web.
-
 ## Use
 
 Use `AspectRatio` whenever content must maintain proportional width-to-height dimensions (such as 16:9, 4:3, or 1:1) within flexible grid or flex containers.

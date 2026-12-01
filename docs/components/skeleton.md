@@ -2,8 +2,6 @@
 
 Placeholder shapes that hold the layout while content loads.
 
-Status: **reviewed** on web.
-
 ## Use
 
 * Lists, cards, and details whose shape is known before the data arrives.

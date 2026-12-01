@@ -5,8 +5,6 @@ It is compatible with custom emoji packs, sticker sets, and animated clips (incl
 
 It ships in the media extension: the `media-keyboard` feature is in the `media` and `extensions` groups, not in `full`.
 
-Status: **draft** on web.
-
 ## Use
 
 Use `MediaKeyboard` in chat inputs, instant messaging layouts, and comment composers.

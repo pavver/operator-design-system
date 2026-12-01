@@ -2,8 +2,6 @@
 
 Selection field that opens a list of options directly below it.
 
-Status: **draft** on web.
-
 ## Geometry
 
 | Property | Value |

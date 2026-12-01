@@ -2,8 +2,6 @@
 
 Two panes with a draggable divider, such as a list beside its details.
 
-Status: **reviewed** on web.
-
 ## Geometry
 
 | Property | Value |

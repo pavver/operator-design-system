@@ -3,8 +3,6 @@
 Brief message at the edge of the screen about something that just happened.
 It is the place for the error text that a control cannot show in its own border.
 
-Status: **reviewed** on web.
-
 ## Use
 
 * Confirm a background action that has no visible control, for example "Settings saved".

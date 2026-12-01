@@ -1,0 +1,9 @@
+date = "2026-11-11T14:01:11+02:00"
+status = "approved"
+kind = "new"
+
+[en]
+summary = "New component: multi-line text input that grows with its content and can be resized by the user."
+
+[uk]
+summary = "Новий компонент: багаторядкове текстове поле, яке зростає разом із вмістом і розмір якого може змінювати користувач."

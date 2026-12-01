@@ -5,8 +5,6 @@ GIFs are delivered as looping MP4/WebM videos and automatically paused when scro
 
 It ships in the media extension: the `gif-picker` feature is in the `media` and `extensions` groups, not in `full`.
 
-Status: **draft** on web.
-
 ## Use
 
 Use `GifPicker` in chat inputs, social reaction sheets, and comment dialogs.

@@ -2,8 +2,6 @@
 
 Square checkbox with an optional label; the value changes only after the backend confirms it.
 
-Status: **reviewed** on web.
-
 ## Geometry
 
 | Property | Value |

@@ -1,0 +1,9 @@
+date = "2026-11-11T14:01:11+02:00"
+status = "approved"
+kind = "new"
+
+[en]
+summary = "New component: vertical scroll container with a thin scrollbar and stretch overscroll at the edges."
+
+[uk]
+summary = "Новий компонент: контейнер вертикального прокручування з тонкою смугою прокручування та розтягуванням за межами країв."

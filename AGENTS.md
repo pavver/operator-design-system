@@ -7,12 +7,14 @@ Rules for AI agents contributing to this repository.
 * The repository holds the design system, its tokens, and its platform implementations.
 * Application-specific or third-party branded assets do not belong here.
 * A new component starts as Draft and becomes Reviewed only after the maintainer has checked it in every state.
+* A component's status comes only from its change history; its specification has no `Status:` line.
+* A component is Draft while its `kind = "new"` change is a draft, and has changes to review while a later change is a draft.
 * Each change to a component updates its implementation and its specification in the same commit.
 * The documentation site renders `docs/**/*.md` directly, so a specification is also the human-facing page.
 * A new component needs a Markdown file in `docs/components/`, live examples in `web/operator-ui-demo/src/pages/`, and a sidebar entry in `web/operator-ui-demo/src/main.rs`.
 * A new component gets its own folder in `web/operator-ui/src/components/` and its own feature in [web/operator-ui/Cargo.toml](web/operator-ui/Cargo.toml).
 * Its feature lists the component features it uses.
-* It joins `draft` and moves to `reviewed` when its spec status changes.
+* It joins `draft` and moves to `reviewed` when the maintainer approves its `kind = "new"` change; later draft changes keep it in `reviewed`.
 * Components belonging to an extension (such as `graph` or the `media` suite) live under their extension folder (e.g. `web/operator-ui/src/components/media/<component>/`) and join the extension feature and `extensions` rather than `draft`/`reviewed`/`full`.
 
 ## Customization
@@ -25,6 +27,7 @@ Rules for AI agents contributing to this repository.
 
 * Each commit that changes a component adds one file in `docs/changes/<component>/<YYYY-MM-DD>-<HHMM>-<short-kebab-slug>.toml`, where `<component>` matches its specification filename.
 * A new change file starts with `status = "draft"` in the same commit as the component change.
+* A new component adds exactly one change with `kind = "new"` whose summary describes its base behavior; no other change of that component uses `kind = "new"`.
 * Each file requires `date` (RFC 3339 with a UTC offset), `status` (`draft` or `approved`), and `kind` (`new`, `feature`, `fix`, `breaking`, `docs`, or `refactor`).
 * `commit` is optional and accepts 7–40 hexadecimal characters; with complete Git history, the documentation build may derive the commit that added the file only if that commit also touched the component implementation directory or its specification.
   Grouped pages use an obvious mapping to the implementation they document, such as `value-fields` to `value_field`; otherwise no implementation mapping is inferred.

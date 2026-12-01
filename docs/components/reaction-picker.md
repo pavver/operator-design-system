@@ -5,8 +5,6 @@ It provides instant one-tap reactions as well as a full popover dialog with cate
 
 It ships in the media extension: the `reaction-picker` feature is in the `media` and `extensions` groups, not in `full`.
 
-Status: **draft** on web.
-
 ## Use
 
 Use `ReactionPicker` in chat messages, timeline posts, and collaboration feeds.

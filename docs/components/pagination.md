@@ -2,8 +2,6 @@
 
 Navigation between numbered pages of a long list or table.
 
-Status: **reviewed** on web.
-
 ## Geometry
 
 | Property | Value |

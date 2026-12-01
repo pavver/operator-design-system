@@ -1,0 +1,9 @@
+date = "2026-11-17T01:22:57+02:00"
+status = "draft"
+kind = "new"
+
+[en]
+summary = "New component: vertical list of fixed-height rows that renders only the rows inside the viewport."
+
+[uk]
+summary = "Новий компонент: вертикальний список рядків фіксованої висоти, який рендерить лише рядки всередині області перегляду."

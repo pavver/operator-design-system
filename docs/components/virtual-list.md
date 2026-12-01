@@ -3,8 +3,6 @@
 Vertical list of fixed-height rows that renders only the rows inside the viewport.
 It keeps long lists (thousands of options, entities or records) as fast as short ones.
 
-Status: **draft** on web.
-
 ## Use
 
 * Lists that can grow beyond a few hundred rows: picker options, entity catalogs, search results.

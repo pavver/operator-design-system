@@ -3,8 +3,6 @@
 A row of mutually exclusive options with a sliding selection indicator.
 The async variant confirms each selection with a backend and rolls back on error.
 
-Status: **reviewed** on web.
-
 ## Use
 
 * Choosing one of two to five short options: a mode, a quality level, a filter.

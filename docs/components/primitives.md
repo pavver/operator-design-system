@@ -2,8 +2,6 @@
 
 Small building blocks used by other components.
 
-Status: **reviewed** on web.
-
 ## Icon
 
 * Renders one icon from [tokens/icons](../../tokens/icons), see [iconography.md](../foundations/iconography.md).

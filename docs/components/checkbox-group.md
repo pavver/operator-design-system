@@ -2,8 +2,6 @@
 
 Vertical list of full-width selectable tiles; each tile saves its own selection asynchronously.
 
-Status: **reviewed** on web.
-
 ## Use
 
 * Multiple choice from a short list: notification channels, enabled zones, assigned groups.

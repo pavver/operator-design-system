@@ -1,0 +1,9 @@
+date = "2026-11-11T14:01:11+02:00"
+status = "draft"
+kind = "new"
+
+[en]
+summary = "New component: text input with a filtered list of suggestions."
+
+[uk]
+summary = "Новий компонент: текстове поле введення з відфільтрованим списком пропозицій."

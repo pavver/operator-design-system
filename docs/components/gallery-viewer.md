@@ -4,8 +4,6 @@ Full-screen media viewer dialog with multi-touch zoom, pan, thumbnail navigation
 
 It ships in the media extension: the `gallery-viewer` feature is in the `media` and `extensions` groups, not in `full`.
 
-Status: **draft** on web.
-
 ## Use
 
 Use `GalleryViewer` when allowing users to inspect, zoom, navigate, and download photos and videos in full-screen immersion.

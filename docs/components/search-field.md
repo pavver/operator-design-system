@@ -3,8 +3,6 @@
 Single-line input for filtering and searching.
 It reports the query after a short pause, so results follow the typing without a request per key.
 
-Status: **reviewed** on web.
-
 ## Geometry
 
 The field has the shape of [TextField](text-field.md) with a leading slot:

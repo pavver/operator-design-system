@@ -3,8 +3,6 @@
 Semi-transparent backdrop with a spinner and status message covering its parent container.
 It completely blocks user interaction with the covered area while asynchronous operations are running.
 
-Status: **draft** on web.
-
 ## Use
 
 Use `LoadingOverlay` over cards, tables, forms, or modal views when a background network operation is modifying their contents.

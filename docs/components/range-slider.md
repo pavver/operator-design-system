@@ -3,8 +3,6 @@
 Two ordered thumbs on the shared Slider track and thumb visuals.
 Allows choosing an interval bounded by a lower and an upper value.
 
-Status: **draft** on web.
-
 ## Use
 
 * Setting price, time, or frequency ranges.

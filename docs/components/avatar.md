@@ -2,8 +2,6 @@
 
 Image or initial of a person, group, or channel, with an optional status badge.
 
-Status: **reviewed** on web.
-
 ## Shape
 
 The shape tells what the avatar represents.

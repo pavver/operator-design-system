@@ -2,8 +2,6 @@
 
 Touch-driven pull gesture container for refreshing views asynchronously with Operator states.
 
-Status: **draft** on web.
-
 ## Use
 
 Use PullToRefresh to enable mobile and touch-friendly view refreshes.

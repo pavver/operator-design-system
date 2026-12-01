@@ -1,0 +1,9 @@
+date = "2026-11-10T23:39:32+02:00"
+status = "draft"
+kind = "new"
+
+[en]
+summary = "New component: single-line text for bounded containers."
+
+[uk]
+summary = "Новий компонент: однорядковий текст для контейнерів з обмеженими розмірами."

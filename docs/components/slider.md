@@ -2,8 +2,6 @@
 
 Track-and-thumb slider with optional discrete steps, a value tooltip, and an async commit after release.
 
-Status: **reviewed** on web.
-
 ## Use
 
 * Adjusting a numeric parameter such as volume, brightness, zoom, or a threshold.

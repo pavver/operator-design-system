@@ -1,0 +1,9 @@
+date = "2026-11-21T21:01:31+02:00"
+status = "draft"
+kind = "new"
+
+[en]
+summary = "New component: directional camera pan/tilt/zoom controller with interactive joystick drag, arrow navigation, and Operator state feedback."
+
+[uk]
+summary = "Новий компонент: контролер панорамування, нахилу та масштабування камери (PTZ) з інтерактивним джойстиком, навігацією стрілками та зворотним зв'язком станів Operator."

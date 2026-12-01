@@ -1,0 +1,9 @@
+date = "2026-11-10T23:16:32+02:00"
+status = "approved"
+kind = "new"
+
+[en]
+summary = "New component: small building blocks used by other components."
+
+[uk]
+summary = "Новий компонент: малі будівельні блоки, які використовують інші компоненти."

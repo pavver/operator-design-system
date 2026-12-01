@@ -1,0 +1,9 @@
+date = "2026-11-11T03:32:12+02:00"
+status = "approved"
+kind = "new"
+
+[en]
+summary = "New component: keyboard key or shortcut, shown inline with text or in menus."
+
+[uk]
+summary = "Новий компонент: клавіша або сполучення клавіш, показане в рядку з текстом або в меню."

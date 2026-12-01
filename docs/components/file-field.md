@@ -3,8 +3,6 @@
 File picker and drop target built on the shared Field shell.
 Supports selecting multiple files, file size limits, MIME type filtering, drag-and-drop, and removable chip items.
 
-Status: **draft** on web.
-
 ## Use
 
 * Selecting files from the file system.

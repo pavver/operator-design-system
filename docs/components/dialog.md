@@ -3,8 +3,6 @@
 Modal window for a focused task: a short form, details, or a choice between options.
 It is the shell for every modal window; [ConfirmDialog](confirm-dialog.md) is its preset for confirming one action.
 
-Status: **reviewed** on web.
-
 ## Geometry
 
 The dialog is a dynamic container and follows the clamp model from [units.md](../foundations/units.md).

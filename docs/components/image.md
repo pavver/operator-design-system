@@ -2,8 +2,6 @@
 
 Enhanced image container supporting aspect ratio reservations, object fit modes, skeleton loading placeholders, error fallbacks, and caption overlays.
 
-Status: **draft** on web.
-
 ## Use
 
 Use `Image` for displaying photographs, previews, illustrations, and media assets where layout stability during image downloads is critical.

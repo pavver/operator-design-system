@@ -1,0 +1,9 @@
+date = "2026-11-21T18:18:09+02:00"
+status = "draft"
+kind = "new"
+
+[en]
+summary = "New component: shell shared by every text-like input: a label, a state-bordered box with slots, and a hint or error line."
+
+[uk]
+summary = "Новий компонент: спільна оболонка для всіх текстових полів введення: підпис, поле з контуром стану та слотами, рядок підказки або помилки."

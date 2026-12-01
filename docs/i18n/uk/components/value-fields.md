@@ -3,8 +3,6 @@
 Типізовані текстові поля: NumberField, DurationField, TimeField, DateTimeField, DateRangeField і ColorField, а також редактори ColorPicker, ClockPicker і DurationPicker.
 Кожне виглядає як [TextField](text-field.md) і редагує одне типізоване значення через його текстову форму.
 
-Статус: **чернетка** у вебреалізації.
-
 ## Використання
 
 * NumberField: числа з необов'язковою одиницею (`21.5 °C`, `1200 kWh`), може бути порожнім.

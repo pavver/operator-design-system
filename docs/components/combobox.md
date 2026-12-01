@@ -3,8 +3,6 @@
 Text input with a filtered list of suggestions.
 It is a [DropdownMenu](dropdown-menu.md) that can be searched by typing.
 
-Status: **draft** on web.
-
 ## Use
 
 * Choosing one value from a long list: cameras, zones, users.

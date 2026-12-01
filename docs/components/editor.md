@@ -3,8 +3,6 @@
 Browser rich text editing with an accessible toolbar and constrained HTML output.
 Provides WYSIWYG editing on top of the Field shell with sanitized markup output.
 
-Status: **draft** on web.
-
 ## Use
 
 * Rich formatting for notes, comments, articles, or documentation.

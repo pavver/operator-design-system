@@ -2,8 +2,6 @@
 
 Animated content containers synchronized with a selected tab index.
 
-Status: **draft** on web.
-
 ## Use
 
 Use TabPanels together with [Tabs](tabs.md) to render tab content panels with smooth enter transitions.

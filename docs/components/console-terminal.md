@@ -2,8 +2,6 @@
 
 Scrollable log view with tag-based line coloring.
 
-Status: **reviewed** on web.
-
 ## Geometry
 
 | Property | Value |

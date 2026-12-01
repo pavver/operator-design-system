@@ -1,0 +1,9 @@
+date = "2026-11-11T14:01:11+02:00"
+status = "draft"
+kind = "new"
+
+[en]
+summary = "New component: short hint attached to a control or a piece of text."
+
+[uk]
+summary = "Новий компонент: коротка підказка, прикріплена до елемента керування або фрагмента тексту."

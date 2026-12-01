@@ -3,8 +3,6 @@
 Ring indicator displaying task completion percentage or indeterminate background activity.
 It supports optional center numerical labels or arbitrary slots.
 
-Status: **draft** on web.
-
 ## Use
 
 Use `CircularProgress` when displaying completion in dashboards, stats widgets, or compact cards where linear bars would consume too much horizontal space.

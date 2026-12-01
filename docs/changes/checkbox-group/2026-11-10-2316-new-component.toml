@@ -1,0 +1,9 @@
+date = "2026-11-10T23:16:32+02:00"
+status = "approved"
+kind = "new"
+
+[en]
+summary = "New component: vertical list of full-width selectable tiles; each tile saves its own selection asynchronously."
+
+[uk]
+summary = "Новий компонент: вертикальний список доступних для вибору плиток на всю ширину; кожна плитка зберігає свій вибір асинхронно."

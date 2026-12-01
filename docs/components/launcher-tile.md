@@ -2,8 +2,6 @@
 
 Square launcher tile for dashboards, tool launchpads, and application grids.
 
-Status: **reviewed** on web.
-
 ## Use
 
 Use `LauncherTile` when presenting an array of application launchers, modules, or tools in a dashboard grid.

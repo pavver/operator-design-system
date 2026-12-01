@@ -3,8 +3,6 @@
 Inline value editing in an anchored popover with async save.
 Replaces static text with an editing popover on demand, offering save and cancel controls.
 
-Status: **draft** on web.
-
 ## Use
 
 * Inline table cell editing or profile field adjustments.

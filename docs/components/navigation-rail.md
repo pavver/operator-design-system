@@ -2,8 +2,6 @@
 
 Vertical bar of top-level destinations at the start edge: an icon over a short label.
 
-Status: **draft** on web.
-
 ## Use
 
 * Switching between a few (three to eight) sections of a screen, such as node categories or app areas.

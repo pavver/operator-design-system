@@ -1,0 +1,9 @@
+date = "2026-11-11T14:01:11+02:00"
+status = "draft"
+kind = "new"
+
+[en]
+summary = "New component: table of text cells with sortable columns, a sticky header, and row selection."
+
+[uk]
+summary = "Новий компонент: таблиця текстових комірок із сортуванням стовпців, закріпленим заголовком і вибором рядків."

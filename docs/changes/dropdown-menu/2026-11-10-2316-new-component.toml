@@ -1,0 +1,9 @@
+date = "2026-11-10T23:16:32+02:00"
+status = "draft"
+kind = "new"
+
+[en]
+summary = "New component: selection field that opens a list of options directly below it."
+
+[uk]
+summary = "Новий компонент: поле вибору, що відкриває список варіантів безпосередньо під собою."

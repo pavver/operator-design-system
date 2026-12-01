@@ -2,8 +2,6 @@
 
 Multi-step guided workflow with numbered step headers, step validation, and asynchronous finish.
 
-Status: **draft** on web.
-
 ## Use
 
 Use Wizard to guide users through structured, sequential tasks such as account creation, setup wizards, or checkout flows.

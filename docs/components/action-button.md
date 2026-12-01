@@ -2,8 +2,6 @@
 
 Rectangular button that runs an async action and shows its outcome.
 
-Status: **reviewed** on web.
-
 ## Anatomy
 
 * **Container:** owns the state border and the result background.

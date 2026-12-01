@@ -2,8 +2,6 @@
 
 Малі будівельні блоки, які використовують інші компоненти.
 
-Статус: **reviewed** у вебреалізації.
-
 ## Icon
 
 * Відображає одну піктограму з [tokens/icons](../../tokens/icons), див. [iconography.md](../foundations/iconography.md).

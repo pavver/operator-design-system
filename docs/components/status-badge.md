@@ -2,8 +2,6 @@
 
 Small round indicator of presence or activity, used alone or on an [Avatar](avatar.md).
 
-Status: **reviewed** on web.
-
 ## Geometry
 
 * Circle, `3 DU` diameter by default.

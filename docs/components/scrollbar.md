@@ -2,8 +2,6 @@
 
 Rectangular overlay scrollbar that replaces the native one in every scrolling component.
 
-Status: **reviewed** on web.
-
 ## Use
 
 Every scroll container in the library uses this scrollbar, so scrolling looks the same in every browser and on every platform.

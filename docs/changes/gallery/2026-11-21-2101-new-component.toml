@@ -1,0 +1,9 @@
+date = "2026-11-21T21:01:31+02:00"
+status = "draft"
+kind = "new"
+
+[en]
+summary = "New component: responsive media grid of photos and videos with selection, captions, and viewport-lazy loading via `IntersectionObserver`."
+
+[uk]
+summary = "Новий компонент: адаптивна медіасітка фотографій та відео з вибором, підписами та лінивим завантаженням через `IntersectionObserver`."

@@ -2,8 +2,6 @@
 
 Modal confirmation for an important or destructive action that runs asynchronously inside the dialog.
 
-Status: **reviewed** on web.
-
 ## Composition
 
 ConfirmDialog is a preset of [Dialog](dialog.md) and shares its geometry, colors, and behavior.

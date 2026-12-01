@@ -2,8 +2,6 @@
 
 Compact token for a filter, a value, or a tag.
 
-Status: **reviewed** on web.
-
 ## Variants
 
 | Variant | Purpose | Interaction |

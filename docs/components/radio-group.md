@@ -2,8 +2,6 @@
 
 Single choice from a short list of options that are all visible at once.
 
-Status: **reviewed** on web.
-
 ## Use
 
 * Two to six mutually exclusive options that need a label each.

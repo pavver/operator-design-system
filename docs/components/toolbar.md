@@ -2,8 +2,6 @@
 
 Horizontal bar of commands for the view below it.
 
-Status: **draft** on web.
-
 ## Geometry
 
 | Property | Value |

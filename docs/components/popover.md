@@ -3,8 +3,6 @@
 Floating layer attached to an anchor: the shared base of [Menu](menu.md), [DropdownMenu](dropdown-menu.md), [Combobox](combobox.md), [Tooltip](tooltip.md) and [MarqueeText](marquee-text.md) tooltips.
 It has no look of its own; the component that uses it styles the layer.
 
-Status: **draft** on web.
-
 ## Layer
 
 * Every `ThemeRoot` holds one overlay host after its content.

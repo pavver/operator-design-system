@@ -3,8 +3,6 @@
 Typed text fields: NumberField, DurationField, TimeField, DateTimeField, DateRangeField and ColorField, with the ColorPicker, ClockPicker and DurationPicker editors.
 Each one looks like a [TextField](text-field.md) and edits one typed value through its text form.
 
-Status: **draft** on web.
-
 ## Use
 
 * NumberField: numbers with an optional unit (`21.5 °C`, `1200 kWh`), optionally empty.

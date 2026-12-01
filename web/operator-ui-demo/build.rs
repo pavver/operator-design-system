@@ -236,6 +236,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             || "None".to_string(),
             |d| format!("Some(&[{}])", toc_code(d)),
         );
+        let status = if let Some(name) = slug.strip_prefix("components/") {
+            if doc.status.is_some() || uk.as_ref().is_some_and(|d| d.status.is_some()) {
+                return Err(format!(
+                    "{}: a component has no Status line; its status comes from docs/changes/{name}",
+                    file.display()
+                )
+                .into());
+            }
+            build_history::component_status(&docs.join("changes").join(name))?
+        } else {
+            doc.status.as_deref()
+        };
         let changes = if slug.starts_with("components/") {
             build_history::history(
                 &docs
@@ -251,7 +263,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         writeln!(
             code,
             "    Doc {{ slug: {:?}, title: {:?}, status: {:?}, lead: {:?}, body: {:?}, toc: &[{toc}], uk_title: {uk_title:?}, uk_lead: {uk_lead:?}, uk_body: {uk_body:?}, uk_toc: {uk_toc}, changes: &[{changes}] }},",
-            doc.slug, doc.title, doc.status, doc.lead, doc.body
+            doc.slug, doc.title, status, doc.lead, doc.body
         )?;
     }
     code.push_str("];\n");

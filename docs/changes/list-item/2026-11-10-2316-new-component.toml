@@ -1,0 +1,9 @@
+date = "2026-11-10T23:16:32+02:00"
+status = "approved"
+kind = "new"
+
+[en]
+summary = "New component: the basic row of every list: title, optional subtitle, and leading and trailing slots."
+
+[uk]
+summary = "Новий компонент: базовий рядок кожного списку: заголовок, необов'язковий підзаголовок, початковий і кінцевий слоти."

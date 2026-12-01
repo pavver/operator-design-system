@@ -2,8 +2,6 @@
 
 Keyboard key or shortcut, shown inline with text or in menus.
 
-Status: **reviewed** on web.
-
 ## Geometry
 
 | Property | Value |

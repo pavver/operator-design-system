@@ -2,8 +2,6 @@
 
 Combobox variant for choosing an interface language.
 
-Status: **reviewed** on web.
-
 ## Use
 
 * Selecting the active interface language for the application.

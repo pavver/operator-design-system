@@ -2,8 +2,6 @@
 
 Capsule on/off switch whose value changes only after the backend confirms it.
 
-Status: **reviewed** on web.
-
 ## Use
 
 * Enabling or disabling a feature on a device or service.

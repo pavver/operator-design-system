@@ -1,0 +1,9 @@
+date = "2026-11-17T01:57:27+02:00"
+status = "draft"
+kind = "new"
+
+[en]
+summary = "New component: expandable hierarchy of rows: areas and their devices, entity domains and entities, folders."
+
+[uk]
+summary = "Новий компонент: ієрархія рядків із розгортанням: області та їхні пристрої, домени сутностей і сутності, теки."

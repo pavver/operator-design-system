@@ -1,0 +1,9 @@
+date = "2026-11-10T22:50:36+02:00"
+status = "draft"
+kind = "new"
+
+[en]
+summary = "New component: single-line text input with an integrated async SAVE button and an optional password reveal toggle."
+
+[uk]
+summary = "Новий компонент: однорядкове текстове поле з вбудованою асинхронною кнопкою SAVE та необов'язковим перемикачем показу пароля."

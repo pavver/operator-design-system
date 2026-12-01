@@ -2,8 +2,6 @@
 
 Horizontal bar for the progress of a long operation, such as an upload or a scan.
 
-Status: **reviewed** on web.
-
 ## Use
 
 * Determinate: the share of the work done is known.

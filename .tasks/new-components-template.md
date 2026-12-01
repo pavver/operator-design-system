@@ -16,7 +16,7 @@ Shared registration files (`Cargo.toml`, `theme.rs`, `lib.rs`, `components/mod.r
 ## For every component in your list
 
 1. Implementation in `web/operator-ui/src/components/<snake_name>/mod.rs` + `<snake_name>.css` (split into submodules if a file would exceed 500 lines).
-2. Spec `docs/components/<kebab-name>.md` with `Status: **draft** on web.` and the sections used by the other specs: Use (when to use it), Geometry, Behavior, API, Customization (metric props, color variables, slots, `class`/`style`), Strings, Icons, Accessibility.
+2. Spec `docs/components/<kebab-name>.md` without a `Status:` line (the status comes from its change history), a `docs/changes/<kebab-name>/` file with `kind = "new"`, `status = "draft"` and a summary of the base behavior, and the sections used by the other specs: Use (when to use it), Geometry, Behavior, API, Customization (metric props, color variables, slots, `class`/`style`), Strings, Icons, Accessibility.
 3. Change history: add one `docs/changes/<kebab-name>/<YYYY-MM-DD>-<HHMM>-<short-kebab-slug>.toml` file per commit per component.
    Start with `status = "draft"`, an RFC 3339 `date` with offset, and `kind = "new"` for the initial component.
    Both `[en]` and `[uk]` tables require a Markdown `summary` describing the component in natural English and Ukrainian.

@@ -1,0 +1,9 @@
+date = "2026-11-10T23:16:32+02:00"
+status = "approved"
+kind = "new"
+
+[en]
+summary = "New component: image or initial of a person, group, or channel, with an optional status badge."
+
+[uk]
+summary = "Новий компонент: зображення або ініціал людини, групи чи каналу з необов’язковим бейджем статусу."

@@ -5,8 +5,6 @@ It supports Unicode emojis, application-installed custom graphics via `CustomEmo
 
 It ships in the media extension: the `emoji-picker` feature is in the `media` and `extensions` groups, not in `full`.
 
-Status: **draft** on web.
-
 ## Use
 
 Use `EmojiPicker` in chat inputs, comment fields, media keyboards, and status selection dialogs.

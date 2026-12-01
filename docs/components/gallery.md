@@ -4,8 +4,6 @@ Responsive media grid of photos and videos with selection, captions, and viewpor
 
 It ships in the media extension: the `gallery` feature is in the `media` and `extensions` groups, not in `full`.
 
-Status: **draft** on web.
-
 ## Use
 
 Use `Gallery` when presenting an album, message attachments, or a media library of photos and videos.

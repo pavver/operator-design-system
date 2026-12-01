@@ -3,8 +3,6 @@
 Expandable hierarchy of rows: areas and their devices, entity domains and entities, folders.
 Only the visible rows are rendered, so trees with thousands of nodes stay fast.
 
-Status: **draft** on web.
-
 ## Geometry
 
 | Property | Value |

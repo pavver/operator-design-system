@@ -115,7 +115,7 @@ pub fn tr(language: Lang, key: &'static str) -> &'static str {
         "Media" => "Медіа",
         "Project extensions" => "Розширення для проєктів",
         "draft" => "чернетка",
-        "reviewed" => "перевірено",
+        "changes" => "зміни",
         "approved" => "затверджено",
         "has unreviewed changes" => "є неперевірені зміни",
         "Documentation" => "Документація",

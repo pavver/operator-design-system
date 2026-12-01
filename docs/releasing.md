@@ -42,6 +42,16 @@ Each commit that changes a component adds one file at `docs/changes/<component>/
 The component directory matches the kebab name of its specification in `docs/components/`.
 Use the local date and time from the entry's `date` in the filename.
 Each file starts as `draft`; during review the maintainer approves it, replaces it with the final description, or deletes it when the change was dropped.
+Each component has exactly one change with `kind = "new"`, added with the component, whose summary describes its base behavior.
+The history sets the component status, and the specification has no `Status:` line:
+
+| History | Status | Marker |
+| :--- | :--- | :--- |
+| The `kind = "new"` change is a draft. | Draft. | `draft` |
+| The `kind = "new"` change is approved and a later change is a draft. | Reviewed, with changes to review. | `changes` |
+| Every change is approved. | Reviewed. | None. |
+
+The component stays in the `draft` feature group until its `kind = "new"` change is approved.
 [Changes to review](changes-to-review.md) lists every draft across components, newest first, with links to the specifications and examples.
 Each component page retains its full history, including approved changes, to support migration between releases.
 

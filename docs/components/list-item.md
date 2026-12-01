@@ -2,8 +2,6 @@
 
 The basic row of every list: title, optional subtitle, and leading and trailing slots.
 
-Status: **reviewed** on web.
-
 ## Geometry
 
 | Property | Value |

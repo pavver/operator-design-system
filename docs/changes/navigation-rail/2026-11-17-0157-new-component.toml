@@ -1,0 +1,9 @@
+date = "2026-11-17T01:57:27+02:00"
+status = "draft"
+kind = "new"
+
+[en]
+summary = "New component: vertical bar of top-level destinations at the start edge: an icon over a short label."
+
+[uk]
+summary = "Новий компонент: вертикальна панель напрямків верхнього рівня біля початкового краю: піктограма над коротким підписом."

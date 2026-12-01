@@ -3,8 +3,6 @@
 Floating card with details of an element: what a node does and how to use it, a preview, a short help with links.
 Unlike a [Tooltip](tooltip.md), it holds any content, including links and buttons, and stays open while the pointer is over it.
 
-Status: **draft** on web.
-
 ## Use
 
 * Help behind an `info` icon, for example the description of a node type.

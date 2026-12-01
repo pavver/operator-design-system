@@ -1,0 +1,9 @@
+date = "2026-11-10T23:16:32+02:00"
+status = "approved"
+kind = "new"
+
+[en]
+summary = "New component: `− value +` control for integers that stays interactive while pending, so the user can step quickly."
+
+[uk]
+summary = "Новий компонент: елемент керування `− value +` для цілих чисел, що залишається інтерактивним під час очікування, щоб користувач міг швидко змінювати значення кроками."

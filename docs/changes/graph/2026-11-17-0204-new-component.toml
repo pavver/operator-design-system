@@ -1,0 +1,9 @@
+date = "2026-11-17T02:04:16+02:00"
+status = "draft"
+kind = "new"
+
+[en]
+summary = "New component: node-graph editing parts: GraphCanvas, NodeCard with NodeRow and Socket, Wire, GraphFrame and Minimap."
+
+[uk]
+summary = "Новий компонент: частини редактора графа нод: GraphCanvas, NodeCard із NodeRow і Socket, Wire, GraphFrame та Minimap."

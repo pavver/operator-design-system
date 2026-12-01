@@ -3,8 +3,6 @@
 Application shell layout container with header, footer, start and end drawers, and page content.
 Includes PageSticky and PageScroller helper components.
 
-Status: **draft** on web.
-
 ## Use
 
 Use Layout as the top-level frame of an application or a scoped viewport section.

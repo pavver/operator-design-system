@@ -1,0 +1,9 @@
+date = "2026-11-11T14:01:11+02:00"
+status = "approved"
+kind = "new"
+
+[en]
+summary = "New component: horizontal bar for the progress of a long operation, such as an upload or a scan."
+
+[uk]
+summary = "Новий компонент: горизонтальна смуга прогресу тривалої операції, як-от завантаження або сканування."

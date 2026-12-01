@@ -2,8 +2,6 @@
 
 Incremental content loader triggered when a bottom sentinel element enters the viewport.
 
-Status: **draft** on web.
-
 ## Use
 
 Use InfiniteScroll to paginate continuous streams of data, such as message logs, activity feeds, or search results.

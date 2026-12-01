@@ -5,8 +5,6 @@ Supports static PNG/WebP graphics, vector SVGs, and animated vector formats.
 
 It ships in the media extension: the `sticker-picker` feature is in the `media` and `extensions` groups, not in `full`.
 
-Status: **draft** on web.
-
 ## Use
 
 Use `StickerPicker` in chat composer panels, media keyboards, and comment forms.

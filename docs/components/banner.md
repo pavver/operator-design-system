@@ -3,8 +3,6 @@
 Persistent message inside a screen or section about its current state.
 It stays until the condition is gone or the user dismisses it.
 
-Status: **reviewed** on web.
-
 ## Use
 
 * A state that affects the whole view: offline mode, full storage, a pending firmware update.

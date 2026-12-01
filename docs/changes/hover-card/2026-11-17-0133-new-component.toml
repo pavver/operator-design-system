@@ -1,0 +1,9 @@
+date = "2026-11-17T01:33:42+02:00"
+status = "draft"
+kind = "new"
+
+[en]
+summary = "New component: floating card with details of an element: what a node does and how to use it, a preview, a short help with links."
+
+[uk]
+summary = "Новий компонент: плавуча картка з подробицями про елемент: що робить нода й як нею користуватися, попередній перегляд, коротка довідка з посиланнями."

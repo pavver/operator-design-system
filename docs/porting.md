@@ -50,4 +50,5 @@ For every component, check each item in dark and light mode:
 
 ## 5. Status Tracking
 
-Update the component table in the [README](../README.md) when a platform implementation is reviewed.
+Record the platform implementation as a change in the component history described in [releasing.md](releasing.md#component-change-history).
+The documentation site shows each component's status from that history.

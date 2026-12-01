@@ -2,8 +2,6 @@
 
 Vertical scroll container with a thin scrollbar and stretch overscroll at the edges.
 
-Status: **reviewed** on web.
-
 ## Use
 
 Every vertically scrolling feed, list, and panel uses the same overscroll physics on all platforms.

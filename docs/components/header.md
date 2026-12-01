@@ -2,8 +2,6 @@
 
 Top bar of a screen with back navigation, an optional avatar, title, subtitle, and actions.
 
-Status: **reviewed** on web.
-
 ## Geometry
 
 | Property | Value |

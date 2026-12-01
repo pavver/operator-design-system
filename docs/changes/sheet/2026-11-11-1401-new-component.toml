@@ -1,0 +1,9 @@
+date = "2026-11-11T14:01:11+02:00"
+status = "approved"
+kind = "new"
+
+[en]
+summary = "New component: panel that slides in from a screen edge over a scrim."
+
+[uk]
+summary = "Новий компонент: панель, що висувається з краю екрана поверх затемнення."

@@ -287,3 +287,31 @@ fn grouped_pages_use_the_implementation_they_document() -> Result<(), Error> {
     );
     Ok(())
 }
+
+#[test]
+fn component_status_follows_the_base_change() -> Result<(), Error> {
+    let fixture = Fixture::new("status")?;
+    let base = |status: &str| VALID.replace("draft", status).replace("feature", "new");
+    let later = |status: &str| VALID.replace("draft", status);
+    let status_of = |files: &[String]| -> Result<Option<&'static str>, Error> {
+        for entry in fs::read_dir(&fixture.0)? {
+            fs::remove_file(entry?.path())?;
+        }
+        for (i, source) in files.iter().enumerate() {
+            fs::write(fixture.0.join(format!("2026-11-21-120{i}-c.toml")), source)?;
+        }
+        component_status(&fixture.0)
+    };
+    assert_eq!(
+        status_of(&[base("draft"), later("approved")])?,
+        Some("draft")
+    );
+    assert_eq!(
+        status_of(&[base("approved"), later("draft")])?,
+        Some("changes")
+    );
+    assert_eq!(status_of(&[base("approved"), later("approved")])?, None);
+    assert!(status_of(&[later("approved")]).is_err());
+    assert!(status_of(&[base("approved"), base("draft")]).is_err());
+    Ok(())
+}

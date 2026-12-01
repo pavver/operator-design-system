@@ -3,8 +3,6 @@
 Short hint attached to a control or a piece of text.
 It names an icon-only button or explains an abbreviation; it never holds interactive content.
 
-Status: **draft** on web.
-
 ## Use
 
 * Icon buttons without a visible label.

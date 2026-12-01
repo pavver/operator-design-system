@@ -3,8 +3,6 @@
 Shell shared by every text-like input: a label, a state-bordered box with slots, and a hint or error line.
 TextField, SearchField, the value fields and Combobox are built on it, and an application can wrap its own control in it to look like a native field.
 
-Status: **draft** on web.
-
 ## Geometry
 
 | Part | Value |

@@ -1,0 +1,9 @@
+date = "2026-11-10T23:16:32+02:00"
+status = "approved"
+kind = "new"
+
+[en]
+summary = "New component: scrollable log view with tag-based line coloring."
+
+[uk]
+summary = "Новий компонент: прокручуване подання журналу із забарвленням рядків на основі тегів."

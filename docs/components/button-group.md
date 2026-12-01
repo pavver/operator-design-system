@@ -3,8 +3,6 @@
 Container grouping related [ActionButton](action-button.md) and [IconButton](icon-button.md) controls with shared borders.
 It creates visually cohesive command strips and segmented action bars.
 
-Status: **reviewed** on web.
-
 ## Use
 
 Use `ButtonGroup` to bundle actions that belong to the same workflow, such as alignment controls, edit/preview modes, or zoom controls.

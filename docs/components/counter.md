@@ -2,8 +2,6 @@
 
 Compact number badge for unread messages, alarms, or totals.
 
-Status: **reviewed** on web.
-
 ## Geometry
 
 | Property | Value |

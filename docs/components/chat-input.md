@@ -5,8 +5,6 @@ It integrates smoothly with the Operator async state machine (`Idle`, `Pending`,
 
 It ships in the media extension: the `chat-input` feature is in the `media` and `extensions` groups, not in `full`.
 
-Status: **draft** on web.
-
 ## Use
 
 Use `ChatInput` as the primary composer bar in instant messaging layouts, collaborative channels, and task comments.

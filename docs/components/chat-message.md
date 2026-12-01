@@ -5,8 +5,6 @@ It supports avatar pictures, sender attribution and roles, timestamp stamps, del
 
 It ships in the media extension: the `chat-message` feature is in the `media` and `extensions` groups, not in `full`.
 
-Status: **draft** on web.
-
 ## Use
 
 Use `ChatMessage` in conversational interfaces, telemetry channels, customer support feeds, and activity streams.

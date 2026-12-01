@@ -249,6 +249,38 @@ pub(super) fn validate_components(docs: &Path) -> Result<(), Error> {
     Ok(())
 }
 
+/// Status of a component, derived from its change history.
+///
+/// Every component has exactly one `kind = "new"` entry that describes its base behavior.
+/// The component is `draft` while that entry is a draft, has `changes` while a later entry is
+/// a draft, and has no status once every entry is approved.
+pub(super) fn component_status(dir: &Path) -> Result<Option<&'static str>, Error> {
+    let mut base = Vec::new();
+    let mut drafts = 0;
+    for entry in fs::read_dir(dir).map_err(|error| format!("{}: {error}", dir.display()))? {
+        let file = entry?.path();
+        let (change, _) = parse_change(&fs::read_to_string(&file)?)
+            .map_err(|error| format!("{}: {error}", file.display()))?;
+        let draft = matches!(change.status, ChangeStatus::Draft);
+        if matches!(change.kind, ChangeKind::New) {
+            base.push(draft);
+        } else if draft {
+            drafts += 1;
+        }
+    }
+    match base[..] {
+        [true] => Ok(Some("draft")),
+        [false] if drafts > 0 => Ok(Some("changes")),
+        [false] => Ok(None),
+        _ => Err(format!(
+            "{}: expected exactly one change with kind = \"new\", found {}",
+            dir.display(),
+            base.len()
+        )
+        .into()),
+    }
+}
+
 /// Relative Markdown links keep the component specification as their base.
 pub(super) fn history(
     dir: &Path,

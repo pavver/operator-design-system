@@ -1,0 +1,9 @@
+date = "2026-11-11T14:01:11+02:00"
+status = "approved"
+kind = "new"
+
+[en]
+summary = "New component: brief message at the edge of the screen about something that just happened."
+
+[uk]
+summary = "Новий компонент: коротке повідомлення біля краю екрана про те, що щойно сталося."

@@ -3,8 +3,6 @@
 Vertical sequence of dated milestones, status changes, or historical entries.
 Each entry displays an indicator node with an optional icon and semantic tone.
 
-Status: **draft** on web.
-
 ## Use
 
 Use `Timeline` to display audit logs, deployment steps, shipment tracking, or change histories in chronological order.

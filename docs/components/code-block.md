@@ -2,8 +2,6 @@
 
 Monospaced block for code, configuration, and log output, with a copy button.
 
-Status: **reviewed** on web.
-
 ## Geometry
 
 | Property | Value |

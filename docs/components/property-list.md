@@ -2,8 +2,6 @@
 
 List of label and value pairs, such as device details or connection settings.
 
-Status: **draft** on web.
-
 ## Geometry
 
 | Property | Value |

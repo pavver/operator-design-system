@@ -1,0 +1,9 @@
+date = "2026-11-10T23:16:32+02:00"
+status = "approved"
+kind = "new"
+
+[en]
+summary = "New component: square button that shows only an icon and supports synchronous and async clicks."
+
+[uk]
+summary = "Новий компонент: квадратна кнопка лише з піктограмою, що підтримує синхронні та асинхронні кліки."

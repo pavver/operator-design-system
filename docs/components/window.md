@@ -3,8 +3,6 @@
 Window of any kind: a [TitleBar](title-bar.md) above the content, a large soft shadow, and a thin outline outside its edges.
 It is the same look for a top-level window of the desktop and for a sub-window drawn inside an application, such as the floating windows of egui.
 
-Status: **draft** on web.
-
 ## Use
 
 * Sub-windows that float inside an application window and can be moved, overlapped, or closed, such as tool windows, inspectors, and the windows of egui.

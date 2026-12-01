@@ -1,0 +1,9 @@
+date = "2026-11-17T01:57:27+02:00"
+status = "draft"
+kind = "new"
+
+[en]
+summary = "New component: titled panel at a screen edge that collapses to a narrow strip, such as a palette, an outline or a property panel next to a canvas."
+
+[uk]
+summary = "Новий компонент: іменована панель біля краю екрана, що згортається до вузької смуги, як-от палітра, структура або панель властивостей поруч із полотном."

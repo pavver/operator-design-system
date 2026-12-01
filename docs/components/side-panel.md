@@ -2,8 +2,6 @@
 
 Titled panel at a screen edge that collapses to a narrow strip, such as a palette, an outline or a property panel next to a canvas.
 
-Status: **draft** on web.
-
 ## Geometry
 
 | Property | Value |

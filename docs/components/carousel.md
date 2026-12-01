@@ -2,8 +2,6 @@
 
 Sequential slides container with navigation arrows, dots indicators, swipe gesture, autoplay, and keyboard control.
 
-Status: **draft** on web.
-
 ## Use
 
 Use Carousel to present a set of image banners, cards, or featured content in a compact footprint.

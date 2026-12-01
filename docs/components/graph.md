@@ -4,8 +4,6 @@ Node-graph editing parts: GraphCanvas, NodeCard with NodeRow and Socket, Wire, G
 They are project-specific: the `graph` feature is in the `extensions` group, not in `full`.
 They know nothing about an engine or its types; the application keeps the graph, positions nodes and wires interactions.
 
-Status: **draft** on web.
-
 ## GraphCanvas
 
 * A world layer moved by a `Camera` (`screen = world × zoom + offset`) and a screen overlay for toolbars and the minimap.

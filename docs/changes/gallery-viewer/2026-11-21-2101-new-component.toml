@@ -1,0 +1,9 @@
+date = "2026-11-21T21:01:31+02:00"
+status = "draft"
+kind = "new"
+
+[en]
+summary = "New component: full-screen media viewer dialog with multi-touch zoom, pan, thumbnail navigation, video playback, and action slots."
+
+[uk]
+summary = "Новий компонент: повноекранний діалог перегляду медіа з масштабуванням мультитачем, панорамуванням, навігацією мініатюрами, відтворенням відео та слотами дій."

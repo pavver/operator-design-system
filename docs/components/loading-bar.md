@@ -3,8 +3,6 @@
 Thin animated progress bar pinned to the edge of a container or page viewport.
 Driven by a signal to show asynchronous page-level background activity.
 
-Status: **draft** on web.
-
 ## Use
 
 Use `LoadingBar` at the top of an application layout, navigation shell, or card container to signal that background data fetching is occurring without interrupting user actions.

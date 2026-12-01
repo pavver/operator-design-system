@@ -2,8 +2,6 @@
 
 Visual banner whose background image translates at a fraction of scroll velocity.
 
-Status: **draft** on web.
-
 ## Use
 
 Use Parallax to add depth to landing headers, hero banners, or promotional sections.

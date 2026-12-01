@@ -2,8 +2,6 @@
 
 Switches between views of the same level, such as Chats and Functions on the main screen.
 
-Status: **reviewed** on web.
-
 ## Variants
 
 ### Folder

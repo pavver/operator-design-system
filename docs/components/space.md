@@ -3,8 +3,6 @@
 Flexible spacer that expands to fill available space in a flex layout.
 It pushes neighbouring elements apart along the main axis.
 
-Status: **draft** on web.
-
 ## Use
 
 Use `Space` between controls in a toolbar, header, or card actions row to separate leading and trailing items.

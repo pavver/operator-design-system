@@ -2,8 +2,6 @@
 
 Square button that shows only an icon and supports synchronous and async clicks.
 
-Status: **reviewed** on web.
-
 ## Use
 
 * Toolbar, header, and inline row actions.

@@ -2,8 +2,6 @@
 
 `− value +` control for integers that stays interactive while pending, so the user can step quickly.
 
-Status: **reviewed** on web.
-
 ## Use
 
 * Small integer settings: a preset number, a count, a level.

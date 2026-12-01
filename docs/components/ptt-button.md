@@ -5,8 +5,6 @@ Provides explicit visual feedback for transmitting, locked, error, and disabled 
 
 It ships in the media extension: the `ptt-button` feature is in the `media` and `extensions` groups, not in `full`.
 
-Status: **draft** on web.
-
 ## Use
 
 Use `PttButton` in dispatch interfaces, tactical audio channels, and hands-free voice communicators.

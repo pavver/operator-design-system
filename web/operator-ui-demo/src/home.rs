@@ -8,10 +8,11 @@ use crate::{REPO_URL, VERSION, docs, kit};
 use leptos::prelude::*;
 use operator_ui::prelude::*;
 
-fn count_status(status: &str) -> usize {
+/// Counts components whose base behavior is reviewed (`reviewed = true`) or still a draft.
+fn count_status(reviewed: bool) -> usize {
     docs::DOCS
         .iter()
-        .filter(|d| d.slug.starts_with("components/") && d.status == Some(status))
+        .filter(|d| d.slug.starts_with("components/") && (d.status != Some("draft")) == reviewed)
         .count()
 }
 
@@ -58,7 +59,7 @@ pub fn Home() -> impl IntoView {
                         <a class="docs-cta" href=REPO_URL>"GitHub"</a>
                     </div>
                     <div class="docs-hero-stats op-t-caption demo-muted">
-                        {move || format!("{} {} · {} {} · {}", count_status("reviewed"), tr(lang(), "reviewed components"), count_status("draft"), tr(lang(), "drafts"), tr(lang(), "tokens for web, Rust and Kotlin"))}
+                        {move || format!("{} {} · {} {} · {}", count_status(true), tr(lang(), "reviewed components"), count_status(false), tr(lang(), "drafts"), tr(lang(), "tokens for web, Rust and Kotlin"))}
                     </div>
                 </div>
                 <div class="docs-hero-demo">

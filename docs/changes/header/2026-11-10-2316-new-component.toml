@@ -1,0 +1,9 @@
+date = "2026-11-10T23:16:32+02:00"
+status = "approved"
+kind = "new"
+
+[en]
+summary = "New component: top bar of a screen with back navigation, an optional avatar, title, subtitle, and actions."
+
+[uk]
+summary = "Новий компонент: верхня панель екрана з навігацією назад, необов'язковим аватаром, заголовком, підзаголовком і діями."

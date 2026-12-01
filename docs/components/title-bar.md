@@ -3,8 +3,6 @@
 Top bar of a window, top-level or a sub-window inside an application, with the application icon, the window title, and the minimize, maximize, and close buttons.
 It is the title bar of [Window](window.md) and can also stand alone, for example as the custom title bar of a frameless application window.
 
-Status: **draft** on web.
-
 ## Use
 
 * The title bar of every window drawn with the design system, including window manager decorations.

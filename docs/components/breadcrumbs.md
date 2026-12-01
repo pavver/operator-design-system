@@ -3,8 +3,6 @@
 Navigation path trail indicating the current page location within a hierarchy.
 Long paths collapse intermediate steps into an overflow menu.
 
-Status: **draft** on web.
-
 ## Use
 
 Use `Breadcrumbs` near the top of pages that have deep hierarchical structure (such as file trees, settings sections, or multi-level catalogs).

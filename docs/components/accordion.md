@@ -3,8 +3,6 @@
 Sections with header rows that show or hide their content.
 A standalone section is a Collapsible; an Accordion keeps only one section open.
 
-Status: **reviewed** on web.
-
 ## Geometry
 
 | Property | Value |

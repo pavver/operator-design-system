@@ -20,7 +20,9 @@ pub struct Change {
 pub struct Doc {
     pub slug: &'static str,
     pub title: &'static str,
-    /// The English `Status:` line remains the source of truth.
+    /// A component's status comes from its change history: `draft` while its `kind = "new"`
+    /// entry is a draft, `changes` while a later entry is, and none once all are approved.
+    /// Other pages may still declare a `Status:` line.
     pub status: Option<&'static str>,
     pub lead: &'static str,
     pub body: &'static str,

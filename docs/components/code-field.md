@@ -4,8 +4,6 @@ Multi-line code input with syntax colours, diagnostics and completion: templates
 It is project-specific: the `code-field` feature is in the `extensions` group, not in `full`.
 The language lives in the application, which passes a highlighter and a completion source.
 
-Status: **draft** on web.
-
 ## Geometry
 
 | Property | Value |

@@ -2,8 +2,6 @@
 
 Single-line text input with an integrated async SAVE button and an optional password reveal toggle.
 
-Status: **draft** on web (Enter-to-save added 2026-11-17, waiting for review).
-
 ## Use
 
 * Editing a short value that is saved to a backend: a name, an address, a URL.

@@ -1,0 +1,9 @@
+date = "2026-11-11T14:01:11+02:00"
+status = "draft"
+kind = "new"
+
+[en]
+summary = "New component: list of label and value pairs, such as device details or connection settings."
+
+[uk]
+summary = "Новий компонент: список пар підписів і значень, як-от відомостей про пристрій або налаштувань з'єднання."

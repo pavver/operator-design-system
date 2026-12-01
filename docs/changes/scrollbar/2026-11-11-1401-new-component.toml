@@ -1,0 +1,9 @@
+date = "2026-11-11T14:01:11+02:00"
+status = "approved"
+kind = "new"
+
+[en]
+summary = "New component: rectangular overlay scrollbar that replaces the native one in every scrolling component."
+
+[uk]
+summary = "Новий компонент: прямокутна накладена смуга прокручування, що замінює нативну в кожному компоненті з прокручуванням."

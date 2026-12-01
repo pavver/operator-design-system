@@ -2,8 +2,6 @@
 
 Multi-line text input that grows with its content and can be resized by the user.
 
-Status: **reviewed** on web.
-
 ## Use
 
 * Notes, messages, descriptions, and other free text longer than one line.

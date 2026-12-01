@@ -2,8 +2,6 @@
 
 Table of text cells with sortable columns, a sticky header, and row selection.
 
-Status: **draft** on web.
-
 ## Use
 
 * Lists of records compared by several attributes: cameras, events, users.

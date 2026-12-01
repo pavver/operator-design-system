@@ -1,0 +1,9 @@
+date = "2026-11-17T01:30:40+02:00"
+status = "draft"
+kind = "new"
+
+[en]
+summary = "New component: floating layer attached to an anchor: the shared base of [Menu](menu.md), [DropdownMenu](dropdown-menu.md), [Combobox](combobox.md), [Tooltip](tooltip.md) and [MarqueeText](marquee-text.md) tooltips."
+
+[uk]
+summary = "Новий компонент: плавучий шар, прикріплений до якоря: спільна основа [Menu](menu.md), [DropdownMenu](dropdown-menu.md), [Combobox](combobox.md), [Tooltip](tooltip.md) та підказок [MarqueeText](marquee-text.md)."

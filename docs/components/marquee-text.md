@@ -3,8 +3,6 @@
 Single-line text for bounded containers.
 Text that does not fit scrolls slowly instead of being cut, and the full text is available in a tooltip.
 
-Status: **draft** on web.
-
 ## Use
 
 * Names, titles, and device labels in rows, headers, and toolbars whose width is limited.

@@ -1,0 +1,9 @@
+date = "2026-11-10T22:50:36+02:00"
+status = "approved"
+kind = "new"
+
+[en]
+summary = "New component: a row of mutually exclusive options with a sliding selection indicator."
+
+[uk]
+summary = "Новий компонент: рядок взаємовиключних варіантів із рухомим індикатором вибору."

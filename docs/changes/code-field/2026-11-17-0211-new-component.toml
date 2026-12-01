@@ -1,0 +1,9 @@
+date = "2026-11-17T02:11:24+02:00"
+status = "draft"
+kind = "new"
+
+[en]
+summary = "New component: multi-line code input with syntax colours, diagnostics and completion: templates, formulas, expressions."
+
+[uk]
+summary = "Новий компонент: багаторядкове введення коду з підсвічуванням синтаксису, діагностикою та автодоповненням: шаблони, формули, вирази."

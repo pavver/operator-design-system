@@ -3,8 +3,6 @@
 Circular value control with pointer capture and keyboard stepping.
 Allows radial tuning of continuous or stepped numeric values.
 
-Status: **draft** on web.
-
 ## Use
 
 * Audio dials, gauge controls, and compact parameter tuning.

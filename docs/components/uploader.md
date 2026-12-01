@@ -3,8 +3,6 @@
 File queue with application-provided upload futures and per-file progress.
 Coordinates picking files, reporting percentage upload progress, handling retries, and item removal.
 
-Status: **draft** on web.
-
 ## Use
 
 * Batch uploading files to a cloud or remote endpoint.
