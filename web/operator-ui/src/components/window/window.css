@@ -1,0 +1,34 @@
+/* ------------------------------------------------------------------ */
+/* Window                                                              */
+/* ------------------------------------------------------------------ */
+/* A raised layer (see core/elevation.css) with one exception: its outline lies outside the bounds,
+   because a window has no frame. The outline is the first shadow, so it is drawn above the raised
+   shadow; neither changes the layout. */
+.op-window {
+  --window-outline: var(--op-window-outline, var(--op-accent));
+  --raised-r: var(--op-window-shadow-blur, var(--op-dim-raised-shadow));
+  --raised-c: var(--op-window-shadow, color-mix(in srgb, var(--op-shadow) 45%, transparent));
+  --raised-frame: 0 0 0 var(--op-window-outline-width, var(--op-dim-border)) var(--window-outline);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 0;
+  color: var(--op-window-text, var(--op-text-primary));
+  background-color: var(--op-window-background, var(--op-background));
+  transition: box-shadow var(--op-motion-state-color) ease;
+}
+.op-window[data-inactive] {
+  --window-outline: var(--op-window-outline-inactive, var(--op-border-strong));
+  --raised-c: var(--op-window-shadow-inactive, color-mix(in srgb, var(--op-shadow) 28%, transparent));
+}
+.op-window[data-maximized] {
+  width: 100%;
+  height: 100%;
+  box-shadow: none;
+}
+.op-window-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}

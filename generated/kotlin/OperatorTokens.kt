@@ -21,6 +21,7 @@ object OperatorDu {
     val PadCard: Dp = 12.0.dp
     val MarginScreen: Dp = 16.0.dp
     val SectionGap: Dp = 24.0.dp
+    val RaisedShadow: Dp = 72.0.dp
     val IconXsmall: Dp = 14.0.dp
     val IconSmall: Dp = 16.0.dp
     val IconMedium: Dp = 18.0.dp
@@ -271,7 +272,7 @@ object OperatorPalettes {
         ripple = Color(0xFFA35C00),
         disabledSurface = Color(0xFFF3F3F3),
         disabledBorder = Color(0xFFE2E2E2),
-        shadow = Color(0x1F000000),
+        shadow = Color(0x80000000),
         statusOnline = Color(0xFF477A2E),
         statusOffline = Color(0xFF000000),
         statusAlarm = Color(0xFFB3361F),

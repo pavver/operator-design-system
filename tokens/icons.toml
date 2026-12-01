@@ -45,3 +45,5 @@ download = { material = "download" }
 filter_list = { material = "filter_list" }
 open_in_new = { material = "open_in_new" }
 colorize = { material = "colorize" }
+crop_square = { material = "crop_square" }
+filter_none = { material = "filter_none" }

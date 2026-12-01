@@ -78,8 +78,8 @@
 | `font_size` | необов'язкове число (TU) | `inherit` | Перевизначає `--op-marquee-text-font-size`. |
 | `line_height` | необов'язкове число (TU) | `inherit` | Перевизначає `--op-marquee-text-line-height`. |
 | `spacing` | необов'язкове число (DU) | `6 DU` | Перевизначає `--op-marquee-text-spacing`. |
-| `tooltip_shadow_y` | необов'язкове число (DU) | `2 DU` | Перевизначає `--op-marquee-text-tooltip-shadow-y`. |
-| `tooltip_shadow_blur` | необов'язкове число (DU) | `6 DU` | Перевизначає `--op-marquee-text-tooltip-shadow-blur`. |
+| `tooltip_shadow_y` | необов'язкове число (DU) | `0 DU` | Перевизначає `--op-marquee-text-tooltip-shadow-y`. |
+| `tooltip_shadow_blur` | необов'язкове число (DU) | `raised_shadow` (`18 DU`) | Перевизначає `--op-marquee-text-tooltip-shadow-blur`. |
 | `content` | слот | немає | Замінює обидві копії тексту; лише одна копія доступна допоміжним технологіям. |
 | `tooltip_slot` | слот | немає | Замінює вміст підказки; tooltip_text залишається типовим значенням. |
 | `class` | необов'язковий рядок | немає | Додається до кореневих класів. |
@@ -110,8 +110,8 @@
 | `font_size` | TU | `--op-marquee-text-font-size` | `inherit` |
 | `line_height` | TU | `--op-marquee-text-line-height` | `inherit` |
 | `spacing` | DU | `--op-marquee-text-spacing` | `6 DU` |
-| `tooltip_shadow_y` | DU | `--op-marquee-text-tooltip-shadow-y` | `2 DU` |
-| `tooltip_shadow_blur` | DU | `--op-marquee-text-tooltip-shadow-blur` | `6 DU` |
+| `tooltip_shadow_y` | DU | `--op-marquee-text-tooltip-shadow-y` | `0 DU` |
+| `tooltip_shadow_blur` | DU | `--op-marquee-text-tooltip-shadow-blur` | `raised_shadow` (`18 DU`) |
 
 Товщина меж залишається фіксованою геометрією, вказаною вище.
 
@@ -121,7 +121,7 @@
 | `--op-marquee-text-tooltip-background` | `surface_alt` |
 | `--op-marquee-text-tooltip-border` | `accent` |
 | `--op-marquee-text-tooltip-text` | `text_primary` |
-| `--op-marquee-text-tooltip-shadow` | `rgb(0 0 0 / 35%)` |
+| `--op-marquee-text-tooltip-shadow` | `shadow` на 45% |
 
 | Слот | Розташування |
 | :--- | :--- |

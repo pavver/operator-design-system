@@ -1,0 +1,11 @@
+date = "2026-12-01T19:53:00+02:00"
+status = "draft"
+kind = "new"
+
+[en]
+summary = "New component: window title bar with the application icon, the title, and minimize, maximize or restore, and close buttons; close tints with `error`, the bar dims in an inactive window."
+check = "Hover and press each window button, compare the active and inactive bars, toggle restore with a title double click, and check that the minimize line sits on the lower edge of the maximize square."
+
+[uk]
+summary = "Новий компонент: смуга заголовка вікна з піктограмою програми, назвою та кнопками згортання, розгортання чи відновлення й закриття; закриття підсвічується кольором `error`, у неактивному вікні смуга тьмяніє."
+check = "Наведіть і натисніть кожну кнопку вікна, порівняйте активну й неактивну смуги, перемкніть відновлення подвійним клацанням по назві та перевірте, що риска згортання стоїть на нижньому краї квадрата розгортання."

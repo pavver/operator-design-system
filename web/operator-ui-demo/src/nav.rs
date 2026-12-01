@@ -22,6 +22,7 @@ pub const NAV: &[(&str, &[&str])] = &[
             "foundations/iconography",
             "foundations/motion",
             "foundations/states",
+            "foundations/elevation",
             "foundations/customization",
         ],
     ),
@@ -146,6 +147,8 @@ pub const NAV: &[(&str, &[&str])] = &[
             "components/parallax",
             "components/space",
             "components/aspect-ratio",
+            "components/window",
+            "components/title-bar",
         ],
     ),
     (

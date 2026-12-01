@@ -167,6 +167,8 @@ pub mod text_field;
 pub mod theme_toggle;
 #[cfg(feature = "timeline")]
 pub mod timeline;
+#[cfg(feature = "title-bar")]
+pub mod title_bar;
 #[cfg(feature = "toast")]
 pub mod toast;
 #[cfg(feature = "toolbar")]
@@ -190,6 +192,8 @@ pub mod value_field;
 pub mod video;
 #[cfg(feature = "virtual-list")]
 pub mod virtual_list;
+#[cfg(feature = "window")]
+pub mod window;
 #[cfg(feature = "wizard")]
 pub mod wizard;
 

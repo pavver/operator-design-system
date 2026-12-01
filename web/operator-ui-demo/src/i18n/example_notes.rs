@@ -366,6 +366,15 @@ pub fn ukrainian(key: &str) -> Option<&'static str> {
         "Metric props and header/footer slots customize VirtualList." => {
             "Параметри розмірів і слоти заголовка й підвала налаштовують VirtualList."
         }
+        "Hover the buttons: close tints with error, the others with hover. Double-click the title to maximize." => {
+            "Наведіть на кнопки: закриття підсвічується кольором error, решта — hover. Двічі клацніть заголовок, щоб розгорнути."
+        }
+        "Two overlapping windows: the active one has the accent outline and the stronger shadow. A maximized window has neither." => {
+            "Два вікна, що перекриваються: активне має контур accent і сильнішу тінь. Розгорнуте вікно не має ні того, ні іншого."
+        }
+        "Custom outline width, shadow blur and colors via CSS variables." => {
+            "Власна товщина контуру, розмиття тіні та кольори через CSS-змінні."
+        }
         _ => return None,
     })
 }

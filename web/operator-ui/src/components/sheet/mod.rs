@@ -109,7 +109,7 @@ pub fn Sheet(
             >
                 <div
                     node_ref=panel
-                    class="op-sheet"
+                    class="op-sheet op-raised"
                     role="dialog"
                     aria-modal="true"
                     aria-label=move || label.get()

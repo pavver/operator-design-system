@@ -22,7 +22,7 @@
 | Висота | Щонайменше `12 DU`; зростає з переносами тексту. |
 | Внутрішній відступ | `1 DU` по вертикалі, `3 DU` на початку, `1 DU` у кінці. |
 | Початкова смуга | `0.5 DU` у кольорі тону. |
-| Контур | `0.25 DU` у кольорі `border` плюс м'яка тінь. |
+| Контур | `0.25 DU` у кольорі `accent` плюс [тінь піднятого шару](../foundations/elevation.md). |
 | Піктограма | `icon_xlarge` (`8 DU`), колір тону. |
 | Високе компонування | Від 4 рядків перенесеного тексту: заголовок із піктограмою, назвою тону (великими літерами у стилі `caption`, колір тону), дією та кнопкою закриття; текст займає всю ширину нижче, нижній внутрішній відступ `3 DU`. |
 | Кнопки | Дія та закриття мають висоту `8 DU`; дія — підпис великими літерами у стилі `caption` в кольорі `accent`. |
@@ -118,7 +118,7 @@
 | `min_height` | DU | `--op-toast-min-height` | `row_control` |
 | `padding_y` | DU | `--op-toast-padding-y` | `pad_tight` |
 | `padding_start` | DU | `--op-toast-padding-start` | `pad_card` |
-| `shadow_blur` | DU | `--op-toast-shadow-blur` | `6 DU` |
+| `shadow_blur` | DU | `--op-toast-shadow-blur` | `raised_shadow` (`18 DU`) |
 | `label_font_size` | TU | `--op-toast-label-font-size` | `caption_size` |
 | `label_line_height` | TU | `--op-toast-label-line-height` | `caption_line` |
 | `text_padding_end` | DU | `--op-toast-text-padding-end` | `pad_small` |
@@ -129,14 +129,14 @@
 | `close_icon_size` | DU | `--op-toast-close-icon-size` | `icon_small` (`4 DU`) |
 | `letter_spacing` | TU | `--op-toast-letter-spacing` | `0.04em (relative to caption size)` |
 | `padding_end` | DU | `--op-toast-padding-end` | `pad_tight` |
-| `shadow_y` | DU | `--op-toast-shadow-y` | `2 DU` |
+| `shadow_y` | DU | `--op-toast-shadow-y` | `0 DU` |
 
 | Змінна кольору | Типове значення |
 | :--- | :--- |
 | `--op-toast-background` | `surface` |
 | `--op-toast-tone` | `var(--tone)` |
-| `--op-toast-border` | `border` |
-| `--op-toast-shadow` | `rgb(0 0 0 / 35%)` |
+| `--op-toast-border` | `accent` |
+| `--op-toast-shadow` | `shadow` на 45% |
 | `--op-toast-text` | `text_primary` |
 | `--op-toast-action` | `accent` |
 | `--op-toast-secondary` | `text_secondary` |

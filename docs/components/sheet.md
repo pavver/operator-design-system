@@ -11,7 +11,8 @@ Status: **reviewed** on web.
 | :--- | :--- |
 | Side sheet width | `size` (default `75 DU`), at most 85% of the viewport. |
 | Bottom sheet height | Content height, at most `size` and 85% of the viewport. |
-| Background | `surface`; a `0.25 DU` `border` on the edge facing the content. |
+| Background | `surface`; a `0.25 DU` `accent` line on the edge facing the content. |
+| Shadow | The [raised shadow](../foundations/elevation.md). |
 | Header | Optional, at least `12 DU`: title in `row_title` style, close button, `divider` below. |
 | Handle | Bottom sheet only: `10 DU` × `1 DU` `border_strong` bar, `2 DU` from the top. |
 | Scrim | Black at 55%. |
@@ -86,7 +87,7 @@ Metric props write the corresponding variables; an explicit `style` declaration 
 | :--- | :--- |
 | `--op-sheet-scrim` | `rgb(0 0 0 / 55%)` |
 | `--op-sheet-background` | `surface` |
-| `--op-sheet-border` | `border` |
+| `--op-sheet-border` | `accent` |
 | `--op-sheet-handle` | `border_strong` |
 | `--op-sheet-divider` | `divider` |
 | `--op-sheet-text` | `text_primary` |

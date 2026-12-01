@@ -78,8 +78,8 @@ A click calls `on_click`, unless it ends a long press or closes the tooltip.
 | `font_size` | optional number (TU) | `inherit` | Overrides `--op-marquee-text-font-size`. |
 | `line_height` | optional number (TU) | `inherit` | Overrides `--op-marquee-text-line-height`. |
 | `spacing` | optional number (DU) | `6 DU` | Overrides `--op-marquee-text-spacing`. |
-| `tooltip_shadow_y` | optional number (DU) | `2 DU` | Overrides `--op-marquee-text-tooltip-shadow-y`. |
-| `tooltip_shadow_blur` | optional number (DU) | `6 DU` | Overrides `--op-marquee-text-tooltip-shadow-blur`. |
+| `tooltip_shadow_y` | optional number (DU) | `0 DU` | Overrides `--op-marquee-text-tooltip-shadow-y`. |
+| `tooltip_shadow_blur` | optional number (DU) | `raised_shadow` (`18 DU`) | Overrides `--op-marquee-text-tooltip-shadow-blur`. |
 | `content` | slot | none | Replaces both text copies; only one copy is exposed to assistive technology. |
 | `tooltip_slot` | slot | none | Replaces tooltip content; tooltip_text remains the default. |
 | `class` | optional string | none | Added to the root classes. |
@@ -110,8 +110,8 @@ Private overlay forwarding copies public tooltip variables to the portalled Popo
 | `font_size` | TU | `--op-marquee-text-font-size` | `inherit` |
 | `line_height` | TU | `--op-marquee-text-line-height` | `inherit` |
 | `spacing` | DU | `--op-marquee-text-spacing` | `6 DU` |
-| `tooltip_shadow_y` | DU | `--op-marquee-text-tooltip-shadow-y` | `2 DU` |
-| `tooltip_shadow_blur` | DU | `--op-marquee-text-tooltip-shadow-blur` | `6 DU` |
+| `tooltip_shadow_y` | DU | `--op-marquee-text-tooltip-shadow-y` | `0 DU` |
+| `tooltip_shadow_blur` | DU | `--op-marquee-text-tooltip-shadow-blur` | `raised_shadow` (`18 DU`) |
 
 Border widths remain the fixed geometry specified above.
 
@@ -121,7 +121,7 @@ Border widths remain the fixed geometry specified above.
 | `--op-marquee-text-tooltip-background` | `surface_alt` |
 | `--op-marquee-text-tooltip-border` | `accent` |
 | `--op-marquee-text-tooltip-text` | `text_primary` |
-| `--op-marquee-text-tooltip-shadow` | `rgb(0 0 0 / 35%)` |
+| `--op-marquee-text-tooltip-shadow` | `shadow` at 45% |
 
 | Slot | Place |
 | :--- | :--- |

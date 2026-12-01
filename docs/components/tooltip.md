@@ -16,7 +16,7 @@ Status: **draft** on web.
 | Property | Value |
 | :--- | :--- |
 | Type | `caption` style. |
-| Background | `surface_alt` with the shared [Popover](popover.md) `0.25 DU` `accent` frame and the same drop shadow as [Menu](menu.md), so it stands out from the page. |
+| Background | `surface_alt` with the shared [Popover](popover.md) `0.25 DU` `accent` frame and the [raised shadow](../foundations/elevation.md), so it stands out from the page. |
 | Padding | `1 DU` × `2 DU`. |
 | Width | Content width, up to `75 DU`; at most 6 lines, then an ellipsis. |
 | Offset | `1.5 DU` from the anchor. |
@@ -78,8 +78,8 @@ Metric props write the corresponding variables; an explicit `style` declaration 
 | :--- | :--- | :--- | :--- |
 | `padding_y` | DU | `--op-tooltip-padding-y` | `pad_tight` |
 | `padding_x` | DU | `--op-tooltip-padding-x` | `gutter` |
-| `shadow_y` | DU | `--op-tooltip-shadow-y` | `2 DU` |
-| `shadow_blur` | DU | `--op-tooltip-shadow-blur` | `6 DU` |
+| `shadow_y` | DU | `--op-tooltip-shadow-y` | `0 DU` |
+| `shadow_blur` | DU | `--op-tooltip-shadow-blur` | `raised_shadow` (`18 DU`) |
 | `font_size` | TU | `--op-tooltip-font-size` | `caption_size` |
 | `line_height` | TU | `--op-tooltip-line-height` | `caption_line` |
 | `offset` | DU | `--op-tooltip-offset` | `1.5 DU` |
@@ -89,7 +89,7 @@ Metric props write the corresponding variables; an explicit `style` declaration 
 | :--- | :--- |
 | `--op-tooltip-background` | `surface_alt` |
 | `--op-tooltip-border` | `accent` |
-| `--op-tooltip-shadow` | `rgb(0 0 0 / 35%)` |
+| `--op-tooltip-shadow` | `shadow` at 45% |
 | `--op-tooltip-text` | `text_primary` |
 
 | Slot | Place |

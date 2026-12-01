@@ -31,6 +31,7 @@ pad_content = 2.5
 pad_card = 3.0
 margin_screen = 4.0
 section_gap = 6.0
+raised_shadow = 18.0
 
 icon_xsmall = 3.5
 icon_small = 4.0
@@ -239,7 +240,7 @@ selection = "#F5E6D0"
 ripple = "#A35C00"
 disabled_surface = "#F3F3F3"
 disabled_border = "#E2E2E2"
-shadow = "#0000001F"
+shadow = "#00000080"
 status_online = "#477A2E"
 status_offline = "#000000"
 status_alarm = "#B3361F"

@@ -4,11 +4,12 @@
   z-index: 60;
   width: max-content;
   padding: var(--op-tooltip-padding-y, var(--op-dim-pad-tight)) var(--op-tooltip-padding-x, var(--op-dim-gutter));
-  /* Raised layer, like Menu: sunken fill, the shared accent frame and a drop shadow separate it from the page. */
+  /* Raised layer, like Menu: sunken fill, the shared accent frame and the raised shadow separate it from the page. */
   background-color: var(--op-tooltip-background, var(--op-surface-alt));
   --op-popover-border: var(--op-tooltip-border, var(--op-accent));
-  box-shadow:
-    0 var(--op-tooltip-shadow-y, calc(var(--op-du) * 2)) var(--op-tooltip-shadow-blur, calc(var(--op-du) * 6)) var(--op-tooltip-shadow, var(--op-shadow));
+  --raised-r: var(--op-tooltip-shadow-blur, var(--op-dim-raised-shadow));
+  --raised-y: var(--op-tooltip-shadow-y, 0px);
+  --raised-c: var(--op-tooltip-shadow, color-mix(in srgb, var(--op-shadow) 45%, transparent));
   color: var(--op-tooltip-text, var(--op-text-primary));
   white-space: normal;
   overflow-wrap: anywhere;

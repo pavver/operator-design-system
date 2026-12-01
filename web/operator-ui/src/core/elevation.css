@@ -1,0 +1,23 @@
+/* ------------------------------------------------------------------ */
+/* Raised layers (see docs/foundations/elevation.md)                   */
+/* ------------------------------------------------------------------ */
+/* Every layer drawn above the page casts the same even shadow.
+   Three spread shadows follow one falloff curve along the sides and around the corners: a single
+   blurred shadow fades to a quarter at the corners, these keep the corners as dark as the sides.
+   Layer spread, blur and share of the edge strength, in parts of the shadow width:
+   0.43 / 0.48 / 47%, 0.06 / 0.07 / 34%, 0.20 / 0.18 / 42%.
+   A component tunes the shadow through these private variables:
+     --raised-r      shadow width
+     --raised-c      color at the layer edge
+     --raised-y      vertical offset
+     --raised-frame  its own inner frame shadows, drawn above the shadow */
+.op-raised {
+  --raised-r: var(--op-dim-raised-shadow);
+  --raised-c: color-mix(in srgb, var(--op-shadow) 45%, transparent);
+  --raised-y: 0px;
+  box-shadow:
+    var(--raised-frame, 0 0 0 0 transparent),
+    0 var(--raised-y) calc(var(--raised-r) * 0.07) calc(var(--raised-r) * 0.06) color-mix(in srgb, var(--raised-c) 34%, transparent),
+    0 var(--raised-y) calc(var(--raised-r) * 0.18) calc(var(--raised-r) * 0.2) color-mix(in srgb, var(--raised-c) 42%, transparent),
+    0 var(--raised-y) calc(var(--raised-r) * 0.48) calc(var(--raised-r) * 0.43) color-mix(in srgb, var(--raised-c) 47%, transparent);
+}

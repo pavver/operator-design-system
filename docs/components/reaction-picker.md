@@ -18,7 +18,7 @@ Tap any quick reaction to dispatch immediately, or click the expand button to vi
 | Property | Value |
 | :--- | :--- |
 | Corner radius | `0 DU` (standard square geometry). |
-| Standard border | `0.25 DU` dialog outline border. |
+| Standard border | `0.25 DU` dialog outline border in `accent`, with the [raised shadow](../foundations/elevation.md) around the dialog. |
 | Dialog width | `85 DU` (`--op-reaction-picker-width`). |
 | Dialog max height | `110 DU` (`--op-reaction-picker-max-height`). |
 | Cell size | `9 DU` (`--op-reaction-picker-cell-size`). |

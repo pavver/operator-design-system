@@ -19,7 +19,7 @@
 | Висота | До `100 DU`; довший вміст прокручується всередині картки. |
 | Внутрішній відступ | `pad_card`; між блоками вмісту `pad_tight`. |
 | Відстань | `1.5 DU` від якоря. |
-| Поверхня | `surface_alt`, спільна рамка [Popover](popover.md) `0.25 DU` у кольорі `accent` всередині меж і тінь піднятого шару, як у [Menu](menu.md). |
+| Поверхня | `surface_alt`, спільна рамка [Popover](popover.md) `0.25 DU` у кольорі `accent` всередині меж і [тінь піднятого шару](../foundations/elevation.md), як у [Menu](menu.md). |
 
 ## Поведінка
 
@@ -70,8 +70,8 @@
 
 | Метричний проп | Одиниця | Змінна | Типове значення |
 | :--- | :--- | :--- | :--- |
-| `shadow_y` | DU | `--op-hover-card-shadow-y` | `2 DU` |
-| `shadow_blur` | DU | `--op-hover-card-shadow-blur` | `6 DU` |
+| `shadow_y` | DU | `--op-hover-card-shadow-y` | `0 DU` |
+| `shadow_blur` | DU | `--op-hover-card-shadow-blur` | `raised_shadow` (`18 DU`) |
 | `viewport_margin` | DU | `--op-hover-card-viewport-margin` | `margin_screen` |
 | `padding` | DU | `--op-hover-card-padding` | `pad_card` |
 | `gap` | DU | `--op-hover-card-gap` | `pad_tight` |
@@ -86,7 +86,7 @@
 | :--- | :--- |
 | `--op-hover-card-background` | `surface_alt` |
 | `--op-hover-card-border` | `accent` |
-| `--op-hover-card-shadow` | `rgb(0 0 0 / 35%)` |
+| `--op-hover-card-shadow` | `shadow` на 45% |
 | `--op-hover-card-text` | `text_primary` |
 
 | Слот | Розташування |

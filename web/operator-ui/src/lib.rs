@@ -185,6 +185,8 @@ pub mod prelude {
     pub use crate::components::theme_toggle::*;
     #[cfg(feature = "timeline")]
     pub use crate::components::timeline::*;
+    #[cfg(feature = "title-bar")]
+    pub use crate::components::title_bar::*;
     #[cfg(feature = "toast")]
     pub use crate::components::toast::*;
     #[cfg(feature = "toolbar")]
@@ -227,6 +229,8 @@ pub mod prelude {
     pub use crate::components::video_stream::*;
     #[cfg(feature = "virtual-list")]
     pub use crate::components::virtual_list::*;
+    #[cfg(feature = "window")]
+    pub use crate::components::window::*;
     #[cfg(feature = "wizard")]
     pub use crate::components::wizard::*;
     #[cfg(feature = "observers")]

@@ -90,6 +90,7 @@ mod text_area;
 mod text_field;
 mod theme_toggle;
 mod timeline;
+mod title_bar;
 mod toast;
 mod toolbar;
 mod tooltip;
@@ -98,6 +99,7 @@ mod value_fields;
 mod video;
 mod video_stream;
 mod virtual_list;
+mod window;
 mod wizard;
 
 use leptos::prelude::AnyView;
@@ -126,6 +128,8 @@ pub fn examples(slug: &str) -> Option<(fn() -> AnyView, bool)> {
         "components/status-badge" => (status_badge::status_badge, false),
         "components/avatar" => (avatar::avatar, false),
         "components/header" => (header::header, false),
+        "components/title-bar" => (title_bar::title_bar, false),
+        "components/window" => (window::window, false),
         "components/confirm-dialog" => (confirm_dialog::confirm_dialog, true),
         "components/console-terminal" => (console_terminal::console, false),
         "components/marquee-text" => (marquee_text::marquee, false),

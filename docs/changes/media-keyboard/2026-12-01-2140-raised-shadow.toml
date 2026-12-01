@@ -1,0 +1,11 @@
+date = "2026-12-01T21:40:00+02:00"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "An anchored keyboard gets the raised shadow from its [Popover](../components/popover.md) layer; a keyboard without an anchor is part of the page and no longer has a shadow."
+check = "Compare the anchored and the inline keyboard: only the anchored one has a shadow."
+
+[uk]
+summary = "Прив'язана клавіатура отримує тінь піднятого шару від свого шару [Popover](../components/popover.md); клавіатура без прив'язки є частиною сторінки й більше не має тіні."
+check = "Порівняйте прив'язану й вбудовану клавіатури: тінь має лише прив'язана."

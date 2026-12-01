@@ -20,7 +20,6 @@
   border: calc(var(--op-du) * 0.25) solid var(--op-media-keyboard-border);
   box-sizing: border-box;
   overflow: hidden;
-  box-shadow: 0 calc(var(--op-du) * 2) calc(var(--op-du) * 6) var(--op-shadow);
   z-index: 9999;
 }
 
@@ -107,4 +106,4 @@
 
 /* In a floating layer the shared accent frame of Popover replaces the panel outline. */
 .op-media-keyboard-layer { --op-popover-border: var(--op-media-keyboard-layer-border, var(--op-accent)); }
-.op-media-keyboard-layer > .op-media-keyboard { border-width: 0; }
+.op-media-keyboard-layer > .op-media-keyboard { border-width: 0; box-shadow: none; }

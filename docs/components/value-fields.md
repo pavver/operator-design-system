@@ -277,8 +277,8 @@ All text-like inputs provide the same six field slots.
 | `unit_padding_x` | DU | `--op-field-unit-padding-x` | `pad_card` | NumberField |
 | `unit_gap` | DU | `--op-field-unit-gap` | `pad_tight` | NumberField |
 | `icon_size` | DU | `--op-field-icon-size` | `icon_small` (`4 DU`); `icon_field` (`5 DU`) for picker arrows | DateTimeField, DateRangeField, ColorField, TimeField, DurationField, Calendar |
-| `popup_shadow_y` | DU | `--op-field-popup-shadow-y` | `2 DU` | DateTimeField, DateRangeField, ColorField, TimeField, DurationField |
-| `popup_shadow_blur` | DU | `--op-field-popup-shadow-blur` | `6 DU` | DateTimeField, DateRangeField, ColorField, TimeField, DurationField |
+| `popup_shadow_y` | DU | `--op-field-popup-shadow-y` | `0 DU` | DateTimeField, DateRangeField, ColorField, TimeField, DurationField |
+| `popup_shadow_blur` | DU | `--op-field-popup-shadow-blur` | `raised_shadow` (`18 DU`) | DateTimeField, DateRangeField, ColorField, TimeField, DurationField |
 | `calendar_padding` | DU | `--op-field-calendar-padding` | `pad_tight` | DateTimeField |
 | `calendar_cell_size` | DU | `--op-field-calendar-cell-size` | `row_compact` | DateTimeField, DateRangeField |
 | `calendar_header_height` | DU | `--op-field-calendar-header-height` | `row_compact` | DateTimeField |
@@ -323,7 +323,7 @@ All text-like inputs provide the same six field slots.
 | `--op-field-pressed` | `pressed` |
 | `--op-field-accent` | `accent` |
 | `--op-field-on-accent` | `on_accent` |
-| `--op-field-popup-shadow` | `existing black at 35% opacity` |
+| `--op-field-popup-shadow` | `shadow` at 45% |
 | `--op-field-swatch-border` | `existing black at 25% opacity` |
 | `--op-field-surface-alt` | `surface_alt` for the ClockPicker dial and readout |
 | `--op-field-range` | `accent` at 22% for the days inside a range |

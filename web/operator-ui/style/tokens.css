@@ -15,6 +15,7 @@
   --op-dim-pad-card: calc(var(--op-du) * 3);
   --op-dim-margin-screen: calc(var(--op-du) * 4);
   --op-dim-section-gap: calc(var(--op-du) * 6);
+  --op-dim-raised-shadow: calc(var(--op-du) * 18);
   --op-dim-icon-xsmall: calc(var(--op-du) * 3.5);
   --op-dim-icon-small: calc(var(--op-du) * 4);
   --op-dim-icon-medium: calc(var(--op-du) * 4.5);
@@ -193,7 +194,7 @@
   --op-ripple: #A35C00;
   --op-disabled-surface: #F3F3F3;
   --op-disabled-border: #E2E2E2;
-  --op-shadow: #0000001F;
+  --op-shadow: #00000080;
   --op-status-online: #477A2E;
   --op-status-offline: #000000;
   --op-status-alarm: #B3361F;

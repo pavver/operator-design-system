@@ -18,7 +18,7 @@ On phones, it docks to the bottom edge and replaces the software virtual keyboar
 | Property | Value |
 | :--- | :--- |
 | Corner radius | `0 DU` (standard square geometry). |
-| Standard border | `0.25 DU` container outline border; as a Popover on desktop, the shared `0.25 DU` `accent` frame of [Popover](popover.md) replaces it. |
+| Standard border | `0.25 DU` container outline border; as a Popover on desktop, the shared `0.25 DU` `accent` frame of [Popover](popover.md) replaces it and adds the [raised shadow](../foundations/elevation.md); without an anchor the keyboard is part of the page and has no shadow. |
 | Desktop width | `85 DU` (`--op-media-keyboard-width`). |
 | Height | `70 DU` (`--op-media-keyboard-height`). |
 

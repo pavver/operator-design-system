@@ -81,7 +81,6 @@
   background: var(--op-reaction-picker-bg);
   border: calc(var(--op-du) * 0.25) solid var(--op-reaction-picker-accent);
   box-sizing: border-box;
-  box-shadow: 0 calc(var(--op-du) * 2) calc(var(--op-du) * 6) var(--op-shadow);
   z-index: 9999;
 }
 

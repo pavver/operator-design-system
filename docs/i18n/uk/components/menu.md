@@ -18,7 +18,7 @@
 | Ширина | Від `45 DU` до `80 DU`, за найдовшим елементом. |
 | Висота | За висотою вмісту, щонайбільше висота області перегляду мінус `8 DU`, далі прокручується. |
 | Внутрішній відступ | `1 DU` над елементами та під ними. |
-| Контур | Спільна рамка [Popover](popover.md), `0.25 DU` у кольорі `accent`, плюс м'яка тінь. |
+| Контур | Спільна рамка [Popover](popover.md), `0.25 DU` у кольорі `accent`, плюс [тінь піднятого шару](../foundations/elevation.md). |
 | Елемент | Висота щонайменше `8 DU`, початковий внутрішній відступ `2 DU`, кінцевий `3 DU`. |
 | Слот піктограми | `icon_small` (`4 DU`), залишається порожнім для елементів без піктограми, щоб підписи вирівнювалися. |
 | Сполучення клавіш | Стиль `caption`, `text_secondary`, у кінці. |
@@ -116,8 +116,8 @@
 | `min_width` | DU | `--op-menu-min-width` | `45 DU` |
 | `max_width` | DU | `--op-menu-max-width` | `80 DU` |
 | `viewport_margin` | DU | `--op-menu-viewport-margin` | `margin_screen` |
-| `shadow_y` | DU | `--op-menu-shadow-y` | `2 DU` |
-| `shadow_blur` | DU | `--op-menu-shadow-blur` | `6 DU` |
+| `shadow_y` | DU | `--op-menu-shadow-y` | `0 DU` |
+| `shadow_blur` | DU | `--op-menu-shadow-blur` | `raised_shadow` (`18 DU`) |
 | `gap` | DU | `--op-menu-gap` | `gutter` |
 | `item_height` | DU | `--op-menu-item-height` | `row_compact` |
 | `padding_end` | DU | `--op-menu-padding-end` | `pad_card` |
@@ -135,7 +135,7 @@
 | :--- | :--- |
 | `--op-menu-background` | `surface` |
 | `--op-menu-border` | `accent` |
-| `--op-menu-shadow` | `rgb(0 0 0 / 35%)` |
+| `--op-menu-shadow` | `shadow` на 45% |
 | `--op-menu-text` | `text_primary` |
 | `--op-menu-hover` | `hover` |
 | `--op-menu-focus` | `accent` |

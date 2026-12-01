@@ -18,7 +18,7 @@ Status: **reviewed** on web.
 | Width | `45 DU` to `80 DU`, from the longest item. |
 | Height | Content height, at most the viewport minus `8 DU`, then scrolls. |
 | Padding | `1 DU` above and below the items. |
-| Outline | The shared [Popover](popover.md) frame, `0.25 DU` `accent`, plus a soft drop shadow. |
+| Outline | The shared [Popover](popover.md) frame, `0.25 DU` `accent`, plus the [raised shadow](../foundations/elevation.md). |
 | Item | At least `8 DU` tall, `2 DU` start and `3 DU` end padding. |
 | Icon slot | `icon_small` (`4 DU`), kept empty for items without an icon so labels align. |
 | Shortcut | `caption` style, `text_secondary`, at the end. |
@@ -116,8 +116,8 @@ Metric props write the corresponding variables; an explicit `style` declaration 
 | `min_width` | DU | `--op-menu-min-width` | `45 DU` |
 | `max_width` | DU | `--op-menu-max-width` | `80 DU` |
 | `viewport_margin` | DU | `--op-menu-viewport-margin` | `margin_screen` |
-| `shadow_y` | DU | `--op-menu-shadow-y` | `2 DU` |
-| `shadow_blur` | DU | `--op-menu-shadow-blur` | `6 DU` |
+| `shadow_y` | DU | `--op-menu-shadow-y` | `0 DU` |
+| `shadow_blur` | DU | `--op-menu-shadow-blur` | `raised_shadow` (`18 DU`) |
 | `gap` | DU | `--op-menu-gap` | `gutter` |
 | `item_height` | DU | `--op-menu-item-height` | `row_compact` |
 | `padding_end` | DU | `--op-menu-padding-end` | `pad_card` |
@@ -135,7 +135,7 @@ Metric props write the corresponding variables; an explicit `style` declaration 
 | :--- | :--- |
 | `--op-menu-background` | `surface` |
 | `--op-menu-border` | `accent` |
-| `--op-menu-shadow` | `rgb(0 0 0 / 35%)` |
+| `--op-menu-shadow` | `shadow` at 45% |
 | `--op-menu-text` | `text_primary` |
 | `--op-menu-hover` | `hover` |
 | `--op-menu-focus` | `accent` |

@@ -107,12 +107,14 @@ draft = [
     "text-field",
     "time-field",
     "timeline",
+    "title-bar",
     "toolbar",
     "tooltip",
     "tree",
     "uploader",
     "video",
     "virtual-list",
+    "window",
     "wizard",
 ]
 
@@ -237,11 +239,13 @@ toast = ["primitives"]
 toolbar = ["icon-button", "menu", "tooltip"]
 time-field = ["field", "popover", "primitives"]
 timeline = ["primitives"]
+title-bar = ["primitives"]
 tree = ["primitives", "virtual-list"]
 tooltip = ["popover"]
 video = ["primitives"]
 video-stream = ["action-button", "aspect-ratio", "icon-button", "primitives", "web-sys/HtmlVideoElement", "web-sys/MediaStream"]
 uploader = ["action-button", "file-field", "linear-progress", "primitives"]
 virtual-list = ["scrollbar"]
+window = ["title-bar"]
 wizard = ["action-button", "icon-button", "primitives"]
 

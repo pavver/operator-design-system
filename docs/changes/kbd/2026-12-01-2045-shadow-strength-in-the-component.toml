@@ -1,0 +1,11 @@
+date = "2026-12-01T20:45:00+02:00"
+status = "draft"
+kind = "fix"
+
+[en]
+summary = "The key shadow now uses the `shadow` color at 35%, as the other specifications state, instead of the raw token; the theme sets only its color (`#000000` dark, `#00000080` light)."
+check = "Compare the key depth in the dark and the light theme: lighter than before in the dark theme, slightly stronger than before in the light theme."
+
+[uk]
+summary = "Тінь клавіші тепер використовує колір `shadow` на 35%, як і в інших специфікаціях, а не сам токен; тема задає лише її колір (`#000000` у темній, `#00000080` у світлій)."
+check = "Порівняйте глибину клавіші в темній і світлій темах: у темній слабша, ніж раніше, у світлій трохи сильніша."

@@ -37,6 +37,7 @@ It is measured hidden in the first frame and shown placed in the next one, so it
 | :--- | :--- |
 | Surface | `surface`. |
 | Frame | `0.25 DU` `accent` border inside the bounds, the same for every floating layer. |
+| Shadow | The [raised shadow](../foundations/elevation.md); the layer on top of the popover tunes it through its own variables. |
 
 Components built on Popover keep this frame and only map its color to their own variable, for example `--op-menu-border`.
 

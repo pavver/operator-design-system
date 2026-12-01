@@ -1,0 +1,11 @@
+date = "2026-12-01T21:40:00+02:00"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "Built on [Dialog](../components/dialog.md), it now has the `accent` outline and the raised shadow."
+check = "Open it in the dark and the light theme and check that the shadow is even on every side, has no downward offset, and is as dark at the corners as along the sides."
+
+[uk]
+summary = "Побудований на [Dialog](../components/dialog.md), тепер має контур `accent` і тінь піднятого шару."
+check = "Відкрийте його в темній і світлій темах і перевірте, що тінь рівномірна з усіх боків, не зсунута донизу й у кутах така ж темна, як уздовж сторін."

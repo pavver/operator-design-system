@@ -13,7 +13,8 @@
 | :--- | :--- |
 | Ширина | `clamp(75 DU, 90% of the viewport, 140 DU)`, не ширше за область перегляду. |
 | Висота | За висотою вмісту, щонайбільше висота області перегляду мінус `8 DU`; тіло прокручується. |
-| Тло | `surface` із контуром стану з [states.md](../foundations/states.md). |
+| Тло | `surface` із контуром стану з [states.md](../foundations/states.md), у спокої `accent`. |
+| Тінь | [тінь піднятого шару](../foundations/elevation.md). |
 | Заголовок | Заголовок у стилі `screen_title`; кнопка закриття в кінці, якщо діалог не має дії підтвердження; знизу `0.25 DU` у кольорі `divider`. |
 | Внутрішній відступ заголовка | `2 DU`, на початку `4 DU`. |
 | Тіло | Внутрішній відступ `4 DU`, проміжок між блоками `3 DU`. |
@@ -102,7 +103,7 @@
 | `--op-dialog-background` | `surface` |
 | `--op-dialog-divider` | `divider` |
 | `--op-dialog-text` | `text_primary` |
-| `--op-dialog-border` | `border` |
+| `--op-dialog-border` | `accent` |
 | `--op-dialog-success` | `success` |
 | `--op-dialog-error` | `error` |
 | `--op-dialog-pending` | `pending` |

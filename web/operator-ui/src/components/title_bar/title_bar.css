@@ -1,0 +1,97 @@
+/* ------------------------------------------------------------------ */
+/* TitleBar                                                            */
+/* ------------------------------------------------------------------ */
+.op-title-bar {
+  --title-bar-fg: var(--op-title-bar-text, var(--op-text-primary));
+  --title-bar-glyph: var(--op-title-bar-icon, var(--op-icon));
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: var(--op-title-bar-height, var(--op-dim-row-compact));
+  flex: none;
+  background-color: var(--op-title-bar-background, var(--op-surface));
+  transition: background-color var(--op-motion-state-color) ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.op-title-bar[data-inactive] {
+  --title-bar-fg: var(--op-title-bar-text-inactive, var(--op-text-disabled));
+  --title-bar-glyph: var(--op-title-bar-icon-inactive, var(--op-icon-disabled));
+  background-color: var(--op-title-bar-background-inactive, var(--op-background));
+}
+.op-title-bar-drag {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--op-title-bar-gap, var(--op-dim-gutter));
+  padding-inline-start: var(--op-title-bar-padding-start, var(--op-dim-gutter));
+}
+.op-title-bar-leading {
+  display: flex;
+  align-items: center;
+  flex: none;
+  color: var(--title-bar-glyph);
+  transition: color var(--op-motion-state-color) ease;
+}
+.op-title-bar-app-icon { --op-icon-size: var(--op-title-bar-icon-size, var(--op-dim-icon-large)); }
+.op-title-bar-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--title-bar-fg);
+  font-size: var(--op-title-bar-font-size, var(--op-type-body-size));
+  line-height: var(--op-title-bar-line-height, var(--op-type-body-line));
+  font-weight: var(--op-type-body-weight);
+  transition: color var(--op-motion-state-color) ease;
+}
+.op-title-bar-actions { display: flex; align-items: center; flex: none; }
+
+/* Window buttons: edge to edge, no outline and no ripple (see the spec exception). */
+.op-title-bar-button {
+  --title-bar-button-bg: transparent;
+  --title-bar-button-fg: var(--title-bar-glyph);
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  width: var(--op-title-bar-button-width, var(--op-dim-row-control));
+  flex: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--title-bar-button-fg);
+  background-color: var(--title-bar-button-bg);
+  transition: background-color var(--op-motion-state-color) ease, color var(--op-motion-state-color) ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.op-title-bar-button:focus-visible { outline-offset: calc(var(--op-dim-border-thick) * -1); }
+.op-title-bar-button .op-icon { --op-icon-size: var(--op-title-bar-glyph-size, var(--op-dim-icon-large)); }
+.op-title-bar-button[data-kind="maximize"] .op-icon { --op-icon-size: var(--op-title-bar-square-glyph-size, var(--op-dim-icon-small)); }
+/* Lowers the minimize line onto the lower edge of the maximize square. */
+.op-title-bar-button[data-kind="minimize"] .op-icon {
+  transform: translateY(var(--op-title-bar-minimize-offset, calc(var(--op-du) * 1.25)));
+}
+
+@media (hover: hover) {
+  .op-title-bar-button:hover {
+    --title-bar-button-bg: var(--op-title-bar-hover, var(--op-hover));
+    --title-bar-button-fg: var(--op-title-bar-icon, var(--op-icon));
+  }
+  .op-title-bar-button[data-kind="close"]:hover {
+    --title-bar-button-bg: color-mix(in srgb, var(--op-title-bar-danger, var(--op-error)) 22%, transparent);
+    --title-bar-button-fg: var(--op-title-bar-danger, var(--op-error));
+  }
+}
+.op-title-bar-button:active {
+  --title-bar-button-bg: var(--op-title-bar-pressed, var(--op-pressed));
+  --title-bar-button-fg: var(--op-title-bar-icon, var(--op-icon));
+}
+.op-title-bar-button[data-kind="close"]:active {
+  --title-bar-button-bg: color-mix(in srgb, var(--op-title-bar-danger, var(--op-error)) 30%, transparent);
+  --title-bar-button-fg: var(--op-title-bar-danger, var(--op-error));
+}

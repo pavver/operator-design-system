@@ -27,6 +27,8 @@
   background-color: var(--op-marquee-text-tooltip-background, var(--op-surface-alt));
   color: var(--op-marquee-text-tooltip-text, var(--op-text-primary));
   --op-popover-border: var(--op-marquee-text-tooltip-border, var(--op-accent));
-  box-shadow: 0 var(--op-marquee-text-tooltip-shadow-y, calc(var(--op-du) * 2)) var(--op-marquee-text-tooltip-shadow-blur, calc(var(--op-du) * 6)) var(--op-marquee-text-tooltip-shadow, var(--op-shadow));
+  --raised-r: var(--op-marquee-text-tooltip-shadow-blur, var(--op-dim-raised-shadow));
+  --raised-y: var(--op-marquee-text-tooltip-shadow-y, 0px);
+  --raised-c: var(--op-marquee-text-tooltip-shadow, color-mix(in srgb, var(--op-shadow) 45%, transparent));
 }
 .op-marquee-tooltip-content { max-width: var(--op-marquee-text-tooltip-max-width, calc(var(--op-du) * 75)); }

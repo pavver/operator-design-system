@@ -8,6 +8,7 @@ const TOKENS_CSS: &str = include_str!("../../style/tokens.css");
 const BASE_CSS: &str = include_str!("base.css");
 const STATE_CSS: &str = include_str!("state.css");
 const HOVER_CSS: &str = include_str!("hover.css");
+const ELEVATION_CSS: &str = include_str!("elevation.css");
 #[cfg(any(feature = "code-block", feature = "console-terminal"))]
 const STYLED_TEXT_CSS: &str = include_str!("styled_text.css");
 
@@ -19,6 +20,7 @@ fn stylesheet() -> &'static str {
             #[cfg(feature = "primitives")]
             crate::components::primitives::CSS,
             STATE_CSS,
+            ELEVATION_CSS,
             #[cfg(feature = "action-button")]
             crate::components::action_button::CSS,
             #[cfg(feature = "icon-button")]
@@ -107,6 +109,10 @@ fn stylesheet() -> &'static str {
             crate::components::kbd::CSS,
             #[cfg(feature = "toolbar")]
             crate::components::toolbar::CSS,
+            #[cfg(feature = "title-bar")]
+            crate::components::title_bar::CSS,
+            #[cfg(feature = "window")]
+            crate::components::window::CSS,
             #[cfg(feature = "split-pane")]
             crate::components::split_pane::CSS,
             #[cfg(feature = "scroll-area")]

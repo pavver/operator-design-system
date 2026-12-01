@@ -151,6 +151,7 @@ pub fn ukrainian(key: &str) -> Option<&'static str> {
         "Inline ColorPicker" => "Вбудований ColorPicker",
         "Responsive video embed" => "Адаптивне вбудоване відео",
         "20 000 rows" => "20 000 рядків",
+        "Overlapping windows" => "Вікна, що перекриваються",
         _ => return None,
     })
 }

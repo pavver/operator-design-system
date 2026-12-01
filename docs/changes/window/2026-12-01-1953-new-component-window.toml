@@ -1,0 +1,11 @@
+date = "2026-12-01T19:53:00+02:00"
+status = "draft"
+kind = "new"
+
+[en]
+summary = "New component: window, top-level or a sub-window inside an application such as egui, with a title bar, the raised shadow from [elevation](../foundations/elevation.md), and an outline outside its bounds (`accent` when active, `border_strong` and a weaker shadow when inactive)."
+check = "Switch between the two demo windows and compare the outline and shadow, drag a window over the other, and maximize it to check that the shadow and outline disappear."
+
+[uk]
+summary = "Новий компонент: вікно, верхнього рівня чи підвікно всередині застосунку, як-от в egui, зі смугою заголовка, тінню піднятого шару з [elevation](../foundations/elevation.md) і контуром поза межами (`accent` в активного, `border_strong` і слабша тінь у неактивного)."
+check = "Перемикайтеся між двома демо-вікнами та порівняйте контур і тінь, перетягніть одне вікно над іншим і розгорніть його, щоб перевірити, що тінь і контур зникають."

@@ -1,0 +1,11 @@
+date = "2026-12-01T21:40:00+02:00"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "Every popover is a raised layer with the `op-raised` class. It casts the raised shadow from [elevation](../foundations/elevation.md): even on every side, `raised_shadow` (`18 DU`) wide, `shadow` at 45% at the edge, with corners as dark as the sides."
+check = "Open it in the dark and the light theme and check that the shadow is even on every side, has no downward offset, and is as dark at the corners as along the sides."
+
+[uk]
+summary = "Кожен Popover є піднятим шаром із класом `op-raised`. Відкидає тінь піднятого шару з [elevation](../foundations/elevation.md): рівномірну з усіх боків, завширшки `raised_shadow` (`18 DU`), `shadow` на 45% біля краю, з кутами такими ж темними, як сторони."
+check = "Відкрийте його в темній і світлій темах і перевірте, що тінь рівномірна з усіх боків, не зсунута донизу й у кутах така ж темна, як уздовж сторін."

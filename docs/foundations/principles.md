@@ -44,6 +44,15 @@ An emphasis border is `0.5 DU` thick.
 Every border is drawn inside the element bounds (inner stroke containment).
 A border never changes the size of the element it outlines.
 
+The only exception is the outline of a [Window](../components/window.md).
+It lies outside the window bounds, because a window has no frame and its content reaches the edges.
+
+## Elevation
+
+The page is flat.
+Every layer drawn above it, such as a window, a dialog, a menu, or a toast, has an `accent` outline and one even shadow.
+See [elevation.md](elevation.md).
+
 ## Layout
 
 Screens are built from horizontal rows rather than tiles.
@@ -59,6 +68,7 @@ See [typography.md](typography.md).
 ## Prohibited Effects
 
 * Blur, glow, and drop shadows used as feedback.
+* Shadows on elements in the page flow, except the key depth of [Kbd](../components/kbd.md), and any shadow on a raised layer other than the one in [elevation.md](elevation.md).
 * Gradients.
 * Rounded corners outside the listed exceptions.
 * Optimistic updates that show a value before the backend accepts it.

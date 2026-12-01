@@ -596,7 +596,7 @@ pub fn Popover(
             <Portal mount=mount_point(host)>
                 <div
                     node_ref=layer
-                    class=root_class("op-popover", class)
+                    class=root_class("op-popover op-raised", class)
                     data-passive=passive.then_some("")
                     data-op-layer=layer_id.to_string()
                     data-op-parent=parent_layer.map(|p| p.to_string())

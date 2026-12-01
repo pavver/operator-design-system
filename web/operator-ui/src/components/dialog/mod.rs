@@ -183,7 +183,7 @@ pub fn Dialog(
             >
                 <div
                     node_ref=panel
-                    class="op-sb op-dialog"
+                    class="op-sb op-dialog op-raised"
                     role=if alert { "alertdialog" } else { "dialog" }
                     aria-modal="true"
                     aria-label=move || title.get()

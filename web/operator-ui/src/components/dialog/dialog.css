@@ -33,7 +33,8 @@
 .op-dialog-footer { padding: var(--op-dialog-gap, var(--op-dim-pad-card)) var(--op-dialog-padding, var(--op-dim-margin-screen)); }
 .op-dialog-head .op-icon-btn { --op-button-icon-size: var(--op-dialog-close-icon-size, var(--op-dim-icon-small)); }
 
-.op-dialog { --sb-base: var(--op-dialog-border, var(--op-border)); }
+/* The state outline of .op-sb stays the inner frame above the raised shadow. */
+.op-dialog { --sb-base: var(--op-dialog-border, var(--op-accent)); --raised-frame: inset 0 0 0 var(--sb-base-w) var(--sb-base); }
 .op-dialog[data-result="success"] { --sb-status: var(--op-dialog-success, var(--op-success)); }
 .op-dialog[data-result="error"] { --sb-status: var(--op-dialog-error, var(--op-error)); }
 .op-dialog > .op-run rect { stroke: var(--op-dialog-pending, var(--op-pending)); }

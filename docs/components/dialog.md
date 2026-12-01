@@ -13,7 +13,8 @@ The dialog is a dynamic container and follows the clamp model from [units.md](..
 | :--- | :--- |
 | Width | `clamp(75 DU, 90% of the viewport, 140 DU)`, never wider than the viewport. |
 | Height | Content height, at most the viewport minus `8 DU`; the body scrolls. |
-| Background | `surface` with the state border from [states.md](../foundations/states.md). |
+| Background | `surface` with the state border from [states.md](../foundations/states.md), `accent` at rest. |
+| Shadow | The [raised shadow](../foundations/elevation.md). |
 | Header | Title in `screen_title` style; close button at the end unless the dialog has a confirm action; `0.25 DU` `divider` below. |
 | Header padding | `2 DU`, `4 DU` at the start. |
 | Body | `4 DU` padding, `3 DU` gap between blocks. |
@@ -102,7 +103,7 @@ The text variable colors the panel and title; nested components retain their own
 | `--op-dialog-background` | `surface` |
 | `--op-dialog-divider` | `divider` |
 | `--op-dialog-text` | `text_primary` |
-| `--op-dialog-border` | `border` |
+| `--op-dialog-border` | `accent` |
 | `--op-dialog-success` | `success` |
 | `--op-dialog-error` | `error` |
 | `--op-dialog-pending` | `pending` |

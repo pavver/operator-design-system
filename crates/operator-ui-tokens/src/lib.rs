@@ -55,6 +55,7 @@ pub mod dim {
     pub const PAD_CARD: f32 = 3.0;
     pub const MARGIN_SCREEN: f32 = 4.0;
     pub const SECTION_GAP: f32 = 6.0;
+    pub const RAISED_SHADOW: f32 = 18.0;
     pub const ICON_XSMALL: f32 = 3.5;
     pub const ICON_SMALL: f32 = 4.0;
     pub const ICON_MEDIUM: f32 = 4.5;
@@ -366,7 +367,7 @@ pub mod palettes {
         ripple: Rgba::new(163, 92, 0, 255),
         disabled_surface: Rgba::new(243, 243, 243, 255),
         disabled_border: Rgba::new(226, 226, 226, 255),
-        shadow: Rgba::new(0, 0, 0, 31),
+        shadow: Rgba::new(0, 0, 0, 128),
         status_online: Rgba::new(71, 122, 46, 255),
         status_offline: Rgba::new(0, 0, 0, 255),
         status_alarm: Rgba::new(179, 54, 31, 255),
@@ -489,6 +490,11 @@ pub mod icons {
             "M288-240v-624h528v624H288Zm72-72h384v-480H360v480ZM144-96v-624h72v552h456v72H144Zm216-216v-480 480Z",
         ],
     };
+    pub const CROP_SQUARE: Icon = Icon {
+        name: "crop_square",
+        view_box: "0 -960 960 960",
+        paths: &["M120-120v-720h720v720H120Zm84-84h552v-552H204v552Zm0 0v-552 552Z"],
+    };
     pub const DARK_MODE: Icon = Icon {
         name: "dark_mode",
         view_box: "0 -960 960 960",
@@ -533,6 +539,13 @@ pub mod icons {
         name: "filter_list",
         view_box: "0 -960 960 960",
         paths: &["M384-264v-72h192v72H384ZM240-444v-72h480v72H240Zm-96-180v-72h672v72H144Z"],
+    };
+    pub const FILTER_NONE: Icon = Icon {
+        name: "filter_none",
+        view_box: "0 -960 960 960",
+        paths: &[
+            "M240-240v-624h624v624H240Zm72-72h480v-480H312v480ZM96-96v-624h72v552h552v72H96Zm216-696v480-480Z",
+        ],
     };
     pub const INBOX: Icon = Icon {
         name: "inbox",
@@ -649,6 +662,7 @@ pub mod icons {
         CLOSE,
         COLORIZE,
         CONTENT_COPY,
+        CROP_SQUARE,
         DARK_MODE,
         DELETE,
         DOWNLOAD,
@@ -656,6 +670,7 @@ pub mod icons {
         ERROR,
         EXPAND_MORE,
         FILTER_LIST,
+        FILTER_NONE,
         INBOX,
         INFO,
         LIGHT_MODE,

@@ -19,7 +19,7 @@ Status: **draft** on web.
 | Height | Up to `100 DU`; longer content scrolls inside the card. |
 | Padding | `pad_card`; content blocks `pad_tight` apart. |
 | Distance | `1.5 DU` from the anchor. |
-| Surface | `surface_alt`, the shared [Popover](popover.md) `0.25 DU` `accent` frame inside the bounds and the raised-layer shadow, like [Menu](menu.md). |
+| Surface | `surface_alt`, the shared [Popover](popover.md) `0.25 DU` `accent` frame inside the bounds and the [raised shadow](../foundations/elevation.md), like [Menu](menu.md). |
 
 ## Behavior
 
@@ -70,8 +70,8 @@ Metric props write the corresponding variables; an explicit `style` declaration 
 
 | Metric prop | Unit | Variable | Default |
 | :--- | :--- | :--- | :--- |
-| `shadow_y` | DU | `--op-hover-card-shadow-y` | `2 DU` |
-| `shadow_blur` | DU | `--op-hover-card-shadow-blur` | `6 DU` |
+| `shadow_y` | DU | `--op-hover-card-shadow-y` | `0 DU` |
+| `shadow_blur` | DU | `--op-hover-card-shadow-blur` | `raised_shadow` (`18 DU`) |
 | `viewport_margin` | DU | `--op-hover-card-viewport-margin` | `margin_screen` |
 | `padding` | DU | `--op-hover-card-padding` | `pad_card` |
 | `gap` | DU | `--op-hover-card-gap` | `pad_tight` |
@@ -86,7 +86,7 @@ Metric props write the corresponding variables; an explicit `style` declaration 
 | :--- | :--- |
 | `--op-hover-card-background` | `surface_alt` |
 | `--op-hover-card-border` | `accent` |
-| `--op-hover-card-shadow` | `rgb(0 0 0 / 35%)` |
+| `--op-hover-card-shadow` | `shadow` at 45% |
 | `--op-hover-card-text` | `text_primary` |
 
 | Slot | Place |

@@ -152,7 +152,7 @@ pub fn ReactionPicker(
                 let is_sec_empty = sec_list.is_empty();
 
                 view! {
-                    <div class="op-reaction-picker-dialog" role="dialog" aria-modal="true">
+                    <div class="op-reaction-picker-dialog op-raised" role="dialog" aria-modal="true">
                         <div class="op-reaction-picker__header">
                             <span class="op-reaction-picker__title">{header_title.get()}</span>
                             <button

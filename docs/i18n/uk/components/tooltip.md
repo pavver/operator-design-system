@@ -16,7 +16,7 @@
 | Властивість | Значення |
 | :--- | :--- |
 | Тип | Стиль `caption`. |
-| Тло | `surface_alt` зі спільною рамкою [Popover](popover.md) `0.25 DU` у кольорі `accent` і тією самою тінню, що й [Menu](menu.md), щоб вирізнятися на сторінці. |
+| Тло | `surface_alt` зі спільною рамкою [Popover](popover.md) `0.25 DU` у кольорі `accent` і [тінь піднятого шару](../foundations/elevation.md), щоб вирізнятися на сторінці. |
 | Внутрішній відступ | `1 DU` × `2 DU`. |
 | Ширина | За шириною вмісту, до `75 DU`; щонайбільше 6 рядків, потім трикрапка. |
 | Зміщення | `1.5 DU` від якоря. |
@@ -78,8 +78,8 @@
 | :--- | :--- | :--- | :--- |
 | `padding_y` | DU | `--op-tooltip-padding-y` | `pad_tight` |
 | `padding_x` | DU | `--op-tooltip-padding-x` | `gutter` |
-| `shadow_y` | DU | `--op-tooltip-shadow-y` | `2 DU` |
-| `shadow_blur` | DU | `--op-tooltip-shadow-blur` | `6 DU` |
+| `shadow_y` | DU | `--op-tooltip-shadow-y` | `0 DU` |
+| `shadow_blur` | DU | `--op-tooltip-shadow-blur` | `raised_shadow` (`18 DU`) |
 | `font_size` | TU | `--op-tooltip-font-size` | `caption_size` |
 | `line_height` | TU | `--op-tooltip-line-height` | `caption_line` |
 | `offset` | DU | `--op-tooltip-offset` | `1.5 DU` |
@@ -89,7 +89,7 @@
 | :--- | :--- |
 | `--op-tooltip-background` | `surface_alt` |
 | `--op-tooltip-border` | `accent` |
-| `--op-tooltip-shadow` | `rgb(0 0 0 / 35%)` |
+| `--op-tooltip-shadow` | `shadow` на 45% |
 | `--op-tooltip-text` | `text_primary` |
 
 | Слот | Розташування |

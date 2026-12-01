@@ -47,6 +47,7 @@ The values live in [tokens.toml](../../tokens/tokens.toml).
 | `pad_card` | `3 DU` | Card and field inner padding. |
 | `margin_screen` | `4 DU` | Screen margin, button side padding. |
 | `section_gap` | `6 DU` | Gap between sections. |
+| `raised_shadow` | `18 DU` | Width of the shadow around raised layers, see [elevation.md](elevation.md). |
 | `icon_xsmall` | `3.5 DU` | Status icons inside small elements. |
 | `icon_small` | `4 DU` | Icons inside controls. |
 | `icon_medium` | `4.5 DU` | Toolbar icons. |

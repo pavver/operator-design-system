@@ -24,6 +24,7 @@ That file is the single source of truth; this document explains the roles.
 | `selection` | `#3A2F1F` | `#F5E6D0` | Selected background. |
 | `disabled_surface` | `#1B1B1B` | `#F3F3F3` | Disabled background. |
 | `overlay_scrim` | `#0000008C` | `#0000008C` | Dimmed backdrop behind modals and media. |
+| `shadow` | `#000000` | `#00000080` | Color of every shadow; each component sets its own strength, so an alpha here weakens all shadows at once. The light palette halves it, because a shadow on a light background reads stronger. |
 
 ### Lines
 
