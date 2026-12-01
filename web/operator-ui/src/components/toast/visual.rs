@@ -114,7 +114,7 @@ pub fn Toast(
 
     view! {
         <div
-            class=root_class("op-toast", class)
+            class=root_class("op-toast op-raised", class)
             style=root_style(vec![Metric::du("--op-toast-shadow-y", shadow_y),Metric::du("--op-toast-padding-end", padding_end),Metric::du("--op-toast-shift", shift),Metric::du("--op-toast-viewport-margin", viewport_margin),Metric::du("--op-toast-gap", gap),Metric::du("--op-toast-width", width),Metric::du("--op-toast-min-height", min_height),Metric::du("--op-toast-padding-y", padding_y),Metric::du("--op-toast-padding-start", padding_start),Metric::du("--op-toast-shadow-blur", shadow_blur),Metric::tu("--op-toast-label-font-size", label_font_size),Metric::tu("--op-toast-label-line-height", label_line_height),Metric::du("--op-toast-text-padding-end", text_padding_end),Metric::du("--op-toast-button-size", button_size),Metric::tu("--op-toast-font-size", font_size),Metric::tu("--op-toast-line-height", line_height),Metric::du("--op-toast-icon-size", icon_size),Metric::du("--op-toast-close-icon-size", close_icon_size),Metric::tu("--op-toast-letter-spacing", letter_spacing)], style)
             role=role
             data-tone=tone.as_str()

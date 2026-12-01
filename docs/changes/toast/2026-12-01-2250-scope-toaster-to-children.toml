@@ -1,0 +1,11 @@
+date = "2026-12-01T22:50:00+02:00"
+status = "draft"
+kind = "fix"
+
+[en]
+summary = "The toast now carries the `op-raised` class, so its raised shadow and `accent` outline are drawn. `ToastHost` gives its `Toaster` only to its children: a nested host no longer leaks into later siblings, whose buttons stayed pending after the nested host was disposed."
+check = "On the toast page, open another page and come back, then press the position and tone buttons: each shows a toast and returns to idle."
+
+[uk]
+summary = "Тост тепер має клас `op-raised`, тож його тінь піднятого шару й контур `accent` малюються. `ToastHost` віддає свій `Toaster` лише дочірнім елементам: вкладений хост більше не протікає до наступних сусідів, чиї кнопки лишалися в очікуванні після знищення вкладеного хоста."
+check = "На сторінці тостів відкрийте іншу сторінку й поверніться, потім натисніть кнопки позицій і тонів: кожна показує тост і повертається до спокою."
