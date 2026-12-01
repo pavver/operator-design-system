@@ -1,0 +1,11 @@
+date = "2026-12-01T23:30:00+02:00"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "A window can be resized: with `on_resize_start` set it gets invisible resize zones just outside its edges and corners, with resize cursors. The application resizes it with `ResizeEdge::resize`, which keeps the opposite edges in place and stops at the new minimum size (`min_width` `48 DU`, `min_height` `24 DU`). A maximized window has no zones."
+check = "In the overlapping windows example, drag each edge and corner of a window, shrink it to its minimum from the left and top edges, and check that a maximized window cannot be resized."
+
+[uk]
+summary = "Вікно може змінювати розмір: із заданим `on_resize_start` воно отримує невидимі зони зміни розміру одразу за краями й кутами, з курсорами зміни розміру. Застосунок змінює розмір через `ResizeEdge::resize`, який лишає протилежні краї на місці й зупиняється на новому мінімальному розмірі (`min_width` `48 DU`, `min_height` `24 DU`). Розгорнуте вікно зон не має."
+check = "У прикладі вікон, що перекриваються, потягніть кожен край і кут вікна, зменште його до мінімуму з лівого й верхнього країв і перевірте, що розмір розгорнутого вікна змінити не можна."

@@ -369,8 +369,8 @@ pub fn ukrainian(key: &str) -> Option<&'static str> {
         "Hover the buttons: close tints with error, the others with hover. Double-click the title to maximize." => {
             "Наведіть на кнопки: закриття підсвічується кольором error, решта — hover. Двічі клацніть заголовок, щоб розгорнути."
         }
-        "Two overlapping windows: the active one has the accent outline and the stronger shadow. A maximized window has neither." => {
-            "Два вікна, що перекриваються: активне має контур accent і сильнішу тінь. Розгорнуте вікно не має ні того, ні іншого."
+        "Two overlapping windows: the active one has the accent outline and the stronger shadow. A maximized window has neither. Drag an edge or a corner to resize a window." => {
+            "Два вікна, що перекриваються: активне має контур accent і сильнішу тінь. Розгорнуте вікно не має ні того, ні іншого. Перетягніть край чи кут, щоб змінити розмір вікна."
         }
         "Custom outline width, shadow blur and colors via CSS variables." => {
             "Власна товщина контуру, розмиття тіні та кольори через CSS-змінні."

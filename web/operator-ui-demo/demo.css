@@ -37,6 +37,7 @@ body { background: #181818; }
 .demo-desktop-slot { position: absolute; display: flex; width: calc(var(--op-du) * 90); height: calc(var(--op-du) * 50); max-width: calc(100% - var(--op-du) * 12); }
 .demo-desktop[data-static] .demo-desktop-slot { height: calc(var(--op-du) * 30); }
 .demo-desktop-slot > .op-window { flex: 1; }
+.demo-desktop:not([data-static]) .demo-desktop-slot { max-width: none; }
 .demo-desktop-slot[data-maximized] { inset: 0; width: auto; height: auto; max-width: none; }
 .demo-window-body { padding: var(--op-dim-pad-content); }
 .demo-labelled { display: flex; flex-direction: column; gap: var(--op-dim-pad-tight); }

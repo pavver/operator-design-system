@@ -9,8 +9,7 @@ use wasm_bindgen::JsCast;
 /// One window of the demo desktop.
 #[derive(Clone, Copy)]
 struct DemoWindow {
-    x: RwSignal<f64>,
-    y: RwSignal<f64>,
+    rect: RwSignal<WindowRect>,
     open: RwSignal<bool>,
     maximized: RwSignal<bool>,
 }
@@ -18,23 +17,61 @@ struct DemoWindow {
 impl DemoWindow {
     fn new(x: f64, y: f64) -> Self {
         Self {
-            x: RwSignal::new(x),
-            y: RwSignal::new(y),
+            rect: RwSignal::new(WindowRect {
+                x,
+                y,
+                width: 360.0,
+                height: 200.0,
+            }),
             open: RwSignal::new(true),
             maximized: RwSignal::new(false),
         }
     }
 }
 
-/// Window being dragged: its index and the pointer offset from its top-left corner.
-type Drag = Option<(usize, f64, f64)>;
+/// Pointer gesture on a window: where it started and the window geometry at that moment.
+#[derive(Clone, Copy)]
+struct Gesture {
+    window: usize,
+    edge: Option<ResizeEdge>,
+    pointer: (f64, f64),
+    start: WindowRect,
+    min: (f64, f64),
+}
+
+/// Captures the pointer on the element under it, so the gesture continues outside it.
+fn capture(ev: &web_sys::PointerEvent) {
+    if let Some(target) = ev
+        .current_target()
+        .and_then(|t| t.dyn_into::<web_sys::Element>().ok())
+    {
+        let _ = target.set_pointer_capture(ev.pointer_id());
+    }
+}
 
 pub fn window() -> AnyView {
     let b = backend();
     let windows = [DemoWindow::new(24.0, 24.0), DemoWindow::new(200.0, 110.0)];
     // Last entry is the active window and is drawn on top.
     let order = RwSignal::new(vec![0usize, 1]);
-    let drag = RwSignal::new(Drag::None);
+    let gesture = RwSignal::new(None::<Gesture>);
+    let begin = move |i: usize, edge: Option<ResizeEdge>, ev: &web_sys::PointerEvent| {
+        if windows[i].maximized.get_untracked() || ev.button() != 0 {
+            return;
+        }
+        capture(ev);
+        let min = ev
+            .current_target()
+            .and_then(|t| t.dyn_into::<web_sys::Element>().ok())
+            .map_or((0.0, 0.0), |el| window_min_size(&el));
+        gesture.set(Some(Gesture {
+            window: i,
+            edge,
+            pointer: (f64::from(ev.client_x()), f64::from(ev.client_y())),
+            start: windows[i].rect.get_untracked(),
+            min,
+        }));
+    };
 
     let focus = move |i: usize| {
         order.update(|o| {
@@ -57,7 +94,15 @@ pub fn window() -> AnyView {
             if w.maximized.get() {
                 format!("z-index:{};", z())
             } else {
-                format!("left:{}px;top:{}px;z-index:{};", w.x.get(), w.y.get(), z())
+                let r = w.rect.get();
+                format!(
+                    "left:{}px;top:{}px;width:{}px;height:{}px;z-index:{};",
+                    r.x,
+                    r.y,
+                    r.width,
+                    r.height,
+                    z()
+                )
             }
         };
         view! {
@@ -82,23 +127,12 @@ pub fn window() -> AnyView {
                             w.open.set(false);
                             b.log(format!("[UI] close window {}", i + 1));
                         })
-                        on_drag_start=Callback::new(move |ev: web_sys::PointerEvent| {
-                            if w.maximized.get_untracked() || ev.button() != 0 {
-                                return;
-                            }
-                            if let Some(target) = ev.current_target().and_then(|t| t.dyn_into::<web_sys::Element>().ok()) {
-                                let _ = target.set_pointer_capture(ev.pointer_id());
-                            }
-                            drag.set(Some((
-                                i,
-                                f64::from(ev.client_x()) - w.x.get_untracked(),
-                                f64::from(ev.client_y()) - w.y.get_untracked(),
-                            )));
-                        })
+                        on_drag_start=Callback::new(move |ev: web_sys::PointerEvent| begin(i, None, &ev))
+                        on_resize_start=Callback::new(move |(edge, ev): (ResizeEdge, web_sys::PointerEvent)| begin(i, Some(edge), &ev))
                     >
                         <div class="demo-window-body">
                             {move || if active.get() {
-                                l("Active: accent outline and the stronger shadow. Drag the title to move the window.", "Активне: контур accent і сильніша тінь. Перетягніть заголовок, щоб посунути вікно.").get()
+                                l("Active: accent outline and the stronger shadow. Drag the title to move the window, or an edge or a corner to resize it.", "Активне: контур accent і сильніша тінь. Перетягніть заголовок, щоб посунути вікно, або край чи кут, щоб змінити його розмір.").get()
                             } else {
                                 l("Inactive: border_strong outline and a weaker shadow. Click to activate.", "Неактивне: контур border_strong і слабша тінь. Клацніть, щоб активувати.").get()
                             }}
@@ -110,20 +144,30 @@ pub fn window() -> AnyView {
     };
 
     let on_move = move |ev: web_sys::PointerEvent| {
-        if let Some((i, dx, dy)) = drag.get_untracked() {
-            windows[i].x.set(f64::from(ev.client_x()) - dx);
-            windows[i].y.set(f64::from(ev.client_y()) - dy);
-        }
+        let Some(g) = gesture.get_untracked() else {
+            return;
+        };
+        let dx = f64::from(ev.client_x()) - g.pointer.0;
+        let dy = f64::from(ev.client_y()) - g.pointer.1;
+        let rect = match g.edge {
+            Some(edge) => edge.resize(g.start, dx, dy, g.min.0, g.min.1),
+            None => WindowRect {
+                x: g.start.x + dx,
+                y: g.start.y + dy,
+                ..g.start
+            },
+        };
+        windows[g.window].rect.set(rect);
     };
     let any_closed = move || windows.iter().any(|w| !w.open.get());
 
     view! {
-        <Example title="Overlapping windows" note="Two overlapping windows: the active one has the accent outline and the stronger shadow. A maximized window has neither." block=true>
+        <Example title="Overlapping windows" note="Two overlapping windows: the active one has the accent outline and the stronger shadow. A maximized window has neither. Drag an edge or a corner to resize a window." block=true>
             <div
                 class="demo-desktop"
                 on:pointermove=on_move
-                on:pointerup=move |_| drag.set(None)
-                on:pointercancel=move |_| drag.set(None)
+                on:pointerup=move |_| gesture.set(None)
+                on:pointercancel=move |_| gesture.set(None)
             >
                 {desktop_window(0)}
                 {desktop_window(1)}

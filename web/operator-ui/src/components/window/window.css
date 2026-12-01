@@ -9,10 +9,11 @@
   --raised-r: var(--op-window-shadow-blur, var(--op-dim-raised-shadow));
   --raised-c: var(--op-window-shadow, color-mix(in srgb, var(--op-shadow) 45%, transparent));
   --raised-frame: 0 0 0 var(--op-window-outline-width, var(--op-dim-border)) var(--window-outline);
+  position: relative;
   display: flex;
   flex-direction: column;
-  min-width: 0;
-  min-height: 0;
+  min-width: var(--op-window-min-width, calc(var(--op-du) * 48));
+  min-height: var(--op-window-min-height, calc(var(--op-du) * 24));
   border-radius: 0;
   color: var(--op-window-text, var(--op-text-primary));
   background-color: var(--op-window-background, var(--op-background));
@@ -27,6 +28,26 @@
   height: 100%;
   box-shadow: none;
 }
+/* Invisible resize zones just outside the edges, over the outline and the inner part of the
+   shadow; the corners are twice as long and sit above the sides. */
+.op-window-resize {
+  --zone: var(--op-window-resize-zone, calc(var(--op-du) * 1.5));
+  position: absolute;
+  z-index: 1;
+  touch-action: none;
+}
+.op-window-resize[data-edge="top"] { left: 0; right: 0; top: calc(var(--zone) * -1); height: var(--zone); cursor: ns-resize; }
+.op-window-resize[data-edge="bottom"] { left: 0; right: 0; bottom: calc(var(--zone) * -1); height: var(--zone); cursor: ns-resize; }
+.op-window-resize[data-edge="left"] { top: 0; bottom: 0; left: calc(var(--zone) * -1); width: var(--zone); cursor: ew-resize; }
+.op-window-resize[data-edge="right"] { top: 0; bottom: 0; right: calc(var(--zone) * -1); width: var(--zone); cursor: ew-resize; }
+.op-window-resize[data-edge$="-left"], .op-window-resize[data-edge$="-right"] { z-index: 2; width: calc(var(--zone) * 2); height: calc(var(--zone) * 2); }
+.op-window-resize[data-edge^="top-"] { top: calc(var(--zone) * -1); }
+.op-window-resize[data-edge^="bottom-"] { bottom: calc(var(--zone) * -1); }
+.op-window-resize[data-edge$="-left"] { left: calc(var(--zone) * -1); }
+.op-window-resize[data-edge$="-right"] { right: calc(var(--zone) * -1); }
+.op-window-resize[data-edge="top-left"], .op-window-resize[data-edge="bottom-right"] { cursor: nwse-resize; }
+.op-window-resize[data-edge="top-right"], .op-window-resize[data-edge="bottom-left"] { cursor: nesw-resize; }
+.op-window[data-maximized] > .op-window-resize { display: none; }
 .op-window-body {
   flex: 1;
   min-height: 0;
