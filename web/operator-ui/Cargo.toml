@@ -63,7 +63,9 @@ reviewed = [
     "tabs",
     "text-area",
     "theme-toggle",
+    "title-bar",
     "toast",
+    "window",
 ]
 
 draft = [
@@ -107,14 +109,12 @@ draft = [
     "text-field",
     "time-field",
     "timeline",
-    "title-bar",
     "toolbar",
     "tooltip",
     "tree",
     "uploader",
     "video",
     "virtual-list",
-    "window",
     "wizard",
 ]
 
