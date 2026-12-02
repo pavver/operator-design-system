@@ -37,6 +37,7 @@ Small building blocks used by other components.
 * `surface` background by default; `surface_alt` for sunken displays.
 * Corner radius `0 DU`, no shadow.
 * Supports Quasar-style container slots: `header`, `actions`, `footer`, with default children as body.
+* The footer places its content in a row with space between and aligns it to the bottom, so a status caption sits on the bottom line next to a taller action.
 
 ## API
 

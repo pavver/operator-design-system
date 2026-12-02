@@ -1,0 +1,11 @@
+date = "2026-12-02T17:45:00Z"
+status = "draft"
+kind = "fix"
+
+[en]
+summary = "The Card footer aligns its content to the bottom instead of the center, so a status caption sits on the bottom line next to a taller action."
+check = "Open Card Sections and Customization: the caption *Last updated 5m ago* is level with the bottom edge of the Confirm button."
+
+[uk]
+summary = "Підвал Card вирівнює вміст донизу замість центру, тож підпис стану стоїть на нижній лінії поруч із вищою дією."
+check = "Відкрийте «Секції картки та налаштування»: підпис *Last updated 5m ago* на рівні нижнього краю кнопки Confirm."

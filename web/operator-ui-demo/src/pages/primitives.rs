@@ -30,10 +30,12 @@ pub fn primitives() -> AnyView {
                 padding=4.0
                 gap=3.0
                 header=Slot::from(|| view! { <div class="op-t-row-title">"Card Header"</div> })
-                actions=Slot::from(|| view! { <ActionButton text="Confirm"/> })
-                footer=Slot::from(|| view! { <span class="op-t-caption demo-muted">"Last updated 5m ago"</span> })
+                footer=Slot::from(|| view! {
+                    <span class="op-t-caption demo-muted">"Last updated 5m ago"</span>
+                    <ActionButton text="Confirm"/>
+                })
             >
-                <div class="op-t-body-small">"This card uses Quasar-style container sections: header, body (default children), actions, and footer."</div>
+                <div class="op-t-body-small">"This card uses Quasar-style container sections: header, body (default children), and a footer with the status at the start and the action at the end."</div>
             </Card>
         </Example>
     }
