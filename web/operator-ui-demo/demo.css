@@ -125,7 +125,7 @@ body { background: #181818; }
 
 .docs-sim { display: flex; flex-wrap: wrap; align-items: center; gap: var(--op-dim-pad-card); padding: var(--op-dim-gutter) var(--op-dim-pad-card); background: var(--op-surface-alt); box-shadow: inset var(--op-dim-border-thick) 0 0 var(--op-pending); }
 .docs-sim-title { color: var(--op-pending); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
-.docs-sim-controls { display: flex; flex-wrap: wrap; gap: var(--op-dim-pad-card); flex: 1; }
+.docs-sim-controls { display: flex; flex-wrap: wrap; gap: var(--op-dim-pad-card); flex: 1; min-width: 0; }
 .docs-sim-outcome { width: calc(var(--op-du) * 75); max-width: 100%; }
 .docs-sim-latency { width: calc(var(--op-du) * 30); }
 
