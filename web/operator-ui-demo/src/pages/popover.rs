@@ -30,8 +30,10 @@ pub fn popover() -> AnyView {
     view! {
         <Example title="Escapes clipping" note="The box clips and transforms its content; the layers still open fully on top." block=true>
             <div class="demo-clip-box">
-                <div node_ref=host class="demo-row">
-                    <ActionButton text="Toggle popover" on_click=crate::kit::instant(move || open.update(|o| *o = !*o))/>
+                <div class="demo-row">
+                    <div node_ref=host>
+                        <ActionButton text="Toggle popover" on_click=crate::kit::instant(move || open.update(|o| *o = !*o))/>
+                    </div>
                     <MenuButton items=menu_items on_select=Callback::new(|_: String| {})/>
                     <Tooltip text="A tooltip inside a clipped box">
                         <span class="op-t-body">Hover me</span>
