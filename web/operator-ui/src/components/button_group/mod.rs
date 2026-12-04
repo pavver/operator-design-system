@@ -31,7 +31,13 @@ pub fn ButtonGroup(
     children: Children,
 ) -> impl IntoView {
     let resolved_label = ui_text(label, "button-group.label", "Button group");
-    let busy = ActionScope::provide(enabled, exclusive).busy();
+    // A child owner keeps the scope with this group's buttons; without it the context lands on
+    // the caller's owner and outlives the group.
+    let owner = Owner::new();
+    let busy = owner
+        .with(|| ActionScope::provide(enabled, exclusive))
+        .busy();
+    let children = owner.with(children);
     view! {
         <div
             class=root_class("op-button-group", class)
@@ -43,7 +49,7 @@ pub fn ButtonGroup(
             aria-disabled=move || (!enabled.get()).then_some("true")
             style=root_style(vec![Metric::du("--op-button-group-gap", gap)], style)
         >
-            {children()}
+            {children}
         </div>
     }
 }

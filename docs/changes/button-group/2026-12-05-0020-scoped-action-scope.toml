@@ -1,0 +1,11 @@
+date = "2026-12-05T00:20:00Z"
+status = "draft"
+kind = "fix"
+
+[en]
+summary = "ButtonGroup keeps its action scope with its own buttons. Before, the scope stayed on the parent, so a button on the next demo page joined a group that no longer existed and the page crashed."
+check = "Open the ButtonGroup page, then LauncherTile: the page loads and its tiles respond."
+
+[uk]
+summary = "ButtonGroup тримає свою спільну область дій лише для власних кнопок. Раніше вона залишалася на батьківському елементі, тож кнопка на наступній сторінці демо приєднувалася до групи, якої вже не було, і сторінка падала."
+check = "Відкрийте сторінку ButtonGroup, потім LauncherTile: сторінка завантажується, а плитки реагують."
