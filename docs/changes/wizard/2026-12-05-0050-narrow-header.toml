@@ -1,0 +1,11 @@
+date = "2026-12-05T00:50:00Z"
+status = "draft"
+kind = "fix"
+
+[en]
+summary = "In a narrow header the Wizard steps shrink and their titles and subtitles truncate with an ellipsis, so the header no longer overflows at 320 px."
+check = "Narrow the page to 320 px on the Wizard page: the three steps fit, long labels end with an ellipsis, and the step numbers keep their size."
+
+[uk]
+summary = "У вузькому заголовку кроки Wizard стискаються, а назви й підзаголовки обрізаються трикрапкою, тож заголовок більше не виходить за межі на 320 px."
+check = "Звузьте сторінку Wizard до 320 px: три кроки вміщаються, довгі написи закінчуються трикрапкою, а номери кроків зберігають розмір."

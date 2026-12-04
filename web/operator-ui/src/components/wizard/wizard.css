@@ -31,6 +31,9 @@
   background: transparent;
   border: none;
   padding: calc(var(--op-du) * 1) calc(var(--op-du) * 2);
+  /* Steps share a narrow header: each shrinks and its labels truncate instead of overflowing. */
+  flex: 0 1 auto;
+  min-width: 0;
   cursor: pointer;
   color: var(--op-text-secondary);
   font-family: inherit;
@@ -43,6 +46,7 @@
 }
 
 .op-wizard-step-badge {
+  flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -70,6 +74,14 @@
 .op-wizard-step-labels {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+}
+
+.op-wizard-step-title,
+.op-wizard-step-subtitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .op-wizard-step-title {

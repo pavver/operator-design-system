@@ -45,7 +45,7 @@ pub fn video_stream() -> AnyView {
             title="Manual Stream Playback States"
             note="Connecting spinner, stalled buffer recovery, and error fallback."
         >
-            <div style="display:flex;gap:calc(var(--op-du)*2);margin-bottom:calc(var(--op-du)*2);">
+            <div style="display:flex;flex-wrap:wrap;gap:calc(var(--op-du)*2);margin-bottom:calc(var(--op-du)*2);">
                 <ActionButton
                     text="Set Connecting"
                     on_click=instant(move || state_override.set(VideoStreamState::Connecting))
@@ -74,7 +74,7 @@ pub fn video_stream() -> AnyView {
             </div>
         </Example>
         <Example title="Customization" note="Size limits, a border and every slot." block=true>
-            <VideoStream stream=stream_signal title="Slots" max_width=120.0 max_height=70.0 style="--op-video-stream-border-width: calc(var(--op-du) * 0.5);"
+            <VideoStream stream=stream_signal title="Slots" max_width=120.0 max_height=70.0 border_width=0.5
                 header_slot=|| view! { <span class="op-t-caption">"Header slot"</span> }
                 overlay_slot=|| view! { <span class="op-t-caption">"Overlay slot"</span> }
                 controls_slot=|| view! { <span class="op-t-caption">"Controls slot"</span> }/>
