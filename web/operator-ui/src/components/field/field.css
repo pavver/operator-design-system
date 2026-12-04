@@ -54,7 +54,7 @@
 
 /* Root: label, row (before | box | after), hint or error. */
 .op-field-root { display: flex; flex-direction: column; gap: var(--op-field-gap, var(--op-dim-gap-micro)); width: 100%; min-width: 0; }
-.op-field-row { display: flex; align-items: center; gap: var(--op-field-gap, var(--op-dim-gap-micro)); min-width: 0; }
+.op-field-row { display: flex; align-items: center; gap: var(--op-field-slot-gap, var(--op-dim-gutter)); min-width: 0; }
 .op-field-row > .op-field { flex: 1; min-width: 0; }
 .op-field-before, .op-field-after { display: flex; align-items: center; flex: none; }
 .op-field-label { font-size: var(--op-type-caption-size); line-height: var(--op-type-caption-line); color: var(--op-text-secondary); }

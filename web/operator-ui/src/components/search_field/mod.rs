@@ -155,7 +155,7 @@ pub fn SearchField(
             role="search"
             trailing=Signal::derive(move || value.with(|v| !v.is_empty()))
             pending_run=true
-            metrics=FieldMetrics { height, padding_x, slot_size, gap, font_size }
+            metrics=FieldMetrics { height, padding_x, slot_size, gap, slot_gap: MaybeProp::default(), font_size }
             class=class
             style=style
         >

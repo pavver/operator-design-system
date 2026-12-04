@@ -37,6 +37,8 @@ pub struct FieldMetrics {
     pub padding_x: MaybeProp<f32>,
     pub slot_size: MaybeProp<f32>,
     pub gap: MaybeProp<f32>,
+    /// Gap between the box and the `before` and `after` slots.
+    pub slot_gap: MaybeProp<f32>,
     pub font_size: MaybeProp<f32>,
 }
 
@@ -47,6 +49,7 @@ impl FieldMetrics {
             Metric::du("--op-field-padding-x", self.padding_x),
             Metric::du("--op-field-slot-size", self.slot_size),
             Metric::du("--op-field-gap", self.gap),
+            Metric::du("--op-field-slot-gap", self.slot_gap),
             Metric::tu("--op-field-font-size", self.font_size),
         ]
     }

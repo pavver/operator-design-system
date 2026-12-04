@@ -11,7 +11,7 @@ TextField, SearchField, the value fields and Combobox are built on it, and an ap
 | Box padding | `--op-field-padding-x` on both sides, default `pad_card`; none after a full-height trailing button. |
 | Label | `caption` type in `text_secondary` above the box; `accent` while the box is focused. |
 | Hint, error | `caption` type below the box; the error uses `error` and draws a standard `error` outline on the box. |
-| Gaps | `--op-field-gap` between label, row and hint, and between the box and the `before`/`after` slots, default `gap_micro`. |
+| Gaps | `--op-field-gap` between label, row and hint, default `gap_micro`; `--op-field-slot-gap` between the box and the `before`/`after` slots, default `gutter`. |
 | Inner slots | `prepend` and `append` sit inside the box with `pad_tight` towards the control. |
 
 ## Variants
@@ -52,6 +52,7 @@ TextField, SearchField, the value fields and Combobox are built on it, and an ap
 | `padding_x` | DU | `--op-field-padding-x` | `pad_card` |
 | `slot_size` | DU | `--op-field-slot-size` | `row_standard` |
 | `gap` | DU | `--op-field-gap` | `gap_micro` |
+| `slot_gap` | DU | `--op-field-slot-gap` | `gutter` |
 | `font_size` | TU | `--op-field-font-size` | `type_body_size` |
 
 | Color variable | Default |

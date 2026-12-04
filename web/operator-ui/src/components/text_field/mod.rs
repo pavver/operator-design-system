@@ -220,7 +220,7 @@ pub fn TextField(
             pending_run=true box_class="op-text-field"
             label=label hint=hint error=error variant=variant
             prepend=prepend before=before after=after label_slot=label_slot hint_slot=hint_slot
-            metrics=FieldMetrics { height, padding_x, slot_size, gap, font_size }
+            metrics=FieldMetrics { height, padding_x, slot_size, gap, slot_gap: MaybeProp::default(), font_size }
             class=class style=custom_style
         >
             <input

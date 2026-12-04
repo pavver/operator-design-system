@@ -160,7 +160,7 @@ pub fn FileField(
     ));
     view! {
         <Field state=current label=name hint=hint error=error variant=variant prepend=prepend append=append before=before after=after label_slot=label_slot hint_slot=hint_slot box_class="op-file-field-box" pending_run=true
-            metrics=FieldMetrics{height,padding_x,slot_size,gap,font_size} class=classes style=styles>
+            metrics=FieldMetrics{height,padding_x,slot_size,gap,slot_gap:MaybeProp::default(),font_size} class=classes style=styles>
             <div class="op-file-field-control" data-dragging=move || dragging.get().then_some("")
                 on:dragover=move |ev| {ev.prevent_default();if available.get_untracked() {dragging.set(true);}}
                 on:dragleave=move |_| dragging.set(false)

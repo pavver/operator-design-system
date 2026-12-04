@@ -11,7 +11,7 @@
 | Внутрішні відступи поля | `--op-field-padding-x` з обох боків, типово `pad_card`; без відступу після кінцевої кнопки на всю висоту. |
 | Підпис | Стиль `caption` у кольорі `text_secondary` над полем; `accent`, коли поле у фокусі. |
 | Підказка, помилка | Стиль `caption` під полем; помилка використовує `error` і малює стандартний контур `error` на полі. |
-| Проміжки | `--op-field-gap` між підписом, рядком і підказкою та між полем і слотами `before`/`after`, типово `gap_micro`. |
+| Проміжки | `--op-field-gap` між підписом, рядком і підказкою, типово `gap_micro`; `--op-field-slot-gap` між полем і слотами `before`/`after`, типово `gutter`. |
 | Внутрішні слоти | `prepend` і `append` розташовані всередині поля з відступом `pad_tight` до елемента керування. |
 
 ## Варіанти
@@ -52,6 +52,7 @@
 | `padding_x` | DU | `--op-field-padding-x` | `pad_card` |
 | `slot_size` | DU | `--op-field-slot-size` | `row_standard` |
 | `gap` | DU | `--op-field-gap` | `gap_micro` |
+| `slot_gap` | DU | `--op-field-slot-gap` | `gutter` |
 | `font_size` | TU | `--op-field-font-size` | `type_body_size` |
 
 | Змінна кольору | Типове значення |

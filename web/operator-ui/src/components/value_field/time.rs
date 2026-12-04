@@ -80,6 +80,7 @@ pub fn TimeField(
         padding_x,
         slot_size,
         gap,
+        slot_gap: MaybeProp::default(),
         font_size,
     }
     .vars();

@@ -131,7 +131,7 @@ where
         <Field state=current append=append trailing=has_trailing pending_run=true box_class="op-value-field"
             label=label hint=hint error=error variant=variant
             prepend=prepend before=before after=after label_slot=label_slot hint_slot=hint_slot
-            metrics=FieldMetrics { height, padding_x, slot_size, gap, font_size }
+            metrics=FieldMetrics { height, padding_x, slot_size, gap, slot_gap: MaybeProp::default(), font_size }
             class=class style=style
         >
             <input

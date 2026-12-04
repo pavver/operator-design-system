@@ -1,0 +1,11 @@
+date = "2026-12-04T21:33:00Z"
+status = "approved"
+kind = "fix"
+
+[en]
+summary = "The `before` and `after` slots sit `gutter` (`2 DU`) away from the box instead of `gap_micro`, set by the new `slot_gap` metric (`--op-field-slot-gap`); the label and hint gap is unchanged."
+check = "In *Slots* the icon and the `net` text no longer touch the box."
+
+[uk]
+summary = "Слоти `before` і `after` стоять на відстані `gutter` (`2 DU`) від поля замість `gap_micro`; її задає нова метрика `slot_gap` (`--op-field-slot-gap`). Проміжок до підпису й підказки не змінився."
+check = "У *Слотах* іконка й текст «нетто» більше не притиснуті до поля."
