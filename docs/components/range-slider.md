@@ -89,3 +89,11 @@ RangeSlider does not define built-in icons.
 
 The root represents a `group` containing two separate `slider` controls.
 Each thumb provides `aria-valuemin`, `aria-valuemax`, and `aria-valuenow`, with independent arrow key focus.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Interactive**.
+* **States**.
+* **Customization**.

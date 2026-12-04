@@ -91,6 +91,14 @@ pub fn button_group() -> AnyView {
                 </ButtonGroup>
             </div>
         </Example>
+        <Example title="Customization" note="A gap between the buttons instead of shared borders." block=true>
+            <div class="demo-stack demo-narrow">
+                <ButtonGroup gap=2.0>
+                    <ActionButton text="Copy" on_click=b.action("copy")/>
+                    <ActionButton text="Paste" on_click=b.action("paste")/>
+                </ButtonGroup>
+            </div>
+        </Example>
     }
     .into_any()
 }

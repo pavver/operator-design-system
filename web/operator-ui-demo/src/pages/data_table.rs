@@ -76,11 +76,23 @@ pub fn data_table() -> AnyView {
             })>
                 <DataTable columns=vec![Column::new("Camera").sortable()] rows=vec![TableRow::new("gate", ["Gate North"])]
                     row_height=13.0 padding_x=5.0 header_height=10.0
+                    sort_gap=1.5 sort_padding=1.5 icon_size=5.0 font_size=16.0 line_height=20.0 header_font_size=15.0 header_letter_spacing=1.0
+                    header=|| view! { <span class="op-t-caption">"Header slot"</span> }
+                    before_options=|| view! { <span class="op-t-caption demo-muted">"Before rows"</span> }
+                    after_options=|| view! { <span class="op-t-caption demo-muted">"After rows"</span> }
                     cell=Callback::new(|data: TableCell| view! { <strong>{data.value}</strong> }.into_any())
                     header_cell=Callback::new(|data: TableHeaderCell| view! { <span>{data.column.title}</span> }.into_any())
                     footer=|| view! { <span class="op-t-caption">"Application footer"</span> }
                 />
             </ThemeRoot>
+        </Example>
+        <Example title="Dense, loading, empty and row slot" note="Dense row height, loading bar thickness, empty padding, and a scoped row slot." block=true>
+            <div class="demo-stack">
+                <DataTable columns=vec![Column::new("Tool"), Column::new("Diameter")] rows=vec![TableRow::new("t1", ["T1", "3.175 mm"]), TableRow::new("t2", ["T2", "1.0 mm"])]
+                    dense=true dense_row_height=12.0 loading=true loading_thickness=1.0
+                    row=Callback::new(|row: TableRow| view! { <div class="op-t-caption">{format!("Row slot: {}", row.id)}</div> }.into_any())/>
+                <DataTable columns=vec![Column::new("Tool")] rows=vec![] empty_padding=9.0/>
+            </div>
         </Example>
     }
     .into_any()

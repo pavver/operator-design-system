@@ -183,3 +183,14 @@ The host keeps the existing timer, hover pause, limit, ordering, and exit animat
 * Error toasts have the `alert` role; others have the `status` role, so screen readers announce them.
 * The stack is a region named "Notifications".
 * A toast never takes focus.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Position**: Set on ToastHost or at runtime with set_position. Top stacks put the newest toast nearest the edge.
+* **Tones**.
+* **Long text**: Checks how wrapped text, the icon and the buttons behave in a tall toast.
+* **With an action**.
+* **Reporting an async result**: The control shows its own result; the toast carries the error message the control cannot show.
+* **Customization**.

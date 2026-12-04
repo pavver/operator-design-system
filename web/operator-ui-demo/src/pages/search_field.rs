@@ -44,6 +44,11 @@ pub fn search_field() -> AnyView {
                 </div>
             </div>
         </Example>
+        <Example title="Customization" note="Every metric at a non-default value and the field slots." block=true>
+            <SearchField value=RwSignal::new(String::new()) placeholder="G-code files" height=12.0 padding_x=4.5 slot_size=12.0 gap=1.0 font_size=18.0
+                prepend=|| view! { <span>"~/"</span> } append=|| view! { <span>".nc"</span> }
+                before=|| view! { <Icon icon=icons::INFO/> } after=|| view! { <IconButton icon=icons::SETTINGS label="Settings"/> }/>
+        </Example>
     }
     .into_any()
 }

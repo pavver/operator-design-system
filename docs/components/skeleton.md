@@ -63,3 +63,11 @@ Corners are `0 DU` except for the circle.
 ## Accessibility
 
 The group is marked busy and named "Loading".
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Shapes**.
+* **Loading a list row**.
+* **Customization**: Custom width, height, gap and label.

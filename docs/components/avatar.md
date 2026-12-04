@@ -76,3 +76,11 @@ The initial uses this color; the background is the same color at 15%.
 | `badge` | Replaces the built-in status badge at the bottom end corner. |
 
 `class` and `style` apply to the root.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Kinds**: Color is derived from the id with the same hash on every platform.
+* **Sizes and status**.
+* **Customization**: Custom badge slot, metric props and aria-label.

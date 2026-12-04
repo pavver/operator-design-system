@@ -90,3 +90,9 @@ On phones, it docks to the bottom edge and replaces the software virtual keyboar
 
 * Tab buttons carry `role="tab"` and `aria-selected` status.
 * The container is marked as a landmark region with `role="region"`.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Unified Media Keyboard (Phone Docked Mode)**: Switch between Emoji, Stickers, and GIFs with search and quick backspace action.

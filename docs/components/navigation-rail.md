@@ -93,3 +93,10 @@ The component has no built-in icons; destinations pass their own icon data.
 ## Accessibility
 
 * The rail is a `nav` with a vertical `tablist`; items are `tab`s with `aria-selected`.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Rail, side panel and tree**: 2 000 tree rows, virtualized. Arrows navigate the tree; the chevron collapses the panel.
+* **Customization: rail and panel**: Metric props, header/footer slots and custom labels customize NavigationRail and SidePanel.

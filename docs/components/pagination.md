@@ -106,3 +106,13 @@ In compact mode the field is followed by `/ total`.
 
 A `navigation` landmark named "Pagination"; the current page has `aria-current="page"`.
 The current page field is named "Page 6 of 24, type a page number" and opens the numeric keyboard on touch devices.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Many pages**.
+* **Few pages and compact**.
+* **Type a page**: Click the current page, type a number, and press Enter; values past the end go to the last page. Escape restores the page.
+* **Customization**: Custom metrics, before/after slots, and custom labels.
+* **Compact metrics**: Gap and padding of the compact mode at non-default values.

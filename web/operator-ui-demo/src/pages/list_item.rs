@@ -53,6 +53,9 @@ pub fn list_item() -> AnyView {
                 <ListItem
                     title=ui_text(MaybeProp::default(), "demo.list-item.title", "Settings")
                     padding_x=5.0 padding_y=3.0 min_height=14.0
+                    subtitle=Signal::stored("Theme, language and units".to_string())
+                    leading_padding=1.0 gap=4.5 text_padding=0.5 subtitle_gap=1.0 title_font_size=19.0 title_line_height=25.0
+                    subtitle_font_size=16.0 subtitle_line_height=20.0
                     leading=|| view! { <Icon icon=icons::SETTINGS/> }
                     content=|| { let title = ui_text(MaybeProp::default(), "demo.list-item.title", "Settings"); view! { <strong>{move || title.get()}</strong> } }
                 />

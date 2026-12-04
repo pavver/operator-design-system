@@ -131,3 +131,11 @@ The existing numeric size props keep their names and DU meaning and now also acc
 | `error_icon` | `stepper.error` | `close` |
 | `increase_icon` | `stepper.increase` | `add` |
 | `decrease_icon` | `stepper.decrease` | `remove` |
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Customization**: Metric props and slots customize this instance; its translated string follows the language selector.
+* **Interactive**: Stays interactive while pending for continuous input.
+* **Static states**.

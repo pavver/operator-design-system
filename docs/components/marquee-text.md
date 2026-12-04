@@ -134,3 +134,11 @@ Visible text is supplied by the caller and can be resolved through the applicati
 ### Icons
 
 No built-in icons.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Behavior**: Overflowing text waits 2 s, scrolls at 7.5 DU/s and pauses 1.2 s between loops. Hover or long-press shows the full text.
+* **Customization**: Text and tooltip metrics, a tooltip slot and application text.
+* **Content slot**.

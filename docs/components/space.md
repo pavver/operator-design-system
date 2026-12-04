@@ -49,3 +49,10 @@ Do not use `Space` when equal spacing is better handled by `gap` on the parent c
 ## Accessibility
 
 `Space` is purely visual and is marked with `aria-hidden="true"`.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Flex row spacer**: Pushes buttons to opposite ends of a container.
+* **Custom minimum reservation**: Reserves minimum space before expanding.

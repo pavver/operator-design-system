@@ -111,3 +111,10 @@ This component has no built-in icons.
 ## Accessibility
 
 * The card has the `dialog` role and the given label; the anchor reports `aria-expanded`.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Node help**: Hover the icon, or tap it on touch. The card stays open while the pointer is over it.
+* **Customization**.

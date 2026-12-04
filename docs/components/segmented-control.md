@@ -155,3 +155,10 @@ No built-in semantic icons.
 Icons supplied as item data or through the existing `icon` prop remain caller-owned.
 
 A new request supersedes an older result timer, so that timer cannot clear the newer feedback.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Customization**: Metric props and slots customize this instance; its translated string follows the language selector.
+* **Variants**: The async variant shows a spinner in the target segment and slides back on error.

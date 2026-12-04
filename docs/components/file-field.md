@@ -94,3 +94,11 @@ Default height is `row_standard` (`10 DU`), expanding vertically as file chips w
 The picker button has accessible labelling and triggers a hidden native file input.
 Selected files expose individual accessible remove buttons on chips.
 Dropping files updates assistive technology through state notifications.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Interactive**.
+* **States**.
+* **Customization**.

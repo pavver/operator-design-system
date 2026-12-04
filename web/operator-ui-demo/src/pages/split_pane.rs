@@ -46,6 +46,11 @@ pub fn split_pane() -> AnyView {
                     start=list3
                     end=detail3
                     handle_size=3.0
+                    min_size=30.0
+                    divider_width=0.5
+                    divider_active_width=1.0
+                    grip_width=1.5
+                    grip_length=9.0
                     label="Custom divider"
                     grip=Slot::from(move || view! { <span class="demo-muted">"⋮"</span> })
                 />

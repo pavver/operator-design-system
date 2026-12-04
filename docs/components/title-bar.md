@@ -171,3 +171,10 @@ Metric props write the corresponding variables; an explicit `style` declaration 
 The root has the `group` role and the title as its name.
 Window buttons are buttons with their labels as accessible names and take keyboard focus with the regular focus ring.
 The application icon is decorative.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Variants**: Hover the buttons: close tints with error, the others with hover. Double-click the title to maximize.
+* **Customization**: Custom metrics, colors via CSS variables, translated strings and replaceable icons.

@@ -29,6 +29,8 @@ pub fn scroll_area() -> AnyView {
             <div class="demo-list">
                 <ScrollArea
                     height=50.0
+                    max_height=50.0
+                    focus_outline_width=0.5
                     label="Custom scroll area"
                     header=Slot::from(move || view! { <div class="op-t-caption demo-muted demo-sheet-pad">"Fixed Header"</div> })
                     footer=Slot::from(move || view! { <div class="op-t-caption demo-muted demo-sheet-pad">"Fixed Footer"</div> })

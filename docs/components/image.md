@@ -75,3 +75,11 @@ Do not use `Image` for small inline iconography; use [Icon](primitives.md) inste
 
 The inner `<img>` receives the provided `alt` description.
 Decorative placeholders and error fallbacks do not interfere with standard screen reader descriptions.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Standard image with 16:9 ratio**: Maintains 16:9 proportion and renders caption overlay.
+* **Broken source with error fallback**: Shows error icon and message when download fails without touching the network.
+* **Slots**: Custom caption, loading and error slots.

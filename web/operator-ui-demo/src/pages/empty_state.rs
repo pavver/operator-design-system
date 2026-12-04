@@ -32,6 +32,9 @@ pub fn empty_state() -> AnyView {
                     padding_y=6.0
                     actions=Slot::from(|| view! { <ActionButton text="Add new filter"/> })
                 />
+                <EmptyState title="Metrics and icon slot" description="Every remaining metric prop at a non-default value, and a custom icon slot."
+                    padding_x=6.0 gap=1.5 icon_gap=3.0 title_size=19.0 max_width=100.0
+                    icon_slot=Slot::from(|| view! { <Icon icon=icons::INBOX size=10.0/> })/>
             </div>
         </Example>
     }

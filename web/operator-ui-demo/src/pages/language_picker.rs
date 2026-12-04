@@ -77,6 +77,16 @@ pub fn language_picker() -> AnyView {
                     value=lang_customized
                     flag_width=8.0
                     flag_height=5.33
+                    width=60.0
+                    prepend=|| view! { <Icon icon=icons::INFO/> } append=|| view! { <span>"UI"</span> }
+                    before=|| view! { <Icon icon=icons::SETTINGS/> } after=|| view! { <span class="op-t-caption">"lang"</span> }
+                    label_slot=|| view! { <span class="op-t-caption">"Label slot"</span> }
+                    hint_slot=|| view! { <span class="op-t-caption demo-muted">"Hint slot"</span> }
+                    header=|| view! { <small>"Header slot"</small> } footer=|| view! { <small class="demo-muted">"Footer slot"</small> }
+                    before_options=|| view! { <small class="demo-muted">"Before options"</small> }
+                    after_options=|| view! { <small class="demo-muted">"After options"</small> }
+                    empty=|| view! { <small class="demo-muted">"Empty slot"</small> }
+                    option=Callback::new(|o: LanguageOption| view! { <strong>{o.native.clone()}</strong> }.into_any())
                     format=Callback::new(|opt: LanguageOption| format!("{} [{}]", opt.native, opt.code))
                     on_select=Callback::new(move |v: String| b.log(format!("[UI] customized selected: {v}")))
                 />

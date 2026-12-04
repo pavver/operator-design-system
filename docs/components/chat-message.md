@@ -124,3 +124,14 @@ Avatars and decorative icons have `aria-hidden="true"`.
 Interactive reaction chips, poll options, and inline action buttons are accessible via keyboard with proper button roles and ARIA labels.
 Delivery status indicators and TTL timers feature explicit `role="status"` and localized `aria-label` descriptors.
 Spoiler text spans provide accessible button semantics and can be toggled via pointer click or keyboard activation.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Conversation Thread & Grouping**: Consecutive message grouping, sender roles, timestamps, and delivery verification.
+* **Rich Content Payloads**: Voice waveforms, code blocks, blockquotes, media grids with spoilers, polls, and cards.
+* **Attribution, Reactions, TTL & Actions**: Reply quote, forward attribution, self-destruct countdown, and bot keyboard.
+* **Bubble-less Elements: Stickers, Video Notes & Big Emojis**: Pure 1-3 emojis render big without a bubble; circular video note and standalone stickers.
+* **Chat Status Badges & Delivery Indicators**: Tactical delivery checkmarks, Stop sign failure, unread counts, and syncing indicators.
+* **Slots**: Avatar, name and stamp slots replace the default content.

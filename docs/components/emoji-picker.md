@@ -79,3 +79,9 @@ Live search filters both standard emojis and custom emoji aliases.
 
 * Category buttons have explicit `role="tab"` and `aria-selected` attributes.
 * Grid cells provide accessible text names for screen readers via `aria-label`.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Pluggable Emoji Packs & Search**: Category tabs from host application packs, live search filtering, and custom image emoji support.

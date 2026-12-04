@@ -11,7 +11,7 @@ pub fn theme_toggle() -> AnyView {
             <ThemeToggle dark=local label=crate::i18n::t("Dark mode") width=22.0 height=10.0 thumb_inset=1.0
                 content=move || view! { <span>{crate::i18n::t("Dark mode")}</span> }
                 on_toggle=Callback::new(move |next: bool| local.set(next))/>
-            <ThemeToggle dark=local label=crate::i18n::t("Dark mode") width=22.0 height=10.0 thumb_inset=1.0
+            <ThemeToggle dark=local label=crate::i18n::t("Dark mode") width=22.0 height=10.0 thumb_inset=1.0 star_scale=1.5
                 on_toggle=Callback::new(move |next: bool| local.set(next))/>
         </Example>
         <Example title="Interactive" note="The switch in the top bar of this site is the same component.">

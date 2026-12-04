@@ -120,3 +120,11 @@ Resolution: prop, application lookup, English default.
 | `tree.chevron` | `chevron_right` |
 
 Node icons are caller data and are not replaced by the chevron lookup.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Rail, side panel and tree**: 2 000 tree rows, virtualized. Arrows navigate the tree; the chevron collapses the panel.
+* **Customization: tree**: Tree row metrics, a scoped node label and an application accessible name.
+* **Empty tree**.

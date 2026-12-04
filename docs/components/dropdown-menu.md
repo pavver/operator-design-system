@@ -150,3 +150,12 @@ Popup content inherits the resolved `--op-field-*` variables from the field root
 | Key | Prop | Default |
 | :--- | :--- | :--- |
 | `dropdown-menu.expand` | `icon` | `arrow_drop_down` |
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Variants**.
+* **Customization**.
+* **Field slots, hint and error**: Inner icon and text slots, outer slots, label and hint slots, borderless, a hint and an error.
+* **List slots and metrics**: Open the lists: header, before and after options, the empty slot, and every metric at a non-default value.

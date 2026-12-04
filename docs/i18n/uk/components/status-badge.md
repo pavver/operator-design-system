@@ -91,3 +91,11 @@
 | `status-badge.typing` | `Typing` |
 | `status-badge.recording-audio` | `Recording audio` |
 | `status-badge.sending-file` | `Sending file` |
+
+## Живі приклади
+
+Демонстраційна сторінка показує такі приклади:
+
+* **Усі статуси розміром 4 DU**.
+* **З текстом**.
+* **Налаштування**: Параметри розмірів і слот підпису.

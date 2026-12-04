@@ -35,16 +35,33 @@ pub fn field() -> AnyView {
                 <input class="op-field-input" aria-label=move || inline_label.get() value="Editable table cell"/>
             </Field>
         </Example>
-        <Example title="Slots" block=true>
-            <Field state=ControlState::Idle label=amount_label
-                prepend=|| view! { <span>"$"</span> }
-                append=|| view! { <span>"USD"</span> }
-                before=|| view! { <Icon icon=icons::INFO/> }
-                after=|| view! { <span>{l("net", "нетто")}</span> }
-                metrics=FieldMetrics { height: 12.0.into(), padding_x: 4.0.into(), ..FieldMetrics::default() }
-            >
-                <input class="op-field-input" inputmode="decimal" aria-label=move || amount_label.get() value="125.00"/>
-            </Field>
+        <Example title="Slots" note="Outer slots, inner text slots, and inner icon slots; an icon keeps the box padding towards the text." block=true>
+            <div class="demo-stack">
+                <Field state=ControlState::Idle label=amount_label
+                    prepend=|| view! { <span>"$"</span> }
+                    append=|| view! { <span>"USD"</span> }
+                    before=|| view! { <Icon icon=icons::INFO/> }
+                    after=|| view! { <span>{l("net", "нетто")}</span> }
+                    metrics=FieldMetrics { height: 12.0.into(), padding_x: 4.0.into(), slot_size: 12.0.into(), gap: 2.0.into(), slot_gap: 3.0.into(), font_size: 16.0.into() }
+                >
+                    <input class="op-field-input" inputmode="decimal" aria-label=move || amount_label.get() value="125.00"/>
+                </Field>
+                <Field state=ControlState::Idle label=l("Search", "Пошук")
+                    prepend=|| view! { <Icon icon=icons::SEARCH/> }
+                    append=|| view! { <Icon icon=icons::INFO/> }
+                >
+                    <input class="op-field-input" aria-label="Search" placeholder="bracket.nc"/>
+                </Field>
+                <Field state=ControlState::Idle variant=FieldVariant::Borderless
+                    label_slot=|| view! { <span class="op-t-caption">{l("Feed (label slot)", "Подача (слот підпису)")}</span> }
+                    hint_slot=|| view! { <span class="op-t-caption demo-muted">{l("Hint slot", "Слот підказки")}</span> }
+                    prepend=|| view! { <span>"F"</span> }
+                    append=|| view! { <span>"mm/min"</span> }
+                    after=|| view! { <IconButton icon=icons::SETTINGS label="Settings"/> }
+                >
+                    <input class="op-field-input" inputmode="decimal" aria-label="Feed" value="1200"/>
+                </Field>
+            </div>
         </Example>
         <Example title="Custom control" note="Field owns the shell; the caller owns the control and its state." block=true>
             <Field state=custom_state label=level_label hint=l("A native slider inside Field", "Звичайний повзунок усередині Field")>

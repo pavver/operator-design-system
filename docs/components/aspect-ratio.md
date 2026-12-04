@@ -50,3 +50,11 @@ Do not use `AspectRatio` when content should expand naturally with its text volu
 ## Accessibility
 
 `AspectRatio` provides structural layout and does not alter the accessibility tree of its child components.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **16:9 widescreen box**: Maintains standard widescreen proportions.
+* **1:1 square box**: Square aspect ratio.
+* **Customization**: Maximum width and height limit the box while it keeps its ratio.

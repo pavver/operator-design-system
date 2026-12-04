@@ -135,3 +135,11 @@ All text-like inputs provide the same six field slots.
 ### Icons
 
 This component has no built-in icons.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Auto-growing**: Grows from 3 to 8 lines, then scrolls.
+* **States**.
+* **Customization**.

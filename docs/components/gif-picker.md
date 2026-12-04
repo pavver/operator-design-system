@@ -75,3 +75,9 @@ The component renders high-efficiency muted looping videos instead of legacy hig
 
 * Video clips are automatically muted (`muted`) and looping (`loop playsinline`).
 * Every cell includes an accessible text label indicating the clip title.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Looping Video Clips & IntersectionObserver**: Plays video when visible in viewport, pauses automatically when scrolled out.

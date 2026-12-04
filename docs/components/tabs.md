@@ -105,3 +105,12 @@ Tabs has no built-in semantic icons.
 
 * `tablist` with `tab` items and `aria-selected`.
 * One tab stop on the active tab; Left and Right arrows, Home, and End move and select.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Folder tabs**: The variant used on the Android main screen: the active tab opens into the content through the accent baseline.
+* **Line tabs**.
+* **Filled**.
+* **Customization**: Custom metrics, before/after slots, and custom label.

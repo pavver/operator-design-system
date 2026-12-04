@@ -19,6 +19,10 @@ pub fn chip() -> AnyView {
             <Chip text=crate::i18n::t("Selection") height=8.0 padding_x=3.0 gap=2.0
                 leading=|| view! { <Icon icon=icons::SETTINGS size=4.0/> }
                 selected=RwSignal::new(false)/>
+            <Chip text="Metrics" icon=icons::VIDEOCAM selected=RwSignal::new(true) icon_size=4.5 font_size=16.0 line_height=20.0/>
+            <Chip text="Removable" remove_size=9.0 remove_overlap=1.5 on_remove=Callback::new(|()| {})/>
+            <Chip text="Trailing slot" trailing=|| view! { <span aria-hidden="true">"3"</span> }/>
+            <Chip text="" content=|| view! { <strong>"Content slot"</strong> }/>
         </Example>
         <Example title="Filter chips">
             <ChipSet>

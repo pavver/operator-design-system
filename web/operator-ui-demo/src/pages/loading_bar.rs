@@ -37,6 +37,11 @@ pub fn loading_bar() -> AnyView {
                 </div>
             </div>
         </Example>
+        <Example title="Customization" note="A thicker bar." block=true>
+            <div style="position: relative; height: calc(var(--op-du) * 6);">
+                <LoadingBar pending=Signal::stored(true) thickness=1.0/>
+            </div>
+        </Example>
     }
     .into_any()
 }

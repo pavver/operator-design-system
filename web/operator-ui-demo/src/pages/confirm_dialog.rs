@@ -41,6 +41,8 @@ pub fn confirm_dialog() -> AnyView {
                 message=l("The device will reconnect.", "Пристрій під’єднається повторно.")
                 confirm_text=l("Apply", "Застосувати") cancel_text=l("Keep editing", "Редагувати далі")
                 width=90.0 padding=5.0 gap=4.0 destructive=false on_confirm=b.action("apply settings")
+                max_height=120.0 font_size=18.0 line_height=22.0 header_padding=3.0 title_font_size=22.0 title_line_height=30.0 button_height=12.0
+                actions=move || view! { <small class="demo-muted">{l("Actions slot", "Слот дій")}</small> }
                 header=move || view! { <strong>{l("Apply settings?", "Застосувати налаштування?")}</strong> }
                 footer=move || view! { <small>{l("Your current settings stay available.", "Поточні налаштування залишаться доступними.")}</small> }
                 style="--op-confirm-dialog-background: var(--op-surface-alt);"

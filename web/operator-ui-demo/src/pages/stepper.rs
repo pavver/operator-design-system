@@ -10,6 +10,7 @@ pub fn stepper() -> AnyView {
     view! {
         <Example title="Customization" note="Metric props and slots customize this instance; its translated string follows the language selector.">
             <Stepper value=custom_value width=42.0 height=10.0 button_size=10.0
+                icon_size=6.0 spinner_size=4.5 font_size=18.0 line_height=22.0 spinner_stroke=0.5
                 success_label=crate::i18n::t("Success") error_label=crate::i18n::t("Error")
                 content=move || view! { <strong>{move || format!("#{:02}", custom_value.get())}</strong> }
                 on_async_change=AsyncAction::new(move |next: i32| b.call(format!("custom stepper={next}")))/>

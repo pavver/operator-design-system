@@ -151,3 +151,13 @@ ActionButton and IconButton share `--op-button-*` variables for metrics and colo
 | `error_icon` | `action-button.error` | `close` |
 
 Icons supplied as item data or through the existing `icon` prop remain caller-owned.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Customization**: Metric props and slots customize this instance; its translated string follows the language selector.
+* **Interactive**: Async action with a pending running border, a 500 ms result icon flash and a 300 ms tail. Clicks are blocked while pending.
+* **Static states**.
+* **Long text**.
+* **Link mode**: With href the button renders a real link: crawlers follow it, and middle-click, Ctrl+click, and the context menu work. Only Idle, Pressed, and Disabled apply.

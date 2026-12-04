@@ -29,9 +29,14 @@ pub fn pagination() -> AnyView {
                 total=10usize
                 gap=2.0
                 page_size=10.0
+                page_padding_x=1.5
+                after=Slot::from(move || view! { <span class="op-t-caption demo-muted">"of 10"</span> })
                 before=Slot::from(move || view! { <span class="op-t-caption demo-muted">"Page:"</span> })
                 label="Custom pagination"
             />
+        </Example>
+        <Example title="Compact metrics" note="Gap and padding of the compact mode at non-default values." block=true>
+            <Pagination page=RwSignal::new(3usize) total=10usize compact=true compact_gap=2.0 compact_padding_x=1.5/>
         </Example>
     }
     .into_any()

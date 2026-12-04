@@ -49,6 +49,8 @@ pub fn virtual_list() -> AnyView {
                     items=rows
                     handle=VirtualListHandle::new(operator_ui::tokens::dim::ROW_STANDARD)
                     height=45.0
+                    max_height=45.0
+                    row_height=12.0
                     header=Slot::from(|| view! {
                         <div
                             class="op-t-caption demo-muted"
@@ -74,6 +76,15 @@ pub fn virtual_list() -> AnyView {
                     </div>
                 </VirtualList>
             </div>
+        </Example>
+        <Example title="Empty list" block=true>
+            <VirtualList items=Signal::stored(Vec::<String>::new()) handle=VirtualListHandle::new(operator_ui::tokens::dim::ROW_STANDARD) height=20.0
+                empty=Slot::from(|| view! { <span class="op-t-caption demo-muted">"Empty slot: nothing to show"</span> })
+                key=|row: &String| row.clone()
+                let:row
+            >
+                <span>{row.1}</span>
+            </VirtualList>
         </Example>
     }
     .into_any()

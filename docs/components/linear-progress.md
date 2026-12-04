@@ -88,3 +88,13 @@ Horizontal bar for the progress of a long operation, such as an upload or a scan
 The track has the `progressbar` role with `aria-valuenow` and `aria-valuemax` in the units of `value` when determinate.
 `aria-valuetext` carries the label as shown, so the count format is announced as written.
 The inside label copies are hidden from assistive technology.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Determinate**.
+* **Indeterminate and results**.
+* **Thickness and value inside**: From 5 DU the value moves inside the bar; the text keeps contrast over both parts.
+* **Count instead of percent**.
+* **Customization**: Custom thickness, gap, and value slot.

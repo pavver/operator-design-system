@@ -13,6 +13,8 @@ pub fn checkbox() -> AnyView {
             <AsyncCheckbox checked=custom_value size=6.0 gap=3.0 padding_x=2.0
                 label_slot=|| view! { <strong>{crate::i18n::t("Selection")}</strong> }
                 on_change=AsyncAction::new(move |next: bool| async move { custom_value.set(next); ActionResult::Success })/>
+            <AsyncCheckbox checked=true text=Signal::stored("Metrics".to_string()) padding_y=2.0 icon_size=5.0 font_size=18.0 line_height=22.0/>
+            <AsyncCheckbox checked=false text=Signal::stored("Pending".to_string()) spinner_size=4.5 spinner_stroke=0.5 state=ControlState::Pending/>
         </Example>
         <Example title="Interactive">
             <AsyncCheckbox

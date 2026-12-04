@@ -86,3 +86,11 @@ Uploader reuses icons from FileField and LinearProgress.
 
 The root renders an accessible `section` with an `aria-label`.
 Each uploading row reports progress and failure states using `role="status"` and accessible action buttons.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Interactive**.
+* **States**.
+* **Customization**.

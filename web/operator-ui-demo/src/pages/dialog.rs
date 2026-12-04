@@ -32,6 +32,7 @@ pub fn dialog() -> AnyView {
         <Example title="Customization">
             <ActionButton text=l("Open dialog", "Відкрити діалог") on_click=instant(move || custom_open.set(true))/>
             <Dialog open=custom_open title=l("Device details", "Відомості про пристрій") min_width=85.0 max_width=120.0 padding=5.0 gap=4.0
+                max_height=120.0 header_padding=3.0 title_font_size=22.0 title_line_height=30.0 button_height=12.0 font_size=18.0 line_height=22.0 close_size=12.0 close_icon_size=6.0
                 close_label=l("Close details", "Закрити відомості")
                 header=move || view! { <strong>{l("Device details", "Відомості про пристрій")}</strong> }
                 actions=move || view! { <ActionButton text=l("Done", "Готово") on_click=instant(move || custom_open.set(false))/> }

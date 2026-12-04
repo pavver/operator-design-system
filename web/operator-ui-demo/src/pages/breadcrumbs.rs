@@ -55,6 +55,10 @@ pub fn breadcrumbs() -> AnyView {
                 />
             </div>
         </Example>
+        <Example title="Customization" note="Text size, gap and a custom separator slot." block=true>
+            <Breadcrumbs items=vec![BreadcrumbItem::new("Machines"), BreadcrumbItem::new("cnc3018"), BreadcrumbItem::new("Job")]
+                font_size=16.0 gap=1.5 separator_slot=|| view! { <span class="demo-muted">"›"</span> }/>
+        </Example>
     }
     .into_any()
 }

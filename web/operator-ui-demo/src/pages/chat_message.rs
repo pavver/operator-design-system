@@ -381,6 +381,12 @@ pub fn chat_message() -> AnyView {
                 </div>
             </Example>
         </div>
+        <Example title="Slots" note="Avatar, name and stamp slots replace the default content." block=true>
+            <ChatMessage sent=false name="Ignored" stamp="00:00" text="Message with every header slot replaced."
+                avatar_slot=|| view! { <Icon icon=icons::SETTINGS/> }
+                name_slot=|| view! { <strong>"Name slot"</strong> }
+                stamp_slot=|| view! { <span class="op-t-caption">"Stamp slot"</span> }/>
+        </Example>
     }
     .into_any()
 }

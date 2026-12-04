@@ -82,3 +82,10 @@ Tap any quick reaction to dispatch immediately, or click the expand button to vi
 
 * Quick buttons and grid cells have accessible emoji names via `aria-label`.
 * The full category dialog carries `role="dialog"` and `aria-modal="true"`.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Quick Reaction Strip & Full Selector**: Click any quick reaction or press '+' to open the comprehensive categorized picker.
+* **Standalone Category Picker Dialog**: Full modal category selector embedded directly.

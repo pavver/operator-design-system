@@ -58,3 +58,10 @@ Do not use `LoadingBar` when user interaction must be blocked; use [LoadingOverl
 
 `LoadingBar` carries `role="progressbar"` with `aria-busy="true"` and an accessible label.
 It does not intercept pointer clicks (`pointer-events: none`).
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Page or container loading bar**: Thin top indicator showing background page activity.
+* **Customization**: A thicker bar.

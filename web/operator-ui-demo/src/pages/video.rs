@@ -24,6 +24,9 @@ pub fn video() -> AnyView {
                 />
             </div>
         </Example>
+        <Example title="Customization" note="Maximum width and height." block=true>
+            <Video src=src title="Limited video" ratio=1.7778 max_width=80.0 max_height=45.0/>
+        </Example>
     }
     .into_any()
 }

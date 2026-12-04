@@ -128,3 +128,10 @@ Metric props write the corresponding variables; an explicit `style` declaration 
 The root has the `group` role with the title as its name.
 The title bar keeps its own accessibility, see [TitleBar](title-bar.md).
 The resize zones are hidden from assistive technology.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Overlapping windows**: Two overlapping windows: the active one has the accent outline and the stronger shadow. A maximized window has neither. Drag an edge or a corner to resize a window.
+* **Customization**: Custom outline width, shadow blur and colors via CSS variables.

@@ -114,3 +114,11 @@ Metric props write the corresponding variables; an explicit `style` declaration 
 ## Accessibility
 
 Warning and error banners have the `alert` role; info and success have the `status` role.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Tones**.
+* **Customization**.
+* **Metrics**: Every remaining metric prop at a non-default value.

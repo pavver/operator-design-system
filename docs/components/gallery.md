@@ -77,3 +77,11 @@ Do not use `Gallery` for a single isolated photograph; use [Image](image.md) ins
 Each item contains accessible alternative text or title attributes.
 Selection checkboxes include accessible labels.
 Keyboard focus and clicks operate predictably across all grid cells.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Responsive Media Gallery Grid**: Clicking any tile opens the full-screen viewer at that item. Selection mode toggles selection instead.
+* **Compact Attachment Layout**: Edge-to-edge multi-image grid for chat message attachments.
+* **Customization**: Wider minimum columns, and the empty slot of a gallery without items.

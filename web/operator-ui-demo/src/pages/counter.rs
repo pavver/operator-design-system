@@ -23,7 +23,12 @@ pub fn counter() -> AnyView {
         </Example>
         <Example title="Customization" note="Metric props (min_width, height, font_size) and custom label.">
             <Cell label="Custom size">
-                <Counter count=7u32 min_width=6.0 height=6.0 font_size=14.0 aria_label="7 unread notifications"/>
+                <Counter count=7u32 min_width=6.0 height=6.0 font_size=14.0 padding_x=1.5 aria_label="7 unread notifications"/>
+            </Cell>
+            <Cell label="Offset on a control">
+                <WithCounter count=4u32 offset=2.5>
+                    <IconButton icon=icons::INBOX label="Inbox" on_click=Callback::new(|()| {})/>
+                </WithCounter>
             </Cell>
         </Example>
     }

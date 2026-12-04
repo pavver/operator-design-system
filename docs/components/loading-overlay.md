@@ -67,3 +67,10 @@ Do not use `LoadingOverlay` for brief micro-interactions inside buttons; use [Ac
 
 `LoadingOverlay` carries `role="status"` with `aria-live="polite"` and sets `aria-busy="true"` on the parent area while active.
 User input within the covered zone is completely suspended.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Covering container**: Blocks inputs while operation is pending.
+* **Customization**: Spinner size and stroke, gap and label size at non-default values.

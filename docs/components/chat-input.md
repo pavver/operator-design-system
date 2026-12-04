@@ -96,3 +96,10 @@ When the input is empty, the trailing action displays `MediaRecordButton`; typin
 * Auto-growing textarea maintains keyboard accessibility and standard copy-paste bindings.
 * Reply and edit preview headers carry descriptive text with cancel actions.
 * Send button reflects `aria-busy` and async Operator states.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Auto-Growing Chat Input with Reply & Media Recording**: Type multi-line messages, quote replies, or switch to media record button when empty.
+* **Slots**: Leading, trailing and attachments slots.

@@ -100,3 +100,12 @@ Do not use `VideoStream` for static pre-recorded embedded clips with iframes; us
 The video container is assigned `role="region"` and receives the accessible stream title.
 Overlay buttons are fully keyboard accessible and include descriptive ARIA labels.
 Playback state changes are communicated visually and semantically.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Live Video Stream Shell**: Displays live animated stream from a canvas (canvas.captureStream() as MediaStream) with playing state and pulsing live badge.
+* **Failed Stream Error Handling**: When a stream fails to load or the connection is refused, VideoStream automatically enters its error state.
+* **Manual Stream Playback States**: Connecting spinner, stalled buffer recovery, and error fallback.
+* **Customization**: Size limits, a border and every slot.

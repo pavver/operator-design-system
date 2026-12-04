@@ -64,3 +64,10 @@ Do not use `Video` for local static images; use [Image](image.md) instead.
 
 The embedded `<iframe>` receives an accessible `title` via the `title` prop or `video.title` translation.
 The empty state placeholder is marked decorative with `aria-hidden="true"`.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Responsive video embed**: Maintains 16:9 widescreen ratio with visible offline placeholder.
+* **Customization**: Maximum width and height.

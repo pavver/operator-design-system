@@ -215,3 +215,14 @@ Popup content inherits the resolved `--op-field-*` variables from the field root
 | Key | Prop | Default |
 | :--- | :--- | :--- |
 | `combobox.expand` | `icon` | `arrow_drop_down` |
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Pick from a list**: Type to filter, use the arrow keys and Enter. Unknown text reverts on blur.
+* **Large list**: 20 000 options; the list renders only the visible window.
+* **Rich options**: Sections, icons and details; the field shows the label, the value is the entity id.
+* **At the pointer**: Right-click the area: ComboboxPopup opens at the pointer with the search focused (quick add, wire menus).
+* **Customization**.
+* **Empty and label slots**: Type something that matches nothing to see the empty slot.

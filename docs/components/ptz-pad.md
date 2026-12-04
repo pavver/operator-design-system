@@ -96,3 +96,11 @@ Do not use `PtzPad` for simple linear stepped adjustments; use [Stepper](stepper
 The pad is focusable and receives keyboard arrow inputs.
 Screen readers receive the descriptive label provided by `label`.
 Zoom buttons are accessible icon buttons with explicit labels.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Interactive PTZ Dpad**: Drag the joystick thumb or use keyboard arrow keys. Supports + and - for zoom.
+* **Custom Pad Dimensions**: Configurable size metric props without diagonal arrows.
+* **Customization**: Border width and every slot.

@@ -30,6 +30,8 @@ pub fn header() -> AnyView {
                     title="Custom Header"
                     subtitle="Custom height and back label"
                     height=16.0
+                    back_width=18.0 gap_back=2.0 gap_avatar=4.0 title_size=25.0 title_line_height=32.0 title_small_size=19.0 title_small_line_height=25.0
+                    subtitle_size=15.0 subtitle_line_height=19.0 actions_gap=1.5 actions_padding_end=3.0
                     back_label="Go back"
                     on_back=Callback::new(move |()| b.log("[UI] custom back"))
                     actions=Slot::from(move || {
@@ -39,6 +41,9 @@ pub fn header() -> AnyView {
                     })
                 />
             </div>
+        </Example>
+        <Example title="Without a back button" note="Start padding applies when there is no back button." block=true>
+            <Header title="Machines" padding_start=6.0/>
         </Example>
     }
     .into_any()

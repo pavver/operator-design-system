@@ -115,3 +115,11 @@ The decorative scene follows the resolved root dimensions, thumb inset and star 
 ### Icons
 
 No built-in semantic icons.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Customization**: Metric props and slots customize this instance; its translated string follows the language selector.
+* **Interactive**: The switch in the top bar of this site is the same component.
+* **Static**.

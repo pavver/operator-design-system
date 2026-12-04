@@ -34,6 +34,11 @@ pub fn swipe_item() -> AnyView {
                 </div>
             </div>
         </Example>
+        <Example title="Customization" note="Wider action areas and a taller row." block=true>
+            <SwipeItem action_width=27.0 height=18.0 threshold=22.5 left=Slot::from(|| view! { <span>"PIN"</span> }) right=Slot::from(|| view! { <span>"HIDE"</span> })>
+                <div style="padding: calc(var(--op-du) * 4);">"Swipe this row"</div>
+            </SwipeItem>
+        </Example>
     }
     .into_any()
 }

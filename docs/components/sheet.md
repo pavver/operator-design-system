@@ -114,3 +114,11 @@ Metric props write the corresponding variables; an explicit `style` declaration 
 ## Accessibility
 
 `dialog` role with `aria-modal`.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Sides**: Escape, the scrim, or the close button dismiss the sheet.
+* **Long content**: The sheet body scrolls; the page behind it stays still, also when the wheel is over the scrim.
+* **Customization**.

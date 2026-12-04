@@ -110,6 +110,12 @@ pub fn gallery() -> AnyView {
                 />
             </div>
         </Example>
+        <Example title="Customization" note="Wider minimum columns, and the empty slot of a gallery without items." block=true>
+            <div class="demo-stack">
+                <Gallery items=items column_min_width=45.0/>
+                <Gallery items=RwSignal::new(vec![]) empty_slot=|| view! { <span class="op-t-caption demo-muted">"Empty slot: no images"</span> }/>
+            </div>
+        </Example>
     }
     .into_any()
 }

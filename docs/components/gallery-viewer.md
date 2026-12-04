@@ -91,3 +91,9 @@ The dialog assigns `role="dialog"` with `aria-modal="true"`.
 Focus is trapped inside the viewer upon activation.
 Pressing the `Escape` key closes the viewer and restores previous focus.
 Media items include alternative text descriptions where provided.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Full-Screen Gallery Viewer**: Complete viewer dialog with multi-touch zoom, double-tap, pan, carousel navigation, and Escape dismissal.

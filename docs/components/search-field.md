@@ -83,3 +83,10 @@ SearchField is built on [Field](field.md) and has the same hooks.
 ## Accessibility
 
 The field is a `search` landmark and the input has the `search` type.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Live search**: The query is reported 300 ms after the last key press; the spinner shows while results load. Escape clears.
+* **Customization**: Every metric at a non-default value and the field slots.

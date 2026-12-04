@@ -119,3 +119,11 @@ Place `Scrollbar` next to the target inside a positioned parent.
 ### Icons
 
 Scrollbar has no built-in semantic icons.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Vertical**: Hover the right edge to widen the bar; drag the thumb or press the track to page.
+* **Both axes**: Each bar stops short of the shared corner.
+* **Customization**: Custom track size, thumb thickness, and header/footer slots.

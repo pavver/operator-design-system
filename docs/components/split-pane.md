@@ -74,3 +74,11 @@ SplitPane has no built-in semantic icons.
 ## Accessibility
 
 The divider is a focusable `separator` with `aria-valuenow` in percent.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Horizontal**: Drag the divider, use the arrow keys when it is focused, or double-click to reset.
+* **Vertical**.
+* **Customization**: Custom handle size, custom label, and custom grip slot.

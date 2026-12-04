@@ -69,3 +69,12 @@ Do not use `CircularProgress` for full-page loading bars; use [LoadingBar](loadi
 
 `CircularProgress` implements `role="progressbar"` with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` attributes.
 Screen readers announce the progress label and numeric state changes.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Determinate with center value**: Shows percentage completion or numeric value inside the ring.
+* **Indeterminate and state tones**: Spinning mode with success and error indicators.
+* **Custom size and thickness**: Custom dimensions in Design Units with scaling center label.
+* **Customization**: Center text size and a custom center slot.

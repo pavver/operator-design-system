@@ -134,8 +134,43 @@ pub fn value_fields() -> AnyView {
                     label=l("Custom parser", "Власний парсер") height=12.0 padding_x=4.0
                     append=|| view! { <span>{l("items", "елементів")}</span> }/>
                 <Calendar selected=Signal::stored(Some((2026, 11, 17))) on_pick=Callback::new(|_| {})
-                    cell_size=10.0 padding=3.0 next_label=l("Next month", "Наступний місяць")
+                    cell_size=8.0 padding=3.0 next_label=l("Next month", "Наступний місяць")
                     footer=|| view! { <span>{l("Choose a day", "Виберіть день")}</span> }/>
+            </div>
+        </Example>
+        <Example title="Hints, errors and slots" note="A hint, an error, custom label and hint slots, and inner icon and text slots." block=true>
+            <div class="demo-grid-2">
+                <NumberField label=l("Spindle", "Шпиндель") value=RwSignal::new(Some(12000.0)) unit=Signal::stored("rpm".to_string())
+                    hint=l("8 000 – 24 000", "8 000 – 24 000") prepend=|| view! { <Icon icon=icons::SETTINGS/> }/>
+                <NumberField label=l("Feed", "Подача") value=RwSignal::new(Some(-5.0)) unit=Signal::stored("mm/min".to_string())
+                    error=l("Must be positive", "Має бути додатною")/>
+                <TimeField value=RwSignal::new(27_000_u32)
+                    label_slot=|| view! { <span class="op-t-caption">{l("Start (label slot)", "Початок (слот підпису)")}</span> }
+                    hint_slot=|| view! { <span class="op-t-caption demo-muted">{l("Hint slot", "Слот підказки")}</span> }/>
+                <DateTimeField value=when label=l("Inner slots", "Внутрішні слоти")
+                    prepend=|| view! { <Icon icon=icons::INFO/> } append=|| view! { <span>"UTC"</span> }/>
+            </div>
+        </Example>
+        <Example title="Inline DurationPicker and Calendar" note="The pickers alone, with header and footer slots and every metric at a non-default value." block=true>
+            <div class="demo-grid-2">
+                <DurationPicker value=RwSignal::new(5_400_000_i64) padding=2.0 gap=2.0 column_width=14.0 button_height=12.0 number_height=18.0 icon_size=6.0 font_size=18.0
+                    header=|| view! { <span class="op-t-caption">{l("Header slot", "Слот заголовка")}</span> }
+                    footer=|| view! { <span class="op-t-caption">{l("Footer slot", "Слот підвалу")}</span> }/>
+                <Calendar selected=Signal::stored(Some((2026, 11, 17))) on_pick=Callback::new(|_| {})
+                    cell_size=8.0 padding=2.0 header_height=12.0 weekday_height=9.0 font_size=16.0 caption_font_size=15.0 line_height=22.0 caption_line_height=19.0
+                    header=|| view! { <span class="op-t-caption">{l("Header slot", "Слот заголовка")}</span> }/>
+            </div>
+        </Example>
+        <Example title="Picker metrics" note="Popup, picker and dial metrics at non-default values; open each picker." block=true>
+            <div class="demo-grid-2">
+                <NumberField label=l("Unit padding", "Відступ одиниці") value=RwSignal::new(Some(3.0)) unit=Signal::stored("mm".to_string()) unit_padding_x=4.5 slot_size=12.0 steppers=true/>
+                <DateTimeField value=when label=l("Calendar popup", "Спливний календар") popup_shadow_y=1.0 popup_shadow_blur=27.0
+                    calendar_padding=2.0 calendar_cell_size=10.0 calendar_header_height=12.0 calendar_weekday_height=9.0/>
+                <ColorField value=color label=l("Colour popup", "Спливний колір") picker_gap=2.0 picker_padding_x=2.0 swatch_size=10.0 swatches=swatches.get_value()/>
+                <DateRangeField label=l("Range presets", "Швидкі діапазони") value=RwSignal::new(None::<DateRange>) allow_empty=true presets_width=54.0 preset_height=12.0
+                    presets=vec![DateRangePreset::LastDays(7), DateRangePreset::LastMonth]/>
+                <ClockPicker value=RwSignal::new(9 * 3600_u32) size=72.0 number_size=10.0 hand_width=1.0 readout_font_size=26.0 font_size=16.0/>
+                <ColorPicker value=RwSignal::new("#2a9d8f".to_string()) thumb_size=6.0 tab_height=12.0 number_width=21.0 font_size=16.0 plane_height=32.0 bar_height=8.0 swatch_size=10.0 swatches=swatches.get_value()/>
             </div>
         </Example>
     }

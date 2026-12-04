@@ -100,15 +100,29 @@ pub fn combobox() -> AnyView {
                 placeholder="Add a node"
                 on_select=Callback::new(move |o: ComboOption| added.set(o.text().to_string()))
                 on_custom=Callback::new(move |t: String| added.set(format!("custom: {t}")))
+                screen_margin=6.0
             />
         </Example>
         <Example title="Customization" block=true>
             <Combobox options=vec!["North", "South", "East", "West"] selected=RwSignal::new(String::new())
                 label=l("Direction", "Напрямок") placeholder=l("Choose a direction", "Виберіть напрямок")
                 height=12.0 padding_x=4.0 row_height=10.0 max_height=30.0
+                slot_size=12.0 gap=1.0 font_size=18.0 icon_size=6.0 option_gap=1.5 option_padding_x=4.5 detail_font_size=15.0 detail_line_height=19.0
+                letter_spacing=1.0 option_icon_size=6.0 section_padding_y=1.5
+                append=|| view! { <span>"°"</span> }
+                before=|| view! { <Icon icon=icons::INFO/> } after=|| view! { <IconButton icon=icons::REFRESH label="Refresh"/> }
+                hint_slot=|| view! { <span class="op-t-caption demo-muted">{l("Hint slot", "Слот підказки")}</span> }
+                header=|| view! { <small>{l("Header slot", "Слот заголовка")}</small> }
+                before_options=|| view! { <small class="demo-muted">{l("Before options", "Перед варіантами")}</small> }
+                after_options=|| view! { <small class="demo-muted">{l("After options", "Після варіантів")}</small> }
                 prepend=|| view! { <Icon icon=icons::INFO/> }
                 option=Callback::new(|item: ComboOption| view! { <strong>{item.text().to_string()}</strong> }.into_any())
                 footer=|| view! { <span>{l("Four directions", "Чотири напрямки")}</span> }/>
+        </Example>
+        <Example title="Empty and label slots" note="Type something that matches nothing to see the empty slot." block=true>
+            <Combobox options=vec!["North", "South"] selected=RwSignal::new(String::new())
+                label_slot=|| view! { <span class="op-t-caption">{l("Direction (label slot)", "Напрямок (слот підпису)")}</span> }
+                empty=|| view! { <small class="demo-muted">{l("Nothing matches", "Немає збігів")}</small> }/>
         </Example>
     }
     .into_any()

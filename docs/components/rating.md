@@ -98,3 +98,11 @@ Sitting directly on the page surface as an inline control without its own backgr
 Rating acts as an accessible `radiogroup` with radio items.
 Arrow keys cycle through items and roving `tabindex` ensures predictable keyboard navigation.
 Keyboard focus indicator is displayed around the focused star only.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Interactive**: Inline control on page surface. Pointer hover previews the score; async save shows a spinner and result flash on the chosen star, with rollback on error.
+* **States**: Pending spinner and result flash appear on the chosen star; focus ring highlights the focused star only.
+* **Customization**.

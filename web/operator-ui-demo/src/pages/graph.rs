@@ -200,6 +200,14 @@ pub fn graph() -> AnyView {
                 </GraphCanvas>
             </div>
         </Example>
+        <Example title="Empty canvas" note="The empty slot shows when the caller has no nodes." block=true>
+            <div class="demo-graph">
+                <GraphCanvas camera=RwSignal::new(Camera::default()) is_empty=true
+                    empty=|| view! { <span class="op-t-caption demo-muted">"Empty slot: add a node to start"</span> }>
+                    <div></div>
+                </GraphCanvas>
+            </div>
+        </Example>
     }
     .into_any()
 }

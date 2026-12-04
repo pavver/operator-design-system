@@ -63,3 +63,11 @@ Compact number badge for unread messages, alarms, or totals.
 ## Accessibility
 
 The counter is named "`n` items" with the exact number, even when it shows `99+`.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Tones and overflow**.
+* **On an icon button**: Click the inbox to mark everything read.
+* **Customization**: Metric props (min_width, height, font_size) and custom label.

@@ -20,6 +20,8 @@ pub fn range_slider() -> AnyView {
             <RangeSlider value=RwSignal::new((20.0, 70.0)) state=Some(ControlState::Pending)/>
         </Example>
         <Example title="Customization" block=true>
-            <RangeSlider value=RwSignal::new((10.0, 80.0)) height=14.0 thumb_size=8.0 rail_inset=4.0 track_height=1.0 label=l("Interval", "Інтервал")/></Example>
+            <RangeSlider value=RwSignal::new((10.0, 80.0)) height=14.0 thumb_size=8.0 rail_inset=4.0 track_height=1.0 label=l("Interval", "Інтервал")/>
+            <RangeSlider value=RwSignal::new((20.0, 60.0)) step=10.0 dot_size=2.0 width=60.0 label="Ticks and thumb slot"
+                thumb=|| view! { <span aria-hidden="true">"◆"</span> }/></Example>
     }.into_any()
 }

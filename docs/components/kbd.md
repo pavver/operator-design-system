@@ -68,3 +68,13 @@ Keyboard key or shortcut, shown inline with text or in menus.
 ## Accessibility
 
 The group is named by the full shortcut string.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Keys and shortcuts**.
+* **Wide keys and arrows**: Modifier and editing keys are wider; arrow names print as arrows.
+* **In text**.
+* **Customization**: Metric props and custom separator slot.
+* **Wide keys**: Minimum widths of wide keys and the space bar at non-default values.

@@ -177,3 +177,12 @@ The `option` slot replaces row content only; keep it free of nested interactive 
 
 `menu` with `menuitem` children; disabled items are marked `aria-disabled`.
 The overflow button has `aria-haspopup` and `aria-expanded`.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Overflow menu**: Opens under the button, aligned to its end edge. Arrow keys move, Escape closes.
+* **Context menu**: Right-click inside the area.
+* **Customization**: Metric and scoped content overrides apply to submenus too; the header and footer frame only the root menu.
+* **Empty menu**: A menu without items shows its empty slot.

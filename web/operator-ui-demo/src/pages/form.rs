@@ -58,6 +58,9 @@ pub fn form() -> AnyView {
                 label=l("Profile", "Профіль")
                 gap=4.0
                 padding=5.0
+                header=|| view! { <strong>"Header slot"</strong> }
+                actions=|| view! { <small class="demo-muted">"Actions slot"</small> }
+                footer=|| view! { <small class="demo-muted">"Footer slot"</small> }
                 submit_label=l("Save profile", "Зберегти профіль")
             >
                 <FormField value=note error=note_error rules=vec![]>

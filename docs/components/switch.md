@@ -120,3 +120,11 @@ Caller `style` is appended after metric declarations and takes precedence.
 | :--- | :--- | :--- |
 | `checked_icon` | `switch.checked` | `check` |
 | `unchecked_icon` | `switch.unchecked` | `close` |
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Customization**: Metric props and slots customize this instance; its translated string follows the language selector.
+* **Interactive**: The value commits only after success; the thumb parks in the center with a spinner while pending.
+* **Static states**.

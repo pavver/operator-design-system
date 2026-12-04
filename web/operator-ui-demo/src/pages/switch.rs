@@ -28,6 +28,8 @@ pub fn switch() -> AnyView {
             <AsyncSwitch checked=custom_value label=crate::i18n::t("Dark mode") width=16.0 height=9.0 thumb_size=7.0
                 content=|| view! { <span aria-hidden="true">"+"</span> }
                 on_toggle=AsyncAction::new(move |next: bool| async move { custom_value.set(next); ActionResult::Success })/>
+            <AsyncSwitch checked=true thumb_inset=1.5 icon_size=4.5 spinner_size=5.0 spinner_stroke=0.5 state=ControlState::Pending/>
+            <AsyncSwitch checked=true thumb_inset=1.5 icon_size=4.5 checked_icon=icons::CHECK unchecked_icon=icons::CLOSE/>
         </Example>
         <Example title="Interactive" note="The value commits only after success; the thumb parks in the center with a spinner while pending.">
             <Cell label="Night mode">{async_switch("night_mode", RwSignal::new(true))}</Cell>

@@ -71,6 +71,13 @@ pub fn ptz_pad() -> AnyView {
                 show_zoom=false
             />
         </Example>
+        <Example title="Customization" note="Border width and every slot." block=true>
+            <PtzPad on_move=on_move on_zoom=on_zoom border_width=0.5
+                center_slot=|| view! { <span class="op-t-caption">"C"</span> }
+                zoom_in_slot=|| view! { <span>"+"</span> }
+                zoom_out_slot=|| view! { <span>"−"</span> }
+                extra_controls=|| view! { <span class="op-t-caption demo-muted">"Extra controls slot"</span> }/>
+        </Example>
     }
     .into_any()
 }

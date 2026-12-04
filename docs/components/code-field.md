@@ -168,3 +168,10 @@ Completion icons are caller-supplied `ComboOption.icon` data, and `completion_it
 * The textarea carries the resolved label and `aria-invalid` while an error diagnostic or explicit error is shown.
 * The completion list is a named `listbox` of `option`s; focus stays in the textarea.
 * The diagnostic hover trigger is keyboard-focusable when the slot is supplied.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Template field**: Type {{ for variables or | for filters; Ctrl+Space asks again. Unknown filters are underlined; Ctrl+Enter or leaving commits.
+* **Customization**: Custom typography, gutter, completion rows and diagnostic help; type {{ to open completion.

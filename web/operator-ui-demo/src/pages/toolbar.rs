@@ -79,6 +79,10 @@ pub fn toolbar() -> AnyView {
                     height=12.0
                     gap=2.0
                     padding_x=2.0
+                    button_size=12.0
+                    separator_width=0.5
+                    separator_height=9.0
+                    separator_margin_x=1.5
                     start=Slot::from(|| view! {
                         <span
                             class="op-t-caption demo-muted"
@@ -88,6 +92,23 @@ pub fn toolbar() -> AnyView {
                         </span>
                     })
                     more_label=crate::i18n::t("More commands")
+                />
+            </div>
+        </Example>
+        <Example title="Dense toolbar with a title" note="Dense height and gap, title padding and font size at non-default values." block=true>
+            <div class="demo-resize">
+                <Toolbar
+                    label=crate::i18n::t("Toolbar")
+                    title=Signal::stored("Job".to_string())
+                    dense=true
+                    dense_height=12.0
+                    dense_gap=1.0
+                    title_padding_x=1.5
+                    title_font_size=18.0
+                    items=vec![
+                        ToolbarItem::new("start", "Start", icons::REFRESH),
+                        ToolbarItem::new("settings", "Settings", icons::SETTINGS),
+                    ]
                 />
             </div>
         </Example>

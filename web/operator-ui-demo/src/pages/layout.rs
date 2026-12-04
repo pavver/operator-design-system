@@ -14,6 +14,10 @@ pub fn layout() -> AnyView {
                     container=true
                     start_drawer_open=start_open
                     start_drawer_width=32.0
+                    header_height=21.0
+                    footer_height=18.0
+                    end_drawer_width=45.0
+                    end_drawer=Slot::from(|| view! { <div class="op-t-caption demo-muted" style="padding: calc(var(--op-du) * 2);">"End drawer"</div> })
                     header=Slot::from(move || view! {
                         <div style="display: flex; align-items: center; justify-content: space-between; height: 100%; padding: 0 calc(var(--op-du) * 3);">
                             <span style="font-weight: 700;">"Operator Console"</span>

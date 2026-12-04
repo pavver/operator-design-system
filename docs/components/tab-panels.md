@@ -54,3 +54,10 @@ It supports conditional mounting as well as keep-alive mode for preserving form 
 
 * Panels carry `role="tabpanel"` and `tabindex="0"`.
 * Inactive keep-alive panels are hidden from assistive technology via `display: none`.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Animated Tab Panels**: TabPanels driven by an existing Tabs component selection signal.
+* **Crossfade**: With an exit, the previous panel fades out in the same place while the next one enters.

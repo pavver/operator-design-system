@@ -20,7 +20,11 @@ pub fn file_field() -> AnyView {
             <FileField value=RwSignal::new(vec![]) state=Some(ControlState::Pending)/>
         </Example>
         <Example title="Customization" block=true>
-            <FileField value=RwSignal::new(vec![]) label=l("Documents", "Документи") height=12.0 chip_gap=2.0 max_files=3 max_size=1048576.0 hint="Up to three files, each at most 1 MiB"/>
+            <FileField value=RwSignal::new(vec![]) label=l("Documents", "Документи") height=12.0 chip_gap=2.0 max_files=3 max_size=1048576.0 hint="Up to three files, each at most 1 MiB"
+                padding_x=4.5 slot_size=12.0 gap=1.0 font_size=18.0
+                prepend=|| view! { <Icon icon=icons::DOWNLOAD/> } append=|| view! { <span>"PDF"</span> }
+                before=|| view! { <Icon icon=icons::INFO/> } after=|| view! { <span class="op-t-caption">"max 3"</span> }
+                file=Callback::new(|f: PickedFile| view! { <strong>{f.name().to_string()}</strong> }.into_any())/>
         </Example>
     }.into_any()
 }

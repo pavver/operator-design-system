@@ -82,3 +82,11 @@ Entries accept any icon from `operator_ui_tokens::icons`.
 
 `Timeline` is structured as an ordered list (`<ol>`) with an accessible landmark label (`aria-label`).
 Nodes and connecting lines are decorative and marked with `aria-hidden="true"`.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Standard timeline**: Milestones with tones and icons.
+* **Dense mode**: Reduced vertical spacing.
+* **Customization**: Wider entry gap, a thicker rail, and the title, date and icon slots.

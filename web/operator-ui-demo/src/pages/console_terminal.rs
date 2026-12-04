@@ -33,8 +33,10 @@ pub fn console() -> AnyView {
 
         <Example title="Customization" note="Log metrics, a header slot and an application accessible name." block=true>
             <ThemeRoot strings=Callback::new(|key| (key == "console-terminal.label").then(|| "Build output".to_string()))>
-                <ConsoleTerminal logs=vec!["Build complete".to_string()] height=25.0 padding=4.0 gap=2.0
-                    header=|| view! { <strong>"Build"</strong> }/>
+                <ConsoleTerminal logs=vec!["Build complete".to_string()] height=25.0 padding=4.0 gap=2.0 font_size=15.0 line_height=20.0
+                    header=|| view! { <strong>"Build"</strong> }
+                    footer=|| view! { <small class="demo-muted">"Footer slot"</small> }/>
+                <ConsoleTerminal logs=vec![] height=15.0 empty=|| view! { <small class="demo-muted">"Empty slot: no output yet"</small> }/>
             </ThemeRoot>
         </Example>
     }

@@ -230,3 +230,11 @@ Full-size layers remain relative to their container.
 | Key | Prop | Default |
 | :--- | :--- | :--- |
 | `graph.node-help` | `help_icon` | `info` |
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Node graph**: Drag headers to move nodes, the background or the middle button to pan, the wheel to zoom. Hover the info icon for node help.
+* **Customization**: Change the row height to check that the measured sockets and wires stay aligned.
+* **Empty canvas**: The empty slot shows when the caller has no nodes.

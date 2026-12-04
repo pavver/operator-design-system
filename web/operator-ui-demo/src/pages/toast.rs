@@ -84,6 +84,9 @@ pub fn toast() -> AnyView {
         </Example>
         <Example title="Customization" block=true>
             <ToastHost width=115.0 gap=3.0 viewport_margin=6.0 label=l("Device notifications", "Сповіщення пристрою")
+                shift=3.0 min_height=18.0 padding_y=1.5 padding_end=1.5 shadow_y=0.5 shadow_blur=27.0 label_font_size=15.0 label_line_height=19.0
+                text_padding_end=2.0 button_size=12.0 font_size=18.0 line_height=22.0 close_icon_size=6.0 letter_spacing=1.0
+                actions=move || view! { <small>{l("Actions slot", "Слот дій")}</small> }
                 dismiss_label=l("Dismiss message", "Закрити повідомлення")
                 footer=move || view! { <small>{l("Device notification", "Сповіщення пристрою")}</small> }
                 style="--op-toast-background: var(--op-surface-alt);"

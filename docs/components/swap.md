@@ -55,3 +55,10 @@ Swap has no metric properties.
 * Swap does not change the semantics of its content.
 * The leaving content has `aria-hidden="true"`, so assistive technologies read only the new content.
 * With reduced motion, movement is removed and only fades remain.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Crossfade**: The old card fades out while the new one fades in at the same place.
+* **Rolling value**: A fade-slide: the old value leaves to the top, the new one comes from the bottom.

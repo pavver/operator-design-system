@@ -74,6 +74,14 @@ pub fn wizard() -> AnyView {
                 </Wizard>
             </div>
         </Example>
+        <Example title="Customization" note="Step size, header and content gaps, and the error and navigation slots." block=true>
+            <Wizard steps=vec![WizardStep::new("tool", "Tool"), WizardStep::new("run", "Run")] current=RwSignal::new(0usize)
+                header_gap=3.0 step_size=10.0 content_gap=6.0
+                error_slot=Slot::from(|| view! { <span class="op-t-caption">"Error slot: check this step"</span> })
+                navigation=Slot::from(|| view! { <span class="op-t-caption demo-muted">"Navigation slot"</span> })>
+                <span class="op-t-body">"Step content"</span>
+            </Wizard>
+        </Example>
     }
     .into_any()
 }

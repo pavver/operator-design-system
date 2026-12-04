@@ -196,3 +196,11 @@ Caller `style` is appended after metric declarations and takes precedence.
 | :--- | :--- | :--- |
 | `success_icon` | `slider.success` | `check` |
 | `error_icon` | `slider.error` | `close` |
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Customization**: Metric props and slots customize this instance; its translated string follows the language selector.
+* **Interactive**: Drag or click the track; arrow keys work when focused. The commit after release runs async; on error the value rolls back.
+* **Static states**.

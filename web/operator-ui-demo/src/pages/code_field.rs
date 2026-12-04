@@ -123,6 +123,10 @@ pub fn code_field() -> AnyView {
             <CodeField value=customized highlight=Callback::new(demo_highlight) complete=Callback::new(demo_complete)
                 padding_x=4.0 padding_y=3.0 font_size=15.0 line_height=23.0 row_height=9.0
                 gutter_width=7.0 gutter_gap=2.0
+                height=30.0 slot_size=12.0 gap=2.0 caption_font_size=15.0 caption_line_height=19.0 completion_min_width=60.0 completion_max_width=110.0
+                max_height=60.0 option_padding_x=4.5 option_gap=1.5 option_icon_size=6.0 detail_font_size=15.0 detail_line_height=19.0 section_padding_y=1.5 letter_spacing=1.0
+                label_slot=|| view! { <span class="op-t-caption">{l("Expression (label slot)", "Вираз (слот підпису)")}</span> }
+                hint_slot=|| view! { <span class="op-t-caption demo-muted">{l("Hint slot", "Слот підказки")}</span> }
                 placeholder=l("Write an expression", "Введіть вираз")
                 aria_label=l("Expression editor", "Редактор виразів")
                 style="--op-field-background:var(--op-surface-alt);--op-field-syntax-property:var(--op-accent);"

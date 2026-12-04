@@ -60,3 +60,15 @@ Do not use `ButtonGroup` for mutually exclusive single selections when [Segmente
 
 `ButtonGroup` renders with `role="group"` and an accessible label (`aria-label`).
 It sets `aria-disabled` while switched off and `aria-busy` while an exclusive action runs.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Standard joined buttons**: Adjacent buttons share borders. While one action runs, the others wait.
+* **Icon buttons group**: Joined icon actions with their own pending and result feedback.
+* **Whole group switch**: One enabled prop turns every button of the group on or off.
+* **Parallel actions**: With exclusive off, every button runs independently.
+* **Spread mode**: Stretches buttons to fill available width.
+* **Vertical mode**: Vertical stack sharing horizontal borders.
+* **Customization**: A gap between the buttons instead of shared borders.

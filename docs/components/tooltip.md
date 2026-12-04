@@ -111,3 +111,11 @@ This component has no built-in icons.
 
 * The bubble has the `tooltip` role.
 * The anchor keeps its own accessible name; an icon button still needs its `label`.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **On icon buttons**: Hover for 500 ms, focus with Tab, or long-press on touch.
+* **On text**.
+* **Customization**.

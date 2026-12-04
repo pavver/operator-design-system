@@ -86,3 +86,10 @@ Pressing and holding begins recording; sliding left cancels without saving, whil
 
 * Accessible labels update based on active mode and locked status.
 * Live recording duration timer is marked with high-visibility pulsing dot.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Hold To Record & Slide Gestures**: Tap to toggle Voice/Video mode. Hold to record, slide left to cancel, slide up to lock hands-free.
+* **Circular Exception & Video Note Capture**: Circular round styling option for messaging applications.

@@ -117,3 +117,10 @@ The copy button retains IconButton's `icon-button.loading`, `icon-button.success
 | `property-list.copy` | `content_copy` |
 
 The copy button retains IconButton's `icon-button.success` and `icon-button.error` icon keys.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Device details**: Narrow containers stack the label above the value.
+* **Customization**: A scoped value slot retains the original value for copying.

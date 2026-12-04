@@ -81,6 +81,39 @@ fn heading_text(events: &[Event], start: usize) -> String {
     text
 }
 
+/// Sections kept in the Markdown specification but not shown on the demo pages, whose live
+/// examples already show the parts.
+const DEMO_HIDDEN_SECTIONS: [&str; 2] = ["Anatomy", "Анатомія"];
+
+fn drop_demo_hidden_sections(events: &mut Vec<Event>) {
+    let mut i = 0;
+    while i < events.len() {
+        let hidden = matches!(
+            events[i],
+            Event::Start(Tag::Heading {
+                level: HeadingLevel::H2,
+                ..
+            })
+        ) && DEMO_HIDDEN_SECTIONS.contains(&heading_text(events, i).as_str());
+        if !hidden {
+            i += 1;
+            continue;
+        }
+        let end = (i + 1..events.len())
+            .find(|&j| {
+                matches!(
+                    events[j],
+                    Event::Start(Tag::Heading {
+                        level: HeadingLevel::H1 | HeadingLevel::H2,
+                        ..
+                    })
+                )
+            })
+            .unwrap_or(events.len());
+        events.drain(i..end);
+    }
+}
+
 fn render(events: Vec<Event>) -> String {
     let mut out = String::new();
     html::push_html(&mut out, events.into_iter());
@@ -93,6 +126,7 @@ fn parse(slug: &str, source: &str, file_dir: &Path) -> Doc {
         Options::ENABLE_TABLES | Options::ENABLE_STRIKETHROUGH,
     );
     let mut events: Vec<Event> = parser.collect();
+    drop_demo_hidden_sections(&mut events);
 
     let mut title = slug.to_string();
     let mut toc = Vec::new();

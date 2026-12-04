@@ -37,6 +37,7 @@ pub fn scrollbar() -> AnyView {
             <div class="demo-list">
                 <ScrollView
                     height=45.0
+                    max_height=45.0
                     track_size=4.0
                     thumb_thickness=2.0
                     focusable=true

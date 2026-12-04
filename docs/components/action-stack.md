@@ -114,3 +114,13 @@ The focused action shows a `0.5 DU` `accent` ring inside its bounds, so the stac
 | Tab | Stack | Closes the stack and returns focus to the trigger. |
 
 While an action runs, Escape and Tab do not close the stack.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Interactive**.
+* **Long action list**.
+* **Side and alignment**.
+* **States**.
+* **Customization**.

@@ -57,6 +57,7 @@ pub fn popover() -> AnyView {
                 class="demo-popover" aria_label=l("Preview", "Перегляд") role="dialog"
                 header=move || view! { <strong>{l("Preview", "Перегляд")}</strong> }
                 footer=move || view! { <small>{l("Escape closes this preview", "Escape закриває цей перегляд")}</small> }
+                actions=move || view! { <small>{l("Actions slot", "Слот дій")}</small> }
                 style="--op-popover-background: var(--op-surface-alt); --op-popover-text: var(--op-text-primary); background-color: var(--op-popover-background);"
             >
                 <span>{l("Anchored content", "Вміст біля елемента")}</span>

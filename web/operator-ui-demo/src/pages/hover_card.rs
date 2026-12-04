@@ -24,7 +24,9 @@ pub fn hover_card() -> AnyView {
             </div>
         </Example>
         <Example title="Customization">
-            <HoverCard width=65.0 padding=4.0 gap=2.0 offset=3.0 aria_label=l("Device help", "Довідка про пристрій")
+            <HoverCard width=65.0 padding=4.0 gap=2.0 offset=3.0
+                shadow_y=0.5 shadow_blur=27.0 viewport_margin=6.0 max_width=90.0 max_height=150.0 font_size=18.0 line_height=22.0
+                actions=move || view! { <ActionButton text=l("Open manual", "Відкрити посібник") on_click=crate::kit::instant(|| {})/> } aria_label=l("Device help", "Довідка про пристрій")
                 header=move || view! { <strong>{l("Device help", "Довідка про пристрій")}</strong> }
                 footer=move || view! { <small>{l("Tap outside to close", "Натисніть поза карткою, щоб закрити")}</small> }
                 card=move || view! { <span>{l("The card stays open while you use its content.", "Картка залишається відкритою під час роботи з її вмістом.")}</span> }

@@ -70,3 +70,12 @@ Do not use `Breadcrumbs` for flat navigation or linear step sequences; use [Step
 `Breadcrumbs` renders as a `<nav>` landmark with an accessible label (`aria-label`).
 Items are organized in an ordered list (`<ol>`), and the current page is marked with `aria-current="page"`.
 Separators are hidden from assistive technologies with `aria-hidden="true"`.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Standard trail**: Path with default separators.
+* **Collapsed middle**: Collapses middle items into a menu when exceeding max_items.
+* **Custom icon separator**: Uses a chevron icon separator.
+* **Customization**: Text size, gap and a custom separator slot.

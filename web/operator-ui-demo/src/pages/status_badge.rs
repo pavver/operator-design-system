@@ -21,6 +21,7 @@ pub fn status_badge() -> AnyView {
                 size=5.0
                 gap=3.0
                 font_size=13.0
+                line_height=19.0
                 text_slot=Slot::from(|| view! { <strong>"Custom Online Status"</strong> })
                 aria_label="Active right now"
             />

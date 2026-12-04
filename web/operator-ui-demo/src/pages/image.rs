@@ -42,6 +42,15 @@ pub fn image() -> AnyView {
                 />
             </div>
         </Example>
+        <Example title="Slots" note="Custom caption, loading and error slots." block=true>
+            <div class="demo-grid-2">
+                <Image src=String::from("https://picsum.photos/id/1/600/338") alt="Caption slot" ratio=1.7778
+                    caption_slot=|| view! { <strong>"Caption slot"</strong> }
+                    loading_slot=|| view! { <span class="op-t-caption demo-muted">"Loading slot"</span> }/>
+                <Image src=String::from("https://invalid.example/missing.png") alt="Error slot" ratio=1.7778
+                    error_slot=|| view! { <span class="op-t-caption">"Error slot: image unavailable"</span> }/>
+            </div>
+        </Example>
     }
     .into_any()
 }

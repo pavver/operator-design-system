@@ -65,6 +65,7 @@ pub fn linear_progress() -> AnyView {
                     label="Custom progress bar"
                     value_slot=Slot::from(|| view! { <span style="color:var(--op-accent);font-weight:bold;">"3/4 Complete"</span> })
                 />
+                <LinearProgress value=0.4 show_value=true value_min_width=13.5 label="Value width"/>
             </div>
         </Example>
     }

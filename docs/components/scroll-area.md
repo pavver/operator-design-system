@@ -75,3 +75,10 @@ ScrollArea has no built-in semantic icons.
 ## Accessibility
 
 The area is focusable so keyboard users can scroll it; with a label it is a `region`.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Stretch overscroll**: Scroll to an edge and keep pulling with touch or the mouse wheel: the content stretches and springs back.
+* **Customization**: Custom metrics, header/footer slots, and custom label.

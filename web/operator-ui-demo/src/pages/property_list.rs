@@ -32,6 +32,16 @@ pub fn property_list() -> AnyView {
                     value_slot=Callback::new(|data: PropertyValue| view! { <strong>{data.value.unwrap_or_default()}</strong> }.into_any())>
                     <Property label="Address" value="192.168.1.40" copyable=true/>
                 </PropertyList>
+                <PropertyList value_gap=1.5 copy_size=9.0 icon_size=5.0 stack_width=90.0 font_size=16.0 line_height=20.0 label_font_size=15.0 label_line_height=19.0
+                    header=|| view! { <strong>"Header slot"</strong> }
+                    footer=|| view! { <small class="demo-muted">"Footer slot"</small> }
+                    before_options=|| view! { <small class="demo-muted">"Before options"</small> }
+                    after_options=|| view! { <small class="demo-muted">"After options"</small> }
+                    option=Callback::new(|data: PropertyValue| view! { <em>{data.value.unwrap_or_default()}</em> }.into_any())>
+                    <Property label="Firmware" value="1.1h" copyable=true/>
+                    <Property label="Buffer" value="128 bytes"/>
+                </PropertyList>
+                <PropertyList empty=|| view! { <small class="demo-muted">"Empty slot: no properties"</small> }/>
             </ThemeRoot>
         </Example>
     }

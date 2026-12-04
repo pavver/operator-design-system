@@ -118,3 +118,11 @@ Resolution: prop, application lookup, English default.
 | Key | Default |
 | :--- | :--- |
 | `accordion.chevron` | `chevron_right` |
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Accordion**: Only one section is open at a time.
+* **Standalone collapsible**.
+* **Customization**: Shared metrics, header content and application expansion strings.

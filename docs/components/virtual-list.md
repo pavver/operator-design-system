@@ -72,3 +72,11 @@ The component has no built-in icons.
 
 * The component does not add a role; the caller sets it (for example `listbox` with `option` rows).
 * Rows outside the window are not in the accessibility tree, so set `aria-setsize` and `aria-posinset` on rows when the full count matters.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **20 000 rows**: Only the visible rows and a few above and below exist in the DOM.
+* **Customization**: Metric props and header/footer slots customize VirtualList.
+* **Empty list**.

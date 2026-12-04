@@ -40,6 +40,7 @@ pub fn kbd() -> AnyView {
                 height=8.0
                 padding_x=2.0
                 font_size=13.0
+                gap=1.0
                 separator=Slot::from(|| view! {
                     <span style="color:var(--op-accent);margin:0 calc(var(--op-du) * 1);">
                         "•"
@@ -47,6 +48,9 @@ pub fn kbd() -> AnyView {
                 })
                 aria_label="Control Alt Delete shortcut"
             />
+        </Example>
+        <Example title="Wide keys" note="Minimum widths of wide keys and the space bar at non-default values.">
+            <Kbd keys="Shift+Space" wide_min_width=16.5 space_min_width=39.0/>
         </Example>
     }
     .into_any()

@@ -85,3 +85,11 @@ Small building blocks used by other components.
 | Key | Default |
 | :--- | :--- |
 | `progress-indicator.loading` | `Loading` |
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Icon and ProgressIndicator**.
+* **Card and Divider**.
+* **Card Sections and Customization**.

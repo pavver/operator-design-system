@@ -87,3 +87,12 @@ The toggle takes the hover, focus and disabled colors of [IconButton](icon-butto
 
 The toggle has `aria-haspopup="menu"`, reports `aria-expanded`, and uses `toggle_label` as its accessible name and tooltip.
 The stack is a `menu` of `menuitem` actions with the [ActionStack](action-stack.md) keyboard support: Arrow Down and Arrow Up on the toggle open it, the arrows, Home and End move between actions, and Escape or Tab close it.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Interactive**.
+* **Custom toggle icon**.
+* **States**.
+* **Customization**.

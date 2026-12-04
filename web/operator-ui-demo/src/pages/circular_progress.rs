@@ -61,6 +61,10 @@ pub fn circular_progress() -> AnyView {
                 />
             </div>
         </Example>
+        <Example title="Customization" note="Center text size and a custom center slot.">
+            <CircularProgress value=0.42 show_value=true font_size=16.0/>
+            <CircularProgress value=0.7 center_slot=|| view! { <Icon icon=icons::DOWNLOAD/> }/>
+        </Example>
     }
     .into_any()
 }

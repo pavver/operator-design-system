@@ -151,3 +151,14 @@ The existing `ChipColor::Custom` value is written before the caller style, so th
 | `remove_icon` | `chip.remove` | `close` |
 
 Icons supplied as item data or through the existing `icon` prop remain caller-owned.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Customization**: Metric props and slots customize this instance; its translated string follows the language selector.
+* **Filter chips**.
+* **Input chips**.
+* **Static tags**.
+* **Tones**.
+* **Custom colors**: User tags with their own colors; the text stays readable in both modes.

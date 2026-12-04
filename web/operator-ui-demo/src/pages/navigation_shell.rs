@@ -62,6 +62,11 @@ pub fn navigation_shell() -> AnyView {
                     selected=RwSignal::new("events".to_string())
                     width=20.0
                     item_height=14.0
+                    item_padding_x=1.0
+                    icon_tile_size=10.5
+                    icon_size=7.0
+                    indicator_thickness=1.0
+                    font_size=15.0
                     header=Slot::from(|| view! { <div class="op-t-caption demo-muted" style="padding: var(--op-du); text-align: center;">"App"</div> })
                     footer=Slot::from(|| view! { <div class="op-t-caption demo-muted" style="padding: var(--op-du); text-align: center;">"v1.0"</div> })
                     label=crate::i18n::t("Navigation")
@@ -71,6 +76,13 @@ pub fn navigation_shell() -> AnyView {
                     collapsed=RwSignal::new(false)
                     width=60.0
                     header_height=12.0
+                    collapsed_width=15.0
+                    header_padding_start=3.0
+                    header_padding_end=1.0
+                    header_gap=1.5
+                    strip_padding_top=1.0
+                    title_font_size=18.0
+                    actions=Slot::from(|| view! { <IconButton icon=icons::SETTINGS label="Settings" on_click=Callback::new(|()| {})/> })
                     collapse_label=crate::i18n::t("Collapse")
                     footer=Slot::from(|| view! { <div class="op-t-caption demo-muted" style="padding: calc(var(--op-du) * 2);">"Ready"</div> })
                 >
@@ -88,9 +100,16 @@ pub fn navigation_shell() -> AnyView {
                     expanded=RwSignal::new(std::collections::HashSet::from(["custom".to_string()]))
                     selected=RwSignal::new(None::<String>) height=Some(30.0)
                     row_height=12.0 indent=6.0 gap=2.0
+                    padding_start=1.5 padding_end=1.5 line_height=22.0 detail_font_size=15.0 detail_line_height=19.0 max_height=40.0
+                    before_options=|| view! { <span class="op-t-caption demo-muted">"Before options"</span> }
+                    after_options=|| view! { <span class="op-t-caption demo-muted">"After options"</span> }
                     option=Callback::new(|row: TreeRow| view! { <strong>{row.label}</strong> }.into_any())
                     footer=|| view! { <span class="op-t-caption">"Application footer"</span> }/>
             </ThemeRoot>
+        </Example>
+        <Example title="Empty tree" block=true>
+            <Tree nodes=vec![] expanded=RwSignal::new(std::collections::HashSet::new()) selected=RwSignal::new(None::<String>) label="Empty"
+                empty=|| view! { <span class="op-t-caption demo-muted">"Empty slot: no devices"</span> }/>
         </Example>
     }
     .into_any()

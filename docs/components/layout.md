@@ -97,3 +97,9 @@ It manages structured layout regions without duplicating components like [Header
 
 * Landmarks are used: `role="banner"` for header, `role="contentinfo"` for footer, `role="complementary"` for drawers, and `role="main"` for page content.
 * Floating actions maintain a minimum `8 DU` hit target.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **App Shell Layout**: App shell in container mode with header, drawer, scrollable page container, footer, and PageScroller.

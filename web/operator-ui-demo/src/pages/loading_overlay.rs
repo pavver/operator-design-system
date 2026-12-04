@@ -37,6 +37,11 @@ pub fn loading_overlay() -> AnyView {
                 </div>
             </div>
         </Example>
+        <Example title="Customization" note="Spinner size and stroke, gap and label size at non-default values." block=true>
+            <div style="position: relative; height: calc(var(--op-du) * 30);">
+                <LoadingOverlay showing=Signal::stored(true) label="Homing…" spinner_size=12.0 spinner_stroke=1.0 gap=3.0 font_size=16.0/>
+            </div>
+        </Example>
     }
     .into_any()
 }

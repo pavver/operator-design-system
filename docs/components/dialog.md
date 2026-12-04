@@ -131,3 +131,10 @@ The text variable colors the panel and title; nested components retain their own
 ## Accessibility
 
 `dialog` role, or `alertdialog` when `alert` is set, with `aria-modal` and the title as its name.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Form dialog**: Save runs inside the dialog: success closes it, error keeps it open. Width follows clamp(75 DU, 90% of the viewport, 140 DU).
+* **Customization**.

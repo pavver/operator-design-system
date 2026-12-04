@@ -84,3 +84,10 @@ Do not confuse with the numeric [Stepper](stepper.md) component, which handles `
 * The step list is marked with `role="region"` and `aria-label="Steps"`.
 * Current step button has `aria-current="step"`.
 * Square step indicator corners follow the `0 DU` standard.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Multi-step Wizard**: Step header with validation per step, navigation buttons, and asynchronous finish with Operator states.
+* **Customization**: Step size, header and content gaps, and the error and navigation slots.

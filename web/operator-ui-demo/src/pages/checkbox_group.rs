@@ -21,6 +21,12 @@ pub fn checkbox_group() -> AnyView {
                 on_change=AsyncAction::new(move |(id, checked): (String, bool)| async move {
                     custom_values.set(if checked { vec![id] } else { Vec::new() }); ActionResult::Success
                 })/>
+            <CheckboxGroup items=vec![GroupItem::new("x", "X axis"), GroupItem::new("y", "Y axis")] selected=RwSignal::new(vec!["x".to_string()])
+                label=crate::i18n::t("Selection") width=70.0 item_gap=3.0 large_icon_inset=1.5 box_size=9.0 mark_size=6.0 item_icon_size=6.0
+                font_size=18.0 line_height=22.0 spinner_stroke=0.5
+                on_change=AsyncAction::new(move |(id, checked): (String, bool)| crate::kit::backend().call(format!("{id}={checked}")))
+                before_options=|| view! { <span class="op-t-caption">"Before options"</span> }
+                after_options=|| view! { <span class="op-t-caption">"After options"</span> }/>
         </Example>
         <Example title="Armed zones" note="Each tile runs its own request; several can be pending at once.">
             <div class="demo-narrow">

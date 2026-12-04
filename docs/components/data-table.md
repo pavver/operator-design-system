@@ -166,3 +166,12 @@ Resolution: prop, application lookup, English default.
 | :--- | :--- |
 | `data-table.sort-ascending` | `arrow_upward` |
 | `data-table.sort-descending` | `arrow_downward` |
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Sortable, selectable**: Click a header to sort ascending, descending, then back to the original order.
+* **Dense, empty**.
+* **Customization**: Scoped header and body cells, custom metrics and application sort strings.
+* **Dense, loading, empty and row slot**: Dense row height, loading bar thickness, empty padding, and a scoped row slot.

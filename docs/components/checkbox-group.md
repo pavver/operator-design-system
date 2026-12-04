@@ -131,3 +131,11 @@ Caller `style` is appended after metric declarations and takes precedence.
 | `checked_icon` | `checkbox-group.checked` | `check` |
 
 Icons supplied as item data or through the existing `icon` prop remain caller-owned.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Customization**: Metric props and slots customize this instance; its translated string follows the language selector.
+* **Armed zones**: Each tile runs its own request; several can be pending at once.
+* None

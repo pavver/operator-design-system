@@ -43,9 +43,13 @@ pub fn action_stack() -> AnyView {
             <ActionStack enabled=false actions=vec![]/>
         </Example>
         <Example title="Customization" block=true>
-            <ActionStack label=l("Add item", "Додати елемент") size=12.0 gap=3.0 side=LayerSide::Above actions=vec![
+            <ActionStack label=l("Add item", "Додати елемент") size=12.0 gap=3.0 icon_size=6.0 side=LayerSide::Above actions=vec![
                 ActionStackItem::new("Create", b.action("create")),
             ]/>
+            <ActionStack label=l("Slots", "Слоти") actions=vec![ActionStackItem::new("Create", b.action("create"))]
+                leading=|| view! { <Icon icon=icons::ADD/> } trailing=|| view! { <span aria-hidden="true">"⌄"</span> }/>
+            <ActionStack label="" actions=vec![ActionStackItem::new("Create", b.action("create"))]
+                content=|| view! { <strong>{l("Content slot", "Слот вмісту")}</strong> }/>
         </Example>
     }
     .into_any()

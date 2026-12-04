@@ -64,3 +64,12 @@ Presence has no metric properties.
 * Presence does not change the semantics of its content.
 * Content hidden by Presence is removed from the page after its exit, so assistive technologies stop reading it.
 * With reduced motion, movement is removed and only fades remain.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Presets**: Pick a preset and a side, then hide and show the card. Grow scales out of the side; expand with start or end reveals the width.
+* **Around any component**: Each chip is wrapped in its own Presence with the default fade.
+* **Stagger**: Each row enters `stagger` (30 ms) after the previous one.
+* **Motion settings**: The mode applies to the examples inside this box: full, reduced (fades only) or off.

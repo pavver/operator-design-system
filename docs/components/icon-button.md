@@ -137,3 +137,12 @@ The existing numeric size props keep their names and DU meaning and now also acc
 | `error_icon` | `icon-button.error` | `close` |
 
 Icons supplied as item data or through the existing `icon` prop remain caller-owned.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Customization**: Metric props and slots customize this instance; its translated string follows the language selector.
+* **Interactive**.
+* **Static states**.
+* **Link mode**: With href the button renders a real link styled as an icon button.

@@ -14,6 +14,12 @@ pub fn radio_group() -> AnyView {
                 selected=RwSignal::new("a".to_string()) label=crate::i18n::t("Selection")
                 height=12.0 size=6.0 gap=3.0
                 option=Callback::new(|item: GroupItem| view! { <strong>{item.name}</strong> }.into_any())/>
+            <RadioGroup items=vec![GroupItem::new("a", "Option A"), GroupItem::new("b", "Option B"), GroupItem::new("c", "Option C")]
+                selected=RwSignal::new("a".to_string()) label=crate::i18n::t("Selection") horizontal=true
+                column_gap=6.0 padding_x=1.5 dot_size=4.0 spinner_size=4.5 font_size=18.0 line_height=22.0 spinner_stroke=0.5
+                on_change=AsyncAction::new(move |id: String| crate::kit::backend().call(format!("radio {id}")))
+                before_options=|| view! { <span class="op-t-caption">"Before"</span> }
+                after_options=|| view! { <span class="op-t-caption">"After"</span> }/>
         </Example>
         <Example title="Async commit" note="The mark moves only after the request succeeds; the target shows a spinner while pending.">
             <RadioGroup

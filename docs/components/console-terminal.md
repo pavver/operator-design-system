@@ -123,3 +123,11 @@ Resolution: prop, application lookup, English default.
 ### Icons
 
 No built-in icons.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Event log of this site**: Every simulated request on these pages is logged here. It auto-scrolls to the newest line.
+* **xterm escape sequences**: Colors and attributes come from SGR sequences; a carriage return rewrites the line.
+* **Customization**: Log metrics, a header slot and an application accessible name.

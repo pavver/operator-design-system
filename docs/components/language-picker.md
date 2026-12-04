@@ -149,3 +149,12 @@ The list is at least that wide even when the field is compact, so language names
 | Key | Default | Description |
 | :--- | :--- | :--- |
 | `combobox.expand` | `arrow_drop_down` | Dropdown indicator icon. |
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Default**: Full built-in language list with flags and standard BCP 47 codes. Type to filter by native name, English name, or language code.
+* **Custom list**: Apps can supply a custom subset of languages or completely custom LanguageOption items.
+* **Without flags**: Setting show_flags=false hides flags in the field and the suggestion list.
+* **Customization**: Custom flag dimensions (--op-language-picker-flag-width/height), field metrics, and custom label format.

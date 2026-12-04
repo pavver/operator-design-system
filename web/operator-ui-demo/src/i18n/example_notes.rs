@@ -131,6 +131,33 @@ pub fn ukrainian(key: &str) -> Option<&'static str> {
             "Збереження виконується у вікні: успіх закриває його, помилка залишає відкритим. Ширина визначається як clamp(75 DU, 90% області перегляду, 140 DU)."
         }
         "Metric props, title and action slots." => "Параметри розмірів, слоти заголовка та дій.",
+        "The old card fades out while the new one fades in at the same place." => {
+            "Стара картка згасає, а нова проявляється на тому самому місці."
+        }
+        "A fade-slide: the old value leaves to the top, the new one comes from the bottom." => {
+            "Fade-slide: старе значення йде вгору, нове приходить знизу."
+        }
+        "TabPanels driven by an existing Tabs component selection signal." => {
+            "TabPanels, керовані сигналом вибору наявного компонента Tabs."
+        }
+        "With an exit, the previous panel fades out in the same place while the next one enters." => {
+            "Із переходом зникнення попередня панель згасає на тому самому місці, поки входить наступна."
+        }
+        "Outer slots, inner text slots, and inner icon slots; an icon keeps the box padding towards the text." => {
+            "Зовнішні слоти, внутрішні текстові слоти та слоти з іконками; іконка тримає до тексту відступ поля."
+        }
+        "Pick a preset and a side, then hide and show the card. Grow scales out of the side; expand with start or end reveals the width." => {
+            "Виберіть пресет і бік, потім сховайте й покажіть картку. Grow масштабується з боку; expand зі start чи end відкриває ширину."
+        }
+        "Each chip is wrapped in its own Presence with the default fade." => {
+            "Кожен чип обгорнуто у власний Presence з типовим згасанням."
+        }
+        "Each row enters `stagger` (30 ms) after the previous one." => {
+            "Кожен рядок з'являється через `stagger` (30 ms) після попереднього."
+        }
+        "The mode applies to the examples inside this box: full, reduced (fades only) or off." => {
+            "Режим діє на приклади в цій рамці: повний, зменшений (лише згасання) або вимкнений."
+        }
         "Field owns the shell; the caller owns the control and its state." => {
             "Field відповідає за оболонку; викликальний код — за елемент керування та його стан."
         }
@@ -374,6 +401,190 @@ pub fn ukrainian(key: &str) -> Option<&'static str> {
         }
         "Custom outline width, shadow blur and colors via CSS variables." => {
             "Власна товщина контуру, розмиття тіні та кольори через CSS-змінні."
+        }
+        "A gap between the buttons instead of shared borders." => {
+            "Проміжок між кнопками замість спільних меж."
+        }
+        "A hint, an error, custom label and hint slots, and inner icon and text slots." => {
+            "Підказка, помилка, власні слоти підпису й підказки та внутрішні слоти з піктограмою і текстом."
+        }
+        "A larger threshold and a custom puller slot." => {
+            "Більший поріг і власний слот індикатора."
+        }
+        "A menu without items shows its empty slot." => {
+            "Меню без пунктів показує слот порожнього стану."
+        }
+        "A thicker bar." => "Товща смуга.",
+        "App shell in container mode with header, drawer, scrollable page container, footer, and PageScroller." => {
+            "Каркас застосунку в режимі контейнера із заголовком, бічною панеллю, прокручуваною сторінкою, нижнім колонтитулом і PageScroller."
+        }
+        "Avatar, name and stamp slots replace the default content." => {
+            "Слоти аватара, імені та часу замінюють типовий вміст."
+        }
+        "Background image moves at fractional scroll speed; respects prefers-reduced-motion." => {
+            "Фонове зображення рухається з часткою швидкості прокручування; враховує prefers-reduced-motion."
+        }
+        "Border width and every slot." => "Товщина межі та всі слоти.",
+        "Category tabs from host application packs, live search filtering, and custom image emoji support." => {
+            "Вкладки категорій із наборів застосунку, фільтр пошуку на льоту та підтримка власних емодзі-зображень."
+        }
+        "Center text size and a custom center slot." => {
+            "Розмір тексту в центрі та власний центральний слот."
+        }
+        "Circular round exception, success lock, and disabled state." => {
+            "Кругла форма, фіксація успіху та вимкнений стан."
+        }
+        "Circular round styling option for messaging applications." => {
+            "Кругле оформлення для застосунків обміну повідомленнями."
+        }
+        "Click any quick reaction or press '+' to open the comprehensive categorized picker." => {
+            "Клацніть швидку реакцію або натисніть «+», щоб відкрити повний вибір за категоріями."
+        }
+        "Clicking any tile opens the full-screen viewer at that item. Selection mode toggles selection instead." => {
+            "Клацання плитки відкриває повноекранний перегляд на цьому елементі. У режимі вибору клацання перемикає вибір."
+        }
+        "Complete viewer dialog with multi-touch zoom, double-tap, pan, carousel navigation, and Escape dismissal." => {
+            "Повний діалог перегляду з масштабуванням дотиком, подвійним торканням, зсувом, каруселлю та закриттям через Escape."
+        }
+        "Configurable metric sizes and notification badge slot." => {
+            "Налаштовувані розміри та слот значка сповіщень."
+        }
+        "Configurable size metric props without diagonal arrows." => {
+            "Налаштовувані розміри без діагональних стрілок."
+        }
+        "Connecting spinner, stalled buffer recovery, and error fallback." => {
+            "Індикатор підключення, відновлення після зупинки буфера та запасний стан помилки."
+        }
+        "Custom caption, loading and error slots." => {
+            "Власні слоти підпису, завантаження та помилки."
+        }
+        "Dense height and gap, title padding and font size at non-default values." => {
+            "Висота й проміжок щільного режиму, відступ і розмір заголовка з нетиповими значеннями."
+        }
+        "Dense row height, loading bar thickness, empty padding, and a scoped row slot." => {
+            "Висота щільного рядка, товщина смуги завантаження, відступ порожнього стану та слот рядка з даними."
+        }
+        "Displays live animated stream from a canvas (canvas.captureStream() as MediaStream) with playing state and pulsing live badge." => {
+            "Показує живий анімований потік із canvas (canvas.captureStream() як MediaStream) зі станом відтворення та пульсуючим значком наживо."
+        }
+        "Drag the joystick thumb or use keyboard arrow keys. Supports + and - for zoom." => {
+            "Тягніть ручку джойстика або користуйтеся клавішами зі стрілками. Клавіші + і - змінюють масштаб."
+        }
+        "Edge-to-edge multi-image grid for chat message attachments." => {
+            "Сітка зображень без полів для вкладень у повідомленнях."
+        }
+        "Every metric at a non-default value and the field slots." => {
+            "Усі розміри з нетиповими значеннями та слоти поля."
+        }
+        "Every metric prop at a non-default value, and the icon and content slots." => {
+            "Усі параметри розмірів з нетиповими значеннями та слоти піктограми й вмісту."
+        }
+        "Every metric prop at a non-default value." => {
+            "Усі параметри розмірів з нетиповими значеннями."
+        }
+        "Every remaining metric prop at a non-default value." => {
+            "Усі інші параметри розмірів з нетиповими значеннями."
+        }
+        "Full modal category selector embedded directly." => {
+            "Повний модальний вибір категорії, вбудований безпосередньо."
+        }
+        "Gap and padding of the compact mode at non-default values." => {
+            "Проміжок і відступ компактного режиму з нетиповими значеннями."
+        }
+        "Hold to speak, slide up to lock hands-free, tap when locked to terminate transmission." => {
+            "Утримуйте, щоб говорити, проведіть угору, щоб зафіксувати, торкніться у фіксованому стані, щоб завершити передавання."
+        }
+        "Inner icon and text slots, outer slots, custom label and hint, and inner slots next to the reveal and save buttons." => {
+            "Внутрішні слоти з піктограмою і текстом, зовнішні слоти, власні підпис і підказка та внутрішні слоти поруч із кнопками показу й збереження."
+        }
+        "Inner icon and text slots, outer slots, label and hint slots, borderless, a hint and an error." => {
+            "Внутрішні слоти з піктограмою і текстом, зовнішні слоти, слоти підпису й підказки, варіант без рамки, підказка та помилка."
+        }
+        "Larger arrows and dots." => "Більші стрілки й точки.",
+        "Leading, trailing and attachments slots." => "Слоти на початку, в кінці та для вкладень.",
+        "Loads additional items incrementally when the bottom sentinel enters the viewport." => {
+            "Довантажує елементи, коли нижній маркер з'являється в області перегляду."
+        }
+        "Maximum width and height limit the box while it keeps its ratio." => {
+            "Найбільші ширина й висота обмежують блок, а пропорції зберігаються."
+        }
+        "Maximum width and height." => "Найбільші ширина й висота.",
+        "Minimum widths of wide keys and the space bar at non-default values." => {
+            "Найменші ширини широких клавіш і пробілу з нетиповими значеннями."
+        }
+        "Open the lists: header, before and after options, the empty slot, and every metric at a non-default value." => {
+            "Відкрийте списки: заголовок, слоти перед і після варіантів, порожній стан і всі розміри з нетиповими значеннями."
+        }
+        "Outlined and borderless fields, a hint and an error." => {
+            "Поля з рамкою та без рамки, підказка й помилка."
+        }
+        "Pack navigation, search filtering, and enlarged preview on hover." => {
+            "Перехід між наборами, фільтр пошуку та збільшений перегляд під курсором."
+        }
+        "Plays video when visible in viewport, pauses automatically when scrolled out." => {
+            "Відтворює відео, коли воно видиме, і ставить на паузу, коли прокручене за межі."
+        }
+        "Popup, picker and dial metrics at non-default values; open each picker." => {
+            "Розміри спливного вікна, засобів вибору та циферблата з нетиповими значеннями; відкрийте кожен засіб вибору."
+        }
+        "Renders as a semantic anchor link with href." => {
+            "Відображається як семантичне посилання з href."
+        }
+        "Size limits, a border and every slot." => "Обмеження розміру, межа та всі слоти.",
+        "Slides with arrows, dots, keyboard navigation (Left/Right), swipe, and autoplay." => {
+            "Слайди зі стрілками, точками, клавішами (Ліворуч/Праворуч), жестом зсуву та автопрокручуванням."
+        }
+        "Spinner size and stroke, gap and label size at non-default values." => {
+            "Розмір і товщина індикатора, проміжок і розмір напису з нетиповими значеннями."
+        }
+        "Square 24 DU tiles for quick actions and application launching." => {
+            "Квадратні плитки 24 DU для швидких дій і запуску застосунків."
+        }
+        "Start padding applies when there is no back button." => {
+            "Початковий відступ діє, коли немає кнопки «Назад»."
+        }
+        "Step header with validation per step, navigation buttons, and asynchronous finish with Operator states." => {
+            "Заголовок кроків із перевіркою кожного кроку, кнопками переходу та асинхронним завершенням зі станами Operator."
+        }
+        "Swipe left or right to reveal contextual actions." => {
+            "Проведіть ліворуч або праворуч, щоб показати контекстні дії."
+        }
+        "Switch between Emoji, Stickers, and GIFs with search and quick backspace action." => {
+            "Перемикання між емодзі, наліпками та GIF з пошуком і швидким видаленням."
+        }
+        "Tap to toggle Voice/Video mode. Hold to record, slide left to cancel, slide up to lock hands-free." => {
+            "Торкніться, щоб перемкнути голос/відео. Утримуйте для запису, проведіть ліворуч, щоб скасувати, угору — щоб зафіксувати."
+        }
+        "Text size, gap and a custom separator slot." => {
+            "Розмір тексту, проміжок і власний слот роздільника."
+        }
+        "The empty slot shows when the caller has no nodes." => {
+            "Слот порожнього стану з'являється, коли вузлів немає."
+        }
+        "The pickers alone, with header and footer slots and every metric at a non-default value." => {
+            "Окремі засоби вибору зі слотами заголовка й нижньої частини та всіма розмірами з нетиповими значеннями."
+        }
+        "Touch gesture that triggers an async refresh with visual indicators." => {
+            "Жест дотику, що запускає асинхронне оновлення з візуальними індикаторами."
+        }
+        "Type multi-line messages, quote replies, or switch to media record button when empty." => {
+            "Пишіть багаторядкові повідомлення, цитуйте відповіді або, коли поле порожнє, перемикайтеся на кнопку запису медіа."
+        }
+        "Type something that matches nothing to see the empty slot." => {
+            "Введіть текст без збігів, щоб побачити слот порожнього стану."
+        }
+        "When a stream fails to load or the connection is refused, VideoStream automatically enters its error state." => {
+            "Коли потік не завантажується або з'єднання відхилено, VideoStream автоматично переходить у стан помилки."
+        }
+        "Wider action areas and a taller row." => "Ширші області дій і вищий рядок.",
+        "Wider entry gap, a thicker rail, and the title, date and icon slots." => {
+            "Більший проміжок між записами, товща лінія та слоти заголовка, дати й піктограми."
+        }
+        "Wider minimum columns, and the empty slot of a gallery without items." => {
+            "Ширші найменші стовпці та слот порожнього стану галереї без елементів."
+        }
+        "Step size, header and content gaps, and the error and navigation slots." => {
+            "Розмір кроку, проміжки заголовка й вмісту та слоти помилки й навігації."
         }
         _ => return None,
     })

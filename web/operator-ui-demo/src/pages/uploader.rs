@@ -24,7 +24,10 @@ pub fn uploader() -> AnyView {
             <Uploader on_upload=upload() enabled=false/>
         </Example>
         <Example title="Customization" block=true>
-            <Uploader on_upload=upload() label=l("Attachments", "Вкладення") gap=3.0 padding=5.0 footer=|| view! { <span>"Select files, then upload each row; failed rows can be retried."</span> }/>
+            <Uploader on_upload=upload() label=l("Attachments", "Вкладення") gap=3.0 padding=5.0
+                header=|| view! { <strong>"Header slot"</strong> } actions=|| view! { <span class="op-t-caption demo-muted">"Actions slot"</span> }
+                row=Callback::new(|(file, _status): (PickedFile, UploadStatus)| view! { <span>{format!("Row slot: {}", file.name())}</span> }.into_any())
+                footer=|| view! { <span>"Select files, then upload each row; failed rows can be retried."</span> }/>
         </Example>
     }.into_any()
 }

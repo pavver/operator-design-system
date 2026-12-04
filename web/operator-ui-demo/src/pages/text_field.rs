@@ -40,11 +40,43 @@ pub fn text_field() -> AnyView {
                 })
                 .collect_view()}
         </Example>
-        <Example title="Customization" block=true>
-            <TextField value=RwSignal::new(String::new()) label=l("Account", "Обліковий запис")
-                placeholder=l("Enter a name", "Введіть ім’я") height=12.0 padding_x=4.0 gap=2.0 font_size=16.0
-                hint=l("Shown above the input", "Показано над полем")
-                prepend=|| view! { <Icon icon=icons::INFO/> }/>
+        <Example title="Variants and errors" note="Outlined and borderless fields, a hint and an error." block=true>
+            <div class="demo-stack demo-narrow">
+                <TextField value=RwSignal::new("X 120.000".to_string()) placeholder="" label=l("Outlined", "З рамкою") hint=l("Hint below the box", "Підказка під полем")/>
+                <TextField value=RwSignal::new("X 120.000".to_string()) placeholder="" label=l("Borderless", "Без рамки") variant=FieldVariant::Borderless/>
+                <TextField value=RwSignal::new("12x".to_string()) placeholder="" label=l("Feed", "Подача") error=l("Not a number", "Не число")/>
+            </div>
+        </Example>
+        <Example title="Slots" note="Inner icon and text slots, outer slots, custom label and hint, and inner slots next to the reveal and save buttons." block=true>
+            <div class="demo-stack demo-narrow">
+                <TextField value=RwSignal::new(String::new()) placeholder="bracket.nc" label=l("Search", "Пошук")
+                    prepend=|| view! { <Icon icon=icons::SEARCH/> }
+                    append=|| view! { <span>".nc"</span> }
+                    before=|| view! { <Icon icon=icons::INFO/> }
+                    after=|| view! { <IconButton icon=icons::SETTINGS label="Settings"/> }/>
+                <TextField value=RwSignal::new("1200".to_string()) placeholder=""
+                    prepend=|| view! { <span>"F"</span> }
+                    append=|| view! { <span>"mm/min"</span> }
+                    label_slot=|| view! { <span class="op-t-caption">{l("Feed (custom label slot)", "Подача (власний слот підпису)")}</span> }
+                    hint_slot=|| view! { <span class="op-t-caption demo-muted">{l("Custom hint slot", "Власний слот підказки")}</span> }/>
+                <TextField value=RwSignal::new("hunter2".to_string()) placeholder="" password=true label=l("Password", "Пароль")
+                    prepend=|| view! { <Icon icon=icons::INFO/> }
+                    append=|| view! { <span>"8+"</span> }/>
+                <TextField value=RwSignal::new("Gate-South".to_string()) initial_value=RwSignal::new("Gate-North".to_string()) placeholder="" label=l("Modified value", "Змінене значення")
+                    on_save=AsyncAction::new(|_v: String| async move { ActionResult::Success })
+                    append=|| view! { <Icon icon=icons::INFO/> }/>
+            </div>
+        </Example>
+        <Example title="Customization" note="Every metric prop at a non-default value." block=true>
+            <div class="demo-stack demo-narrow">
+                <TextField value=RwSignal::new(String::new()) label=l("Account", "Обліковий запис")
+                    placeholder=l("Enter a name", "Введіть ім’я") height=12.0 padding_x=4.0 gap=2.0 font_size=16.0 slot_size=12.0 icon_size=6.0
+                    hint=l("Shown below the input", "Показано під полем")
+                    prepend=|| view! { <Icon icon=icons::INFO/> }/>
+                <TextField value=RwSignal::new("Gate-South".to_string()) initial_value=RwSignal::new("Gate-North".to_string()) placeholder="" password=true
+                    label=l("Save button sizes", "Розміри кнопки збереження") height=12.0 slot_size=12.0 icon_size=6.0 save_min_width=18.0 save_max_width=45.0
+                    on_save=AsyncAction::new(|_v: String| async move { ActionResult::Success })/>
+            </div>
         </Example>
     }
     .into_any()

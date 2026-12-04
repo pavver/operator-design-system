@@ -40,6 +40,16 @@ pub fn menu() -> AnyView {
         picked.set(id);
     });
     let custom_open = RwSignal::new(false);
+    let empty_open = RwSignal::new(false);
+    let empty_host = NodeRef::<leptos::html::Div>::new();
+    let empty_anchor = RwSignal::new(MenuAnchor::Point(0.0, 0.0));
+    let toggle_empty = move || {
+        if let Some(el) = empty_host.get_untracked() {
+            let r = el.get_bounding_client_rect();
+            empty_anchor.set(MenuAnchor::Below(r.left(), r.top(), r.width(), r.height()));
+        }
+        empty_open.update(|v| *v = !*v);
+    };
     let custom_host = NodeRef::<leptos::html::Div>::new();
     // Measured on every press, so the menu opens under the button wherever the page is scrolled.
     let custom_anchor = RwSignal::new(MenuAnchor::Point(0.0, 0.0));
@@ -66,6 +76,10 @@ pub fn menu() -> AnyView {
             </div>
             <Menu open=custom_open anchor=custom_anchor.into() items=camera_menu() on_select=on_select
                 item_height=10.0 min_width=60.0 gap=3.0 label=l("Commands", "Команди")
+                max_width=120.0 max_height=120.0 viewport_margin=6.0 shadow_y=0.5 shadow_blur=27.0 padding_start=3.0 padding_end=4.5 padding_y=1.5
+                header_padding_y=3.0 icon_size=6.0 shortcut_font_size=15.0 font_size=18.0 line_height=22.0
+                before_options=move || view! { <small class="demo-muted">{l("Before options", "Перед варіантами")}</small> }
+                after_options=move || view! { <small class="demo-muted">{l("After options", "Після варіантів")}</small> }
                 header=move || view! { <strong>{l("Camera commands", "Команди камери")}</strong> }
                 footer=move || view! { <small>{l("Use the arrow keys", "Використовуйте клавіші зі стрілками")}</small> }
                 option=Callback::new(|item: MenuItem| {
@@ -79,6 +93,13 @@ pub fn menu() -> AnyView {
                     }.into_any()
                 })
             />
+        </Example>
+        <Example title="Empty menu" note="A menu without items shows its empty slot.">
+            <div node_ref=empty_host>
+                <ActionButton text=l("Open recent files", "Відкрити останні файли") on_click=crate::kit::instant(toggle_empty)/>
+            </div>
+            <Menu open=empty_open anchor=empty_anchor.into() items=vec![] on_select=Callback::new(|_: String| {})
+                empty=move || view! { <small class="demo-muted">{l("No recent files", "Немає останніх файлів")}</small> }/>
         </Example>
     }
     .into_any()

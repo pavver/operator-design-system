@@ -98,3 +98,10 @@ The confirmation family maps its container variables into the public Dialog shel
 ### Icons
 
 This component has no built-in icons.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Destructive and neutral**: Confirm runs async: success closes after 500 ms, error pulses and unlocks the dialog.
+* **Customization**.

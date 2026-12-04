@@ -104,3 +104,11 @@ Caller `style` is appended after metric declarations and takes precedence.
 | Prop | Key | Default |
 | :--- | :--- | :--- |
 | `checked_icon` | `checkbox.checked` | `check` |
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Customization**: Metric props and slots customize this instance; its translated string follows the language selector.
+* **Interactive**.
+* **Static states**.

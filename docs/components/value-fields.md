@@ -468,3 +468,22 @@ DurationField accepts translated suffixes as well as canonical English forms.
 | `color-picker.eyedropper` | `eyedropper_icon` | `colorize` |
 | `calendar.previous` | `previous_icon` | `chevron_left` |
 | `calendar.next` | `next_icon` | `chevron_right` |
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Number with a unit**: Arrow Up/Down steps; invalid or out-of-range text rolls back with the error pulse.
+* **Duration and time**: Durations accept 1h 30m, 90s, 1:30 and a sign; times accept 07:30 or 0730.
+* **Date, time and colour**: The arrow opens a calendar or the swatches; text input works too.
+* **Steppers**: The − and + buttons step within min and max and turn off at the bounds.
+* **Duration picker**: The arrow opens one column per unit; the buttons carry minutes into hours, and a signed field adds a sign switch.
+* **Date range**: Press the first day, move to preview, press the last day; or pick a quick range. Text such as 12 Jul – 5 Nov or 2026-07-12..2026-11-05 works too.
+* **Clock dial**: The arrow opens a dial: drag the hand to the hour, then to the minute. The inner ring holds 00 and 13–23.
+* **Inline ClockPicker**: The dial alone, for panels and dialogs.
+* **Colour picker modes**: Spectrum, RGB, HSL and temperature editors; the code updates live while dragging. Opacity adds an alpha byte.
+* **Inline ColorPicker**: The editor alone, for panels and dialogs.
+* **Customization**.
+* **Hints, errors and slots**: A hint, an error, custom label and hint slots, and inner icon and text slots.
+* **Inline DurationPicker and Calendar**: The pickers alone, with header and footer slots and every metric at a non-default value.
+* **Picker metrics**: Popup, picker and dial metrics at non-default values; open each picker.

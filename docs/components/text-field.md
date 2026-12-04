@@ -190,3 +190,13 @@ All text-like inputs provide the same six field slots.
 | `text-field.save` | `save_icon` | `check` |
 | `text-field.reveal` | `reveal_icon` | `visibility` |
 | `text-field.conceal` | `conceal_icon` | `visibility_off` |
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Interactive**: Edit the first value to reveal the async SAVE button. It hides after a successful save.
+* **Static states**.
+* **Variants and errors**: Outlined and borderless fields, a hint and an error.
+* **Slots**: Inner icon and text slots, outer slots, custom label and hint, and inner slots next to the reveal and save buttons.
+* **Customization**: Every metric prop at a non-default value.

@@ -65,3 +65,9 @@ It automatically triggers fetch requests before the user reaches the bottom, and
 
 * The loading indicator row uses `role="status"` and `aria-busy="true"`.
 * The error message row uses `role="alert"`.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Infinite Scroll**: Loads additional items incrementally when the bottom sentinel enters the viewport.

@@ -116,3 +116,10 @@ Visible text is supplied by the caller and can be resolved through the applicati
 ### Icons
 
 No built-in icons.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Rows**.
+* **Customization**: Metric props, a content slot and application strings.

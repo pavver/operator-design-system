@@ -12,6 +12,9 @@ pub fn action_button() -> AnyView {
             <ActionButton text=crate::i18n::t("Actions") height=12.0 padding_x=5.0 gap=3.0
                 leading=|| view! { <Icon icon=icons::SETTINGS size=4.0/> }
                 on_click=b.action("custom action")/>
+            <ActionButton text=crate::i18n::l("Metrics", "Метрики") icon=icons::REFRESH icon_size=6.0 font_size=18.0 line_height=22.0 spinner_stroke=0.5
+                trailing=|| view! { <span aria-hidden="true">"⏎"</span> } on_click=b.action("metrics")/>
+            <ActionButton text="" content=|| view! { <span>{crate::i18n::l("Content slot replaces the label", "Слот вмісту замінює підпис")}</span> } on_click=b.action("content slot")/>
         </Example>
         <Example title="Interactive" note="Async action with a pending running border, a 500 ms result icon flash and a 300 ms tail. Clicks are blocked while pending.">
             <ActionButton text="Restart stream" on_click=b.action("restart stream") enabled=enabled/>

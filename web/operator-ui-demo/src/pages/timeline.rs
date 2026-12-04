@@ -68,6 +68,17 @@ pub fn timeline() -> AnyView {
                 </Timeline>
             </div>
         </Example>
+        <Example title="Customization" note="Wider entry gap, a thicker rail, and the title, date and icon slots." block=true>
+            <Timeline gap=6.0 line_width=0.5>
+                <TimelineEntry title="Ignored" date="Ignored"
+                    title_slot=|| view! { <strong>"Title slot"</strong> }
+                    date_slot=|| view! { <span class="op-t-caption">"Date slot"</span> }
+                    icon_slot=|| view! { <span>"★"</span> }>
+                    "Entry body."
+                </TimelineEntry>
+                <TimelineEntry title="Second" date="Yesterday">"Another entry."</TimelineEntry>
+            </Timeline>
+        </Example>
     }
     .into_any()
 }

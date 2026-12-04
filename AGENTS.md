@@ -17,6 +17,18 @@ Rules for AI agents contributing to this repository.
 * It joins `draft` and moves to `reviewed` when the maintainer approves its `kind = "new"` change; later draft changes keep it in `reviewed`.
 * Components belonging to an extension (such as `graph` or the `media` suite) live under their extension folder (e.g. `web/operator-ui/src/components/media/<component>/`) and join the extension feature and `extensions` rather than `draft`/`reviewed`/`full`.
 
+## Demo Examples
+
+* A component's demo page is where the maintainer reviews it, so anything the page does not show cannot be reviewed.
+* The examples show every variant, every slot, and every state from [docs/foundations/states.md](docs/foundations/states.md) that the component supports.
+* A slot that accepts different kinds of content is shown with each kind its specification names or implies, such as an icon and a text in a field slot, because spacing often depends on the content.
+* Slots and options that change the geometry are also shown together, such as inner slots with a trailing button, or an error with outer slots.
+* The *Customization* example sets every metric prop to a visible non-default value.
+* Examples are checked at a `320` logical-point wide viewport: nothing overflows its box or the page.
+* The specification ends with a **Live examples** section that lists what the demo shows; a change that adds a variant, slot, state, or metric adds an example and updates that list in the same commit.
+* Before a component is offered for review, its examples are compared with its specification (variants, slots, states, customization), and missing examples are added first.
+* An **Anatomy** section is optional and stays in the Markdown specification only; the demo pages do not render it, since the live examples show the parts.
+
 ## Customization
 
 * Every component follows [docs/foundations/customization.md](docs/foundations/customization.md): `class` and `style` on the root, every spacing and size as a DU/TU metric prop backed by a `--op-<family>-<metric>` variable, colors through `--op-<family>-<role>` variables, family slot names, string keys with English defaults (`ui_text`), semantic icon keys (`ui_icon`).

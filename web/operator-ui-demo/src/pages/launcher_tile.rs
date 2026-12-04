@@ -100,6 +100,11 @@ pub fn launcher_tile() -> AnyView {
                 />
             </div>
         </Example>
+        <Example title="Customization" note="Every metric prop at a non-default value, and the icon and content slots.">
+            <LauncherTile label="Metrics" icon=icons::VIDEOCAM icon_size=10.0 border_width=0.5 font_size=14.0 line_height=18.0 on_async_click=crate::kit::backend().action("metrics")/>
+            <LauncherTile label="Icon slot" icon_slot=|| view! { <span class="op-t-screen-title">"G0"</span> } on_async_click=crate::kit::backend().action("icon slot")/>
+            <LauncherTile label="" content_slot=|| view! { <strong>"Content slot"</strong> } on_async_click=crate::kit::backend().action("content slot")/>
+        </Example>
     }
     .into_any()
 }

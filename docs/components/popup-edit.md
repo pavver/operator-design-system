@@ -87,3 +87,11 @@ PopupEdit does not define built-in icons.
 The trigger button sets `aria-haspopup="dialog"` and `aria-expanded`.
 The opened panel behaves as a modal dialog and traps focus within the text field and buttons.
 Escape dismisses the editing session cleanly.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Interactive**.
+* **States**.
+* **Customization**.

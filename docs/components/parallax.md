@@ -42,3 +42,9 @@ It automatically tracks window scrolling and disables translation when the user 
 
 * Parallax translation automatically deactivates when `(prefers-reduced-motion: reduce)` matches.
 * Background images provide optional `alt` descriptions.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Parallax Banner**: Background image moves at fractional scroll speed; respects prefers-reduced-motion.

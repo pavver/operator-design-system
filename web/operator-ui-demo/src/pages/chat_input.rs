@@ -64,5 +64,11 @@ pub fn chat_input() -> AnyView {
                 </div>
             </Example>
         </div>
+        <Example title="Slots" note="Leading, trailing and attachments slots." block=true>
+            <ChatInput value=Signal::stored(String::new()) on_input=Callback::new(|_: String| {}) on_send=Callback::new(|()| {})
+                leading=|| view! { <Icon icon=icons::INFO/> }
+                trailing=|| view! { <span class="op-t-caption demo-muted">"Trailing slot"</span> }
+                attachments=|| view! { <Chip text="job.nc"/> }/>
+        </Example>
     }.into_any()
 }

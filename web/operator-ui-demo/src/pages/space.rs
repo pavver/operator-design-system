@@ -27,7 +27,7 @@ pub fn space() -> AnyView {
             <div class="demo-stack demo-narrow">
                 <div style="display:flex;align-items:center;padding:calc(var(--op-du) * 2);border:calc(var(--op-du) * 0.25) solid var(--op-border);">
                     <span>"Start"</span>
-                    <Space min_width=8.0 />
+                    <Space min_width=8.0 min_height=4.0 />
                     <span>"End with min 8 DU space"</span>
                 </div>
             </div>

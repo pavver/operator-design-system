@@ -86,3 +86,10 @@ It supports automatic rotation paused on hover and focus, as well as full keyboa
 * The carousel container has `role="region"`, `aria-roledescription="carousel"`, and is keyboard-focusable.
 * Individual slides carry `role="group"` and `aria-roledescription="slide"`.
 * Dot navigation indicators function as a `tablist` with `aria-selected` status.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Interactive Carousel**: Slides with arrows, dots, keyboard navigation (Left/Right), swipe, and autoplay.
+* **Customization**: Larger arrows and dots.

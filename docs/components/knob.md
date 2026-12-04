@@ -81,3 +81,12 @@ Knob does not define built-in icons.
 
 Knob carries the `slider` role with `aria-valuemin`, `aria-valuemax`, and `aria-valuenow`.
 Keyboard arrows and paging keys provide standard accessible value manipulation.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Interactive**.
+* **States**.
+* **Customization**.
+* **Content slot**.

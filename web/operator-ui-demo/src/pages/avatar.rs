@@ -27,6 +27,8 @@ pub fn avatar() -> AnyView {
                     size=12.0
                     font_size=20.0
                     border_width=0.5
+                    badge_offset=0.5
+                    badge_size=4.0
                     badge=Slot::from(|| view! { <span style="background:var(--op-accent);color:var(--op-on-accent);padding:0 4px;font-size:10px;font-weight:700;">"ADMIN"</span> })
                     aria_label="Security administrator avatar"
                 />

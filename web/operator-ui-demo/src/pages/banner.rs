@@ -42,6 +42,11 @@ pub fn banner() -> AnyView {
             />
             </Show>
         </Example>
+        <Example title="Metrics" note="Every remaining metric prop at a non-default value." block=true>
+            <Banner tone=Tone::Warning text=l("Spindle speed exceeds the tool limit.", "Оберти шпинделя перевищують межу інструмента.")
+                width=60.0 body_gap=1.5 line_height=22.0 button_size=12.0 close_outset=2.0 font_size=18.0 close_icon_size=6.0
+                on_dismiss=Callback::new(|()| {})/>
+        </Example>
     }
     .into_any()
 }

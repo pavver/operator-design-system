@@ -91,3 +91,11 @@ Values are relative to the badge size.
 | `status-badge.typing` | `Typing` |
 | `status-badge.recording-audio` | `Recording audio` |
 | `status-badge.sending-file` | `Sending file` |
+
+## Live examples
+
+The demo page shows these examples:
+
+* **All statuses at 4 DU**.
+* **With text**.
+* **Customization**: Metric props and caption slot.

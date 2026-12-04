@@ -18,7 +18,9 @@ pub fn popup_edit() -> AnyView {
             <PopupEdit value=RwSignal::new("Unavailable".to_string()) enabled=false/>
         </Example>
         <Example title="Customization" block=true>
-            <PopupEdit value=RwSignal::new("Custom editor".to_string()) label=l("Edit name", "Змінити назву") width=88.0 padding=5.0 gap=3.0/>
+            <PopupEdit value=RwSignal::new("Custom editor".to_string()) label=l("Edit name", "Змінити назву") width=88.0 padding=5.0 gap=3.0
+                header=|| view! { <small>"Header slot"</small> } footer=|| view! { <small class="demo-muted">"Footer slot"</small> }/>
+            <PopupEdit value=RwSignal::new("Content slot".to_string()) label="Content slot" content=|| view! { <strong>"Content slot replaces the value"</strong> }/>
         </Example>
     }.into_any()
 }

@@ -43,6 +43,12 @@ pub fn carousel() -> AnyView {
                 </Carousel>
             </div>
         </Example>
+        <Example title="Customization" note="Larger arrows and dots." block=true>
+            <Carousel current=RwSignal::new(0usize) count=2 height=30.0 autoplay=false arrow_size=13.5 dot_size=3.0>
+                <CarouselSlide><div style="display:flex;align-items:center;justify-content:center;height:100%;">"Slide A"</div></CarouselSlide>
+                <CarouselSlide><div style="display:flex;align-items:center;justify-content:center;height:100%;">"Slide B"</div></CarouselSlide>
+            </Carousel>
+        </Example>
     }
     .into_any()
 }

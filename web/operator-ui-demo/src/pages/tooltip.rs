@@ -19,6 +19,7 @@ pub fn tooltip() -> AnyView {
         </Example>
         <Example title="Customization">
             <Tooltip text=l("Connection details", "Відомості про з’єднання") max_width=60.0 padding_x=4.0 padding_y=2.0 offset=3.0
+                shadow_y=0.5 shadow_blur=27.0 font_size=15.0 line_height=19.0
                 content=move || view! { <strong>{l("Round-trip time to the device", "Час обміну даними з пристроєм")}</strong> }
                 style="--op-tooltip-background: var(--op-surface);"
             >

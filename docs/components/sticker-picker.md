@@ -79,3 +79,9 @@ Long-press or hover displays an enlarged preview of the sticker graphic.
 
 * Pack tabs have accessible names from pack titles and carry `role="tab"`.
 * Each sticker cell carries an accessible description matching its title and emoji.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Offline Vector Sticker Packs**: Pack navigation, search filtering, and enlarged preview on hover.

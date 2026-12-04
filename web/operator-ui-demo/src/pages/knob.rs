@@ -21,5 +21,8 @@ pub fn knob() -> AnyView {
         <Example title="Customization" block=true>
             <Knob value=RwSignal::new(0.5) min=0.0 max=1.0 step=0.05 size=32.0 thickness=1.0 font_size=18.0 label=l("Gain", "Підсилення")/>
         </Example>
+        <Example title="Content slot" block=true>
+            <Knob value=RwSignal::new(0.3) min=0.0 max=1.0 label="Feed" content=|| view! { <strong>"F"</strong> }/>
+        </Example>
     }.into_any()
 }

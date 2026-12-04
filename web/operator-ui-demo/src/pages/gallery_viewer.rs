@@ -62,6 +62,10 @@ pub fn gallery_viewer() -> AnyView {
                 open=open
                 items=items
                 current_index=current_index
+                thumbnail_size=18.0
+                actions_slot=|| view! { <span class="op-t-caption">"Actions slot"</span> }
+                download_slot=|| view! { <span class="op-t-caption">"Download slot"</span> }
+                share_slot=|| view! { <span class="op-t-caption">"Share slot"</span> }
             />
         </Example>
     }

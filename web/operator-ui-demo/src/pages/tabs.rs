@@ -37,6 +37,13 @@ pub fn tabs() -> AnyView {
                 selected=custom_sel
                 label="Customized tabs"
                 before_options=Slot::from(move || view! { <span class="op-t-caption demo-muted">"Tabs:"</span> })
+                after_options=Slot::from(move || view! { <span class="op-t-caption demo-muted">"(end)"</span> })
+                padding_x=4.0
+                font_size=15.0
+                count_min_width=6.0
+                count_padding_x=1.5
+                indicator_thickness=1.0
+                option=Callback::new(|item: TabItem| view! { <strong>{item.label.clone()}</strong> }.into_any())
             />
         </Example>
     }

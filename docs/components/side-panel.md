@@ -84,3 +84,10 @@ Titled panel at a screen edge that collapses to a narrow strip, such as a palett
 | :--- | :--- |
 | `side-panel.collapse` | `chevron_left` for `Start`, `chevron_right` for `End` |
 | `side-panel.expand` | `chevron_right` for `Start`, `chevron_left` for `End` |
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Rail, side panel and tree**: 2 000 tree rows, virtualized. Arrows navigate the tree; the chevron collapses the panel.
+* **Customization: rail and panel**: Metric props, header/footer slots and custom labels customize NavigationRail and SidePanel.

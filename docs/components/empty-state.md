@@ -75,3 +75,11 @@ It explains why the area is empty and what to do next.
 | Key | Default |
 | :--- | :--- |
 | `empty-state.icon` | `inbox` |
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Full**.
+* **Compact**.
+* **Customization**: Metric props, title and action slots.

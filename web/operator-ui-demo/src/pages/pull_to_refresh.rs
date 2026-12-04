@@ -28,6 +28,14 @@ pub fn pull_to_refresh() -> AnyView {
                 </PullToRefresh>
             </div>
         </Example>
+        <Example title="Customization" note="A larger threshold and a custom puller slot." block=true>
+            <div class="demo-pull-box">
+                <PullToRefresh on_refresh=AsyncAction::new(|()| async { ActionResult::Success }) threshold=22.5
+                    puller=|| view! { <span class="op-t-caption">"↓ Puller slot"</span> }>
+                    <div style="padding: calc(var(--op-du) * 6); text-align: center;">"Pull down"</div>
+                </PullToRefresh>
+            </div>
+        </Example>
     }
     .into_any()
 }

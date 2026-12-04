@@ -24,11 +24,14 @@ pub fn primitives() -> AnyView {
                 </Card>
             </div>
             <Divider/>
+            <Divider thickness=0.5/>
         </Example>
         <Example title="Card Sections and Customization" block=true>
             <Card
                 padding=4.0
                 gap=3.0
+                border_width=0.5
+                actions=Slot::from(|| view! { <span class="op-t-caption demo-muted">"Actions slot"</span> })
                 header=Slot::from(|| view! { <div class="op-t-row-title">"Card Header"</div> })
                 footer=Slot::from(|| view! {
                     <span class="op-t-caption demo-muted">"Last updated 5m ago"</span>

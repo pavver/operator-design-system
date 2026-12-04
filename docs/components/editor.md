@@ -113,3 +113,11 @@ Editor does not define built-in icons.
 The editor content area uses `role="textbox"` with `aria-multiline="true"` and `aria-readonly`.
 The toolbar has `role="toolbar"`, and command buttons use dense square icon buttons grouped by separators with tooltips.
 Link errors report via `role="alert"`.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Interactive**.
+* **States**.
+* **Customization**.

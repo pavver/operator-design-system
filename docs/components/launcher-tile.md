@@ -107,3 +107,13 @@ Do not use `LauncherTile` for inline form triggers or toolbars; use [ActionButto
 The tile renders as a native `<button>` or `<a>` element with appropriate ARIA attributes.
 While an action runs, sets `aria-busy`; when it cannot be pressed, sets `aria-disabled="true"`.
 Keyboard activation via `Enter` or `Space` is fully supported.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Application Launchpad Grid**: Square 24 DU tiles for quick actions and application launching.
+* **Selectable and Customization**: Configurable metric sizes and notification badge slot.
+* **Static States**.
+* **Navigation Link Mode**: Renders as a semantic anchor link with href.
+* **Customization**: Every metric prop at a non-default value, and the icon and content slots.

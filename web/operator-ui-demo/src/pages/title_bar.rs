@@ -41,6 +41,7 @@ pub fn title_bar() -> AnyView {
                 title=l("Custom title bar", "Власна смуга заголовка")
                 height=10.0
                 button_width=10.0
+                icon_size=9.0 padding_start=3.0 gap=3.0 glyph_size=9.0 square_glyph_size=6.0 minimize_offset=2.0 font_size=18.0 line_height=22.0
                 close_label=l("Close window", "Закрити вікно")
                 close_icon=icons::DELETE
                 style="--op-title-bar-background: var(--op-surface-alt);"

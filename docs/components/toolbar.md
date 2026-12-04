@@ -124,3 +124,12 @@ Horizontal bar of commands for the view below it.
 
 The bar has the `toolbar` role and the given name.
 The overflow button is named "More commands" and opens a `menu`.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Command bar**: Arrow keys move focus between the controls. Drag the bottom-right corner to narrow the bar: commands that do not fit move into the overflow menu.
+* **Dense**.
+* **Customization**: Custom metrics, start/end slots, and translated strings.
+* **Dense toolbar with a title**: Dense height and gap, title padding and font size at non-default values.

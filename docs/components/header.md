@@ -92,3 +92,11 @@ Top bar of a screen with back navigation, an optional avatar, title, subtitle, a
 | Key | Default |
 | :--- | :--- |
 | `header.back` | `arrow_back` |
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Variants**.
+* **Customization**: Custom metrics, colors via CSS variables, translated strings and replaceable icons.
+* **Without a back button**: Start padding applies when there is no back button.

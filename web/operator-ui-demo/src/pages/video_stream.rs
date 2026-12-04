@@ -73,6 +73,15 @@ pub fn video_stream() -> AnyView {
                 />
             </div>
         </Example>
+        <Example title="Customization" note="Size limits, a border and every slot." block=true>
+            <VideoStream stream=stream_signal title="Slots" max_width=120.0 max_height=70.0 style="--op-video-stream-border-width: calc(var(--op-du) * 0.5);"
+                header_slot=|| view! { <span class="op-t-caption">"Header slot"</span> }
+                overlay_slot=|| view! { <span class="op-t-caption">"Overlay slot"</span> }
+                controls_slot=|| view! { <span class="op-t-caption">"Controls slot"</span> }/>
+            <VideoStream src=failed_src title="Error"
+                error_slot=|| view! { <span class="op-t-caption">"Error slot: feed offline"</span> }
+                connecting_slot=|| view! { <span class="op-t-caption">"Connecting slot…"</span> }/>
+        </Example>
     }
     .into_any()
 }

@@ -10,6 +10,8 @@ pub fn slider() -> AnyView {
         <Example title="Customization" note="Metric props and slots customize this instance; its translated string follows the language selector.">
             <Slider value=RwSignal::new(0.5f32) label=crate::i18n::t("Selection") height=12.0 thumb_size=8.0 rail_inset=4.0
                 thumb=|| view! { <span aria-hidden="true">"+"</span> }/>
+            <Slider value=RwSignal::new(0.4f32) step=0.1 width=80.0 track_height=3.0 tick_size=1.5 dot_size=2.0 icon_size=4.5 spinner_size=4.5 spinner_stroke=0.5
+                tooltip_offset=12.0 tooltip_padding_x=2.0 tooltip_padding_y=1.0 font_size=15.0 line_height=19.0 focus_width=1.0 focus_offset=1.0/>
         </Example>
         <Example title="Interactive" note="Drag or click the track; arrow keys work when focused. The commit after release runs async; on error the value rolls back." block=true>
             <div class="demo-stack demo-narrow">

@@ -186,6 +186,11 @@ pub fn window() -> AnyView {
                         title=l("Custom window", "Власне вікно")
                         outline_width=0.5
                         shadow_blur=8.0
+                        min_width=72.0
+                        min_height=36.0
+                        resize_zone=2.0
+                        leading=|| view! { <Icon icon=icons::SETTINGS/> }
+                        actions=|| view! { <span class="op-t-caption">"Actions slot"</span> }
                         style="--op-window-outline: var(--op-success); --op-window-background: var(--op-surface-alt);"
                         on_close=Callback::new(move |()| b.log("[UI] close custom window"))
                     >

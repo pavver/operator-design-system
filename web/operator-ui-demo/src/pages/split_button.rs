@@ -26,6 +26,10 @@ pub fn split_button() -> AnyView {
         </Example>
         <Example title="Customization" block=true>
             <SplitButton text=l("Publish", "Опублікувати") height=12.0 toggle_size=12.0 icon_size=6.0 actions=vec![ActionStackItem::new("Save draft", b.action("save draft"))] on_click=b.action("publish")/>
+            <SplitButton text=l("Slots", "Слоти") actions=save_actions() on_click=b.action("slots")
+                leading=|| view! { <Icon icon=icons::DOWNLOAD/> } trailing=|| view! { <span aria-hidden="true">"⌘S"</span> }/>
+            <SplitButton text="" actions=save_actions() on_click=b.action("content")
+                content=|| view! { <span>{l("Content slot", "Слот вмісту")}</span> }/>
         </Example>
     }.into_any()
 }

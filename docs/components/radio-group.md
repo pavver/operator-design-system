@@ -126,3 +126,12 @@ Caller `style` is appended after metric declarations and takes precedence.
 ### Icons
 
 No built-in semantic icons.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Customization**: Metric props and slots customize this instance; its translated string follows the language selector.
+* **Async commit**: The mark moves only after the request succeeds; the target shows a spinner while pending.
+* **Local, horizontal**.
+* **Disabled**.

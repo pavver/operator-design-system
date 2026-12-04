@@ -155,3 +155,16 @@ The copy button retains IconButton's `icon-button.loading`, `icon-button.success
 | `code-block.copy` | `content_copy` |
 
 The copy button retains IconButton's `icon-button.success` and `icon-button.error` icon keys.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **With language and line numbers**.
+* **Rust**.
+* **Kotlin**.
+* **JSON and YAML**.
+* **Shell**.
+* **Long output, scrolling**: An unknown language is shown without highlighting.
+* **Wrapped, no header**.
+* **Customization**: Code metrics, a header slot and an application copy string.

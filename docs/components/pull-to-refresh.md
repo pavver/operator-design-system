@@ -61,3 +61,10 @@ It detects downward swipes originating from the top of the container, shows dire
 ## Accessibility
 
 * Status text informs users of current gesture progress and refresh outcome.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Pull to Refresh**: Touch gesture that triggers an async refresh with visual indicators.
+* **Customization**: A larger threshold and a custom puller slot.

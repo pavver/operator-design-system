@@ -32,6 +32,8 @@ pub fn rating() -> AnyView {
         </Example>
         <Example title="Customization" block=true>
             <Rating value=RwSignal::new(2) max=7 size=12.0 gap=2.0 label=l("Quality", "Якість")/>
+            <Rating value=RwSignal::new(3) label="Slots" leading=|| view! { <span class="op-t-caption">"Poor"</span> } trailing=|| view! { <span class="op-t-caption">"Great"</span> }/>
+            <Rating value=RwSignal::new(3) label="Content slot" content=|| view! { <strong>"3 of 5"</strong> }/>
         </Example>
     }
     .into_any()

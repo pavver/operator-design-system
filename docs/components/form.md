@@ -101,3 +101,11 @@ Form does not define built-in icons.
 The form uses native `<form>` semantics with `novalidate` to prevent browser validation conflicts.
 Fieldset elements become `disabled` and `inert` during async submission.
 Overall error messages are reported with `role="status"`.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Interactive**.
+* **States**.
+* **Customization**.

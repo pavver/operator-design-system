@@ -60,6 +60,10 @@ pub fn infinite_scroll() -> AnyView {
                         loading=loading
                         has_more=has_more
                         error=error
+                        offset=15.0
+                        pending_height=18.0
+                        loading_slot=|| view! { <span class="op-t-caption demo-muted">"Loading slot…"</span> }
+                        error_slot=|| view! { <span class="op-t-caption">"Error slot"</span> }
                     >
                         <div style="display: flex; flex-direction: column; gap: calc(var(--op-du) * 2);">
                             {move || items.get().into_iter().map(|item| view! {

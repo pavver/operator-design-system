@@ -82,3 +82,10 @@ A quick tap while locked releases the hands-free transmission back to idle.
 * Renders as an HTML `<button>` element with `aria-pressed` mirroring the transmitting state.
 * Accessible status announcements reflect idle, active, and locked states via `aria-label`.
 * Keyboard focus is visibly marked with high-contrast outline.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Interactive Push-To-Talk**: Hold to speak, slide up to lock hands-free, tap when locked to terminate transmission.
+* **Circular Geometry & States**: Circular round exception, success lock, and disabled state.

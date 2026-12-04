@@ -59,3 +59,10 @@ It supports touch and pointer dragging with directional thresholds and automatic
 ## Accessibility
 
 * Standard touch-action `pan-y` ensures native vertical page scrolling remains responsive.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Swipeable List Item**: Swipe left or right to reveal contextual actions.
+* **Customization**: Wider action areas and a taller row.

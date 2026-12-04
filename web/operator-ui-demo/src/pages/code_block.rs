@@ -98,7 +98,12 @@ pub fn code_block() -> AnyView {
         <Example title="Customization" note="Code metrics, a header slot and an application copy string." block=true>
             <ThemeRoot strings=Callback::new(|key| (key == "code-block.copy").then(|| "Copy snippet".to_string()))>
                 <CodeBlock code=SAMPLE language="toml" padding=5.0 font_size=15.0 line_height=23.0
-                    header=|| view! { <strong>"Camera configuration"</strong> }/>
+                    header_height=12.0 header_gap=3.0 header_padding_start=4.5 header_padding_end=1.5 number_width=12.0 number_padding=4.5
+                    copy_size=9.0 icon_size=5.0 header_font_size=15.0 header_letter_spacing=1.0
+                    header=|| view! { <strong>"Camera configuration"</strong> }
+                    actions=|| view! { <small class="demo-muted">"Actions slot"</small> }
+                    footer=|| view! { <small class="demo-muted">"Footer slot"</small> }/>
+                <CodeBlock code=SAMPLE language="toml" content=|| view! { <pre class="demo-muted">"Content slot replaces the highlighted code"</pre> }/>
             </ThemeRoot>
         </Example>
     }

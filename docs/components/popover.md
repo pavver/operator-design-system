@@ -126,3 +126,10 @@ A private size observer re-places the layer when metrics, slots, or translated c
 ### Icons
 
 This component has no built-in icons.
+
+## Live examples
+
+The demo page shows these examples:
+
+* **Escapes clipping**: The box clips and transforms its content; the layers still open fully on top.
+* **Customization**: The layer exposes offsets, slots, and a reactive accessible name.
