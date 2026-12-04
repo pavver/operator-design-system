@@ -5,6 +5,7 @@ use crate::core::{
     ActionResult, AsyncAction, ControlState, JobToken, Metric, PendingRun, Slot, root_class,
     root_style, sleep_ms, ui_text, use_state_visual,
 };
+use leptos::context::Provider;
 use leptos::prelude::*;
 use leptos::task::spawn_local;
 use operator_ui_tokens::motion;
@@ -101,7 +102,9 @@ pub fn Form(
         fields: RwSignal::new(Vec::new()),
         pending,
     };
-    provide_context(context);
+    // `Provider` below scopes it to this component's content; a bare `provide_context` would
+    // also reach later siblings, which then keep a handle to a disposed context.
+    let scoped_context = context;
     let visual = use_state_visual(Signal::derive(move || {
         if enabled.get() {
             local.get()
@@ -174,6 +177,7 @@ pub fn Form(
     let form_submit_action = submit_action.clone();
 
     view! {
+        <Provider value=scoped_context>
         <form
             class=root_class("op-form op-sb", class)
             style=root_style(
@@ -238,6 +242,7 @@ pub fn Form(
             {footer.run()}
             <PendingRun/>
         </form>
+        </Provider>
     }
 }
 

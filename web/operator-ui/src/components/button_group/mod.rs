@@ -1,6 +1,7 @@
 //! Group of joined buttons sharing borders: ButtonGroup.
 
 use crate::core::{ActionScope, Metric, root_class, root_style, ui_text};
+use leptos::context::Provider;
 use leptos::prelude::*;
 
 pub(crate) const CSS: &str = include_str!("button_group.css");
@@ -31,13 +32,10 @@ pub fn ButtonGroup(
     children: Children,
 ) -> impl IntoView {
     let resolved_label = ui_text(label, "button-group.label", "Button group");
-    // A child owner keeps the scope with this group's buttons; without it the context lands on
-    // the caller's owner and outlives the group.
-    let owner = Owner::new();
-    let busy = owner
-        .with(|| ActionScope::provide(enabled, exclusive))
-        .busy();
-    let children = owner.with(children);
+    // `Provider` keeps the scope with this group's buttons; a bare `provide_context` would land
+    // on the caller's owner and outlive the group.
+    let scope = ActionScope::new(enabled, exclusive);
+    let busy = scope.busy();
     view! {
         <div
             class=root_class("op-button-group", class)
@@ -49,7 +47,7 @@ pub fn ButtonGroup(
             aria-disabled=move || (!enabled.get()).then_some("true")
             style=root_style(vec![Metric::du("--op-button-group-gap", gap)], style)
         >
-            {children}
+            <Provider value=scope>{children()}</Provider>
         </div>
     }
 }

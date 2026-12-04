@@ -3,6 +3,7 @@
 use crate::components::icon_button::IconButton;
 use crate::core::observers::use_scroll;
 use crate::core::{Metric, Slot, root_class, root_style, ui_text};
+use leptos::context::Provider;
 use leptos::html::Div;
 use leptos::prelude::*;
 use operator_ui_tokens::icons;
@@ -71,7 +72,9 @@ pub fn Layout(
     children: Children,
 ) -> impl IntoView {
     let page_ref = NodeRef::<Div>::new();
-    provide_context(LayoutContext { page_ref });
+    // `Provider` below scopes it to this component's content; a bare `provide_context` would
+    // also reach later siblings, which then keep a handle to a disposed context.
+    let scoped_context = LayoutContext { page_ref };
 
     let metrics = vec![
         Metric::du("--op-layout-header-height", header_height),
@@ -88,6 +91,7 @@ pub fn Layout(
     let has_end_drawer = end_drawer.is_set();
 
     view! {
+        <Provider value=scoped_context>
         <div
             class=class_fn
             style=style_fn
@@ -127,6 +131,7 @@ pub fn Layout(
                 </footer>
             })}
         </div>
+        </Provider>
     }
 }
 

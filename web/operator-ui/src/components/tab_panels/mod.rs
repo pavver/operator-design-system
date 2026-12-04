@@ -3,6 +3,7 @@
 use crate::core::{
     Metric, Transition, TransitionPhase, TransitionSide, resolve_transition, root_class, root_style,
 };
+use leptos::context::Provider;
 use leptos::prelude::*;
 use operator_ui_tokens::motion;
 
@@ -110,19 +111,22 @@ pub fn TabPanels(
         )
         .resolve_side(direction.get())
     });
-    provide_context(TabPanelsContext {
+    // `Provider` below scopes it to this component's content; a bare `provide_context` would
+    // also reach later siblings, which then keep a handle to a disposed context.
+    let scoped_context = TabPanelsContext {
         value,
         animated,
         transition,
         leaving: leaving.into(),
         exit_transition: exit_transition.into(),
-    });
+    };
 
     let metrics = vec![Metric::du("--op-tab-panels-padding", padding)];
     let class_fn = root_class("op-tab-panels", class);
     let style_fn = root_style(metrics, style);
 
     view! {
+        <Provider value=scoped_context>
         <div
             class=class_fn
             style=style_fn
@@ -130,6 +134,7 @@ pub fn TabPanels(
         >
             {children()}
         </div>
+        </Provider>
     }
 }
 

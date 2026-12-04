@@ -5,6 +5,7 @@ use crate::core::{
     Metric, Slot, Transition, TransitionKind, TransitionPhase, resolve_transition, root_class,
     root_style, spawn_ripple, ui_icon, ui_text,
 };
+use leptos::context::Provider;
 use leptos::prelude::*;
 use operator_ui_tokens::{icons, motion};
 use std::sync::atomic::{AtomicU64, Ordering as AtomicOrdering};
@@ -42,9 +43,11 @@ pub fn Accordion(
     #[prop(optional, into)] class: MaybeProp<String>,
     #[prop(optional, into)] style: MaybeProp<String>,
 ) -> impl IntoView {
-    provide_context(AccordionCtx {
+    // `Provider` below scopes it to this component's content; a bare `provide_context` would
+    // also reach later siblings, which then keep a handle to a disposed context.
+    let scoped_context = AccordionCtx {
         open: RwSignal::new(None),
-    });
+    };
     let metrics = vec![
         Metric::du("--op-accordion-header-height", header_height),
         Metric::du("--op-accordion-padding-start", padding_start),
@@ -67,7 +70,7 @@ pub fn Accordion(
         Metric::tu("--op-accordion-subtitle-font-size", subtitle_font_size),
         Metric::tu("--op-accordion-subtitle-line-height", subtitle_line_height),
     ];
-    view! { <div class=root_class("op-accordion", class) style=root_style(metrics, style)>{header.run()}{actions.run()}{children()}{footer.run()}</div> }
+    view! { <Provider value=scoped_context><div class=root_class("op-accordion", class) style=root_style(metrics, style)>{header.run()}{actions.run()}{children()}{footer.run()}</div></Provider> }
 }
 
 /// Section with a header row that shows or hides its content.

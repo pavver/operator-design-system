@@ -12,19 +12,17 @@ pub struct ActionScope {
 }
 
 impl ActionScope {
-    /// Provides a scope to the children of the calling component.
+    /// Creates a scope; the group hands it to its children through `Provider`.
     ///
     /// `enabled` switches every member; with `exclusive`, members are blocked while another
     /// member's action runs.
-    pub fn provide(enabled: Signal<bool>, exclusive: bool) -> Self {
-        let scope = Self {
+    pub fn new(enabled: Signal<bool>, exclusive: bool) -> Self {
+        Self {
             enabled,
             exclusive,
             running: RwSignal::new(None),
             next: StoredValue::new(0),
-        };
-        provide_context(scope);
-        scope
+        }
     }
 
     /// True while a member's action runs.

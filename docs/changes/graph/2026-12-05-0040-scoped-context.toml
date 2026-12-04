@@ -1,0 +1,11 @@
+date = "2026-12-05T00:40:00Z"
+status = "draft"
+kind = "fix"
+
+[en]
+summary = "GraphCanvas gives its shared context only to its own content. Before, the context stayed on the parent, so a component placed after GraphCanvas, or on the next demo page, could pick up a context that no longer existed."
+check = "Open the GraphCanvas page, then another page, and back: both pages work and the console has no errors."
+
+[uk]
+summary = "GraphCanvas передає свій спільний контекст лише власному вмісту. Раніше контекст залишався на батьківському елементі, тож компонент після GraphCanvas або на наступній сторінці демо міг підхопити контекст, якого вже не було."
+check = "Відкрийте сторінку GraphCanvas, потім іншу сторінку й поверніться: обидві працюють, у консолі немає помилок."

@@ -2,6 +2,7 @@
 
 use super::camera::Camera;
 use crate::core::{Metric, Slot, root_class, root_style};
+use leptos::context::Provider;
 use leptos::prelude::*;
 
 /// Camera of the nearest [`GraphCanvas`], for components inside it (minimap, overlays).
@@ -51,7 +52,9 @@ pub fn GraphCanvas(
 ) -> impl IntoView {
     let host = NodeRef::<leptos::html::Div>::new();
     let viewport = RwSignal::new((0.0, 0.0));
-    provide_context(GraphCamera { camera, viewport });
+    // `Provider` below scopes it to this component's content; a bare `provide_context` would
+    // also reach later siblings, which then keep a handle to a disposed context.
+    let scoped_context = GraphCamera { camera, viewport };
     let drag = StoredValue::new(None::<(i32, f64, f64)>);
 
     Effect::new(move |_| {
@@ -97,6 +100,7 @@ pub fn GraphCanvas(
         style,
     );
     view! {
+        <Provider value=scoped_context>
         <div
             node_ref=host
             class=root_class("op-graph", class)
@@ -137,5 +141,6 @@ pub fn GraphCanvas(
             <Show when=move || is_empty.get()><div class="op-graph-empty">{empty.run()}</div></Show>
             {overlay.map(|o| view! { <div class="op-graph-overlay">{o()}</div> })}
         </div>
+        </Provider>
     }
 }

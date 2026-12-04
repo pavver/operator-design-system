@@ -3,6 +3,7 @@
 use crate::components::popover::{Placement, Popover, PopoverAnchor};
 use crate::core::overlay::event_inside;
 use crate::core::{JobToken, Metric, Slot, root_class, root_style, ui_text};
+use leptos::context::Provider;
 use leptos::ev;
 use leptos::prelude::*;
 use std::time::Duration;
@@ -111,7 +112,9 @@ pub fn Tooltip(
         );
     };
 
-    provide_context(InsideTooltip);
+    // `Provider` below scopes it to this component's content; a bare `provide_context` would
+    // also reach later siblings, which then keep a handle to a disposed context.
+    let scoped_context = InsideTooltip;
 
     let handle = window_event_listener(ev::pointerdown, move |e| {
         if open.get_untracked() && !host.get_untracked().is_some_and(|h| event_inside(&e, &h)) {
@@ -121,6 +124,7 @@ pub fn Tooltip(
     on_cleanup(move || handle.remove());
 
     view! {
+        <Provider value=scoped_context>
         <span
             node_ref=host
             class="op-tooltip-anchor"
@@ -208,5 +212,6 @@ pub fn Tooltip(
                 <div class="op-tooltip-content">{move || if content.with_value(Slot::is_set) { content.with_value(Slot::run).into_any() } else { text.get().into_any() }}</div>
             </Popover>
         </span>
+        </Provider>
     }
 }

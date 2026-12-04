@@ -4,6 +4,7 @@ use crate::components::icon_button::IconButton;
 use crate::core::{
     Metric, ScopedSlot, Slot, copy_action, root_class, root_style, ui_icon, ui_text,
 };
+use leptos::context::Provider;
 use leptos::prelude::*;
 use operator_ui_tokens::icons;
 use send_wrapper::SendWrapper;
@@ -49,10 +50,12 @@ pub fn PropertyList(
     #[prop(optional, into)] class: MaybeProp<String>,
     #[prop(optional, into)] style: MaybeProp<String>,
 ) -> impl IntoView {
-    provide_context(PropertySlots {
+    // `Provider` below scopes it to this component's content; a bare `provide_context` would
+    // also reach later siblings, which then keep a handle to a disposed context.
+    let scoped_context = PropertySlots {
         option,
         value: value_slot,
-    });
+    };
     let node = NodeRef::<leptos::html::Dl>::new();
     let breakpoint = NodeRef::<leptos::html::Div>::new();
     let stacked = RwSignal::new(false);
@@ -93,6 +96,7 @@ pub fn PropertyList(
         Metric::tu("--op-property-list-label-line-height", label_line_height),
     ];
     view! {
+        <Provider value=scoped_context>
         <dl node_ref=node class=root_class("op-props", class) style=root_style(metrics, style) data-stacked=move || stacked.get().then_some("")>
             <div class="op-props-measure" aria-hidden="true"><div node_ref=breakpoint class="op-props-breakpoint"></div></div>
             {header.is_set().then(|| view! { <div>{header.run()}</div> })}
@@ -101,6 +105,7 @@ pub fn PropertyList(
             {after_options.is_set().then(|| view! { <div>{after_options.run()}</div> })}
             {footer.is_set().then(|| view! { <div>{footer.run()}</div> })}
         </dl>
+        </Provider>
     }
 }
 
