@@ -19,6 +19,8 @@ fn stylesheet() -> &'static str {
             BASE_CSS,
             #[cfg(feature = "presence")]
             crate::components::presence::CSS,
+            #[cfg(feature = "swap")]
+            crate::components::swap::CSS,
             #[cfg(feature = "primitives")]
             crate::components::primitives::CSS,
             STATE_CSS,

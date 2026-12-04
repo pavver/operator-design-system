@@ -338,7 +338,7 @@ pub fn CodeField(
                 } else { message.into_any() };
                 view! { <div class="op-code-message" data-kind=if t == CodeToken::Error { "error" } else { "warning" }>{content}</div> }
             })}
-            <Popover
+            <Popover family="code-field" default_transition=crate::core::GROW_FROM_ANCHOR
                 open=open
                 anchor=anchor
                 placement=Placement::BelowStart

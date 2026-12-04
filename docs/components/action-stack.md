@@ -21,6 +21,7 @@ Unlike [Menu](menu.md), whose items are commands that close the menu on selectio
 
 ## Behavior
 
+* The stack grows out of its trigger (`grow`, `150 ms`), and its actions fade in with a short move one after another, `stagger` (`30 ms`) apart, starting next to the trigger; see [Motion](../foundations/motion.md#transitions). The families are `action-stack` for the layer and `action-stack-actions` for the actions.
 * Clicking the trigger toggles the anchored stack.
 * With `icon_only`, the trigger is a square [IconButton](icon-button.md); [SplitButton](split-button.md) uses this mode for its toggle.
 * The stack opens on the `side` of the trigger with the `align` alignment: below and centered by default.

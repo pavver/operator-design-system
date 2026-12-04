@@ -212,7 +212,7 @@ pub fn DateTimeField(
                 trailing=Some(trailing)
             />
         </div>
-        <Popover dismiss_on_scroll=true node_ref=popup_ref open=open anchor=anchor placement=Placement::BelowStart gap=0.0 class="op-value-popup" role="dialog" label=popup_label.get()>
+        <Popover family="value-fields" default_transition=crate::core::GROW_FROM_ANCHOR dismiss_on_scroll=true node_ref=popup_ref open=open anchor=anchor placement=Placement::BelowStart gap=0.0 class="op-value-popup" role="dialog" label=popup_label.get()>
             <div class="op-date-time-popup" style=move || popup_style.get()>
             <Calendar
                 selected=selected

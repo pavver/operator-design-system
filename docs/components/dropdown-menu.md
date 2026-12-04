@@ -26,6 +26,7 @@ Selection field that opens a list of options directly below it.
 
 ## Behavior
 
+* The option list grows out of the field and shrinks back when it closes (`grow`, `150 ms`, see [Motion](../foundations/motion.md#transitions)); the transition family is `dropdown-menu`.
 * Scrolling the page or another container outside the list closes it; scrolling inside it, or inside its own field, does not.
 * Clicking the field opens or closes the list.
 * Clicking outside the list closes it.

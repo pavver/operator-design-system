@@ -1,0 +1,11 @@
+date = "2026-12-04T21:01:00Z"
+status = "draft"
+kind = "new"
+
+[en]
+summary = "New component: replaces content with a crossfade (or another transition) when the value it shows changes."
+check = "Open the Swap page: switch Idle, Run and Hold, then press Next tool: the old content leaves while the new one enters in the same place."
+
+[uk]
+summary = "Новий компонент: замінює вміст із перехресним згасанням (або іншим переходом), коли змінюється значення, яке він показує."
+check = "Відкрийте сторінку Swap: перемикайте Idle, Run і Hold, потім натисніть «Наступний інструмент»: старий вміст зникає, а новий з'являється на тому самому місці."

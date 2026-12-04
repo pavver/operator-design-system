@@ -1,0 +1,11 @@
+date = "2026-12-04T21:03:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "The stack grows out of its trigger, and its actions fade in with a short move one after another, `stagger` (`30 ms`) apart, starting next to the trigger; families `action-stack` and `action-stack-actions`."
+check = "Open stacks on each side: the actions appear one after another starting next to the trigger."
+
+[uk]
+summary = "Стос виростає зі своєї кнопки, а дії проявляються з коротким зсувом одна за одною з інтервалом `stagger` (`30 ms`), починаючи біля кнопки; родини `action-stack` і `action-stack-actions`."
+check = "Відкрийте стоси з кожного боку: дії з'являються одна за одною, починаючи біля кнопки."

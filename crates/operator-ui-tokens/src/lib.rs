@@ -137,6 +137,7 @@ pub mod motion {
     pub const DIALOG_ENTER_MS: u32 = 150;
     pub const FADE_MS: u32 = 150;
     pub const PANEL_SWITCH_MS: u32 = 150;
+    pub const STAGGER_MS: u32 = 30;
     pub const TOOLTIP_HIDE_DELAY_MS: u32 = 800;
     pub const ALARM_FLASH_HALF_MS: u32 = 250;
     pub const TOOLTIP_SHOW_DELAY_MS: u32 = 500;

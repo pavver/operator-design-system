@@ -83,6 +83,7 @@ mod split_pane;
 mod status_badge;
 mod stepper;
 mod sticker_picker;
+mod swap;
 mod swipe_item;
 mod switch;
 mod tab_panels;
@@ -136,6 +137,7 @@ pub fn examples(slug: &str) -> Option<(fn() -> AnyView, bool)> {
         "components/marquee-text" => (marquee_text::marquee, false),
         "components/theme-toggle" => (theme_toggle::theme_toggle, false),
         "components/presence" => (presence::presence, false),
+        "components/swap" => (swap::swap, false),
         "components/primitives" => (primitives::primitives, false),
         "components/tooltip" => (tooltip::tooltip, false),
         "components/toast" => (toast::toast, true),

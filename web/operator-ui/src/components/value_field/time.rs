@@ -169,7 +169,7 @@ pub fn TimeField(
             trailing=trailing
         />
         </div>
-        <Popover dismiss_on_scroll=true node_ref=popup_ref open=open anchor=anchor placement=Placement::BelowStart class="op-value-popup" role="dialog" label=popup_label.get()>
+        <Popover family="value-fields" default_transition=crate::core::GROW_FROM_ANCHOR dismiss_on_scroll=true node_ref=popup_ref open=open anchor=anchor placement=Placement::BelowStart class="op-value-popup" role="dialog" label=popup_label.get()>
             <div style=move || popup_style.get()>
                 <ClockPicker
                     value=value

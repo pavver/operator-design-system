@@ -1,0 +1,11 @@
+date = "2026-12-04T21:03:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "A scaling transition starts at the point of the anchor nearest to the layer. Components built on the layer set their own default with `default_transition`."
+check = "Open a menu or a dropdown: it grows out of its trigger, not out of its center."
+
+[uk]
+summary = "Перехід із масштабом починається з точки якоря, найближчої до шару. Компоненти на основі шару задають власне типове значення через `default_transition`."
+check = "Відкрийте меню чи список: він виростає зі своєї кнопки, а не з центру."

@@ -42,6 +42,7 @@ The ClockPicker dial, its centre, the hand tip and the selected number are round
 
 ## Behavior
 
+* Picker popups (time, date, duration, color) grow out of their field and shrink back when they close (`grow`, `150 ms`, see [Motion](../foundations/motion.md#transitions)); the transition family is `value-fields`.
 * Scrolling the page or another container outside the calendar or colour popup closes it; scrolling inside it, or inside its own field, does not.
 * Typing edits only the text; Enter or leaving the field parses it and commits the value.
 * Valid text is re-formatted to the canonical form.

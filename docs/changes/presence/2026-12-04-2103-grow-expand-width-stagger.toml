@@ -1,0 +1,11 @@
+date = "2026-12-04T21:03:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "New preset `grow` (fade and a scale from 90% out of an anchor or side), `expand` along the width with the `start` and `end` sides, and delays: `with_delay` and `staggered(index)` with the new `stagger` token (`30 ms`). Reduced motion removes the delays."
+check = "On the Presence page try `grow` with each side, `expand` with `start` and `end`, and hide and show the rows in *Stagger*."
+
+[uk]
+summary = "Новий пресет `grow` (прозорість і масштаб від 90% з якоря чи боку), `expand` по ширині з боками `start` і `end`, і затримки: `with_delay` та `staggered(index)` з новим токеном `stagger` (`30 ms`). Зменшений рух прибирає затримки."
+check = "На сторінці Presence спробуйте `grow` з кожним боком, `expand` з `start` і `end`, і сховайте й покажіть рядки в *Stagger*."

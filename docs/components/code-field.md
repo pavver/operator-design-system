@@ -16,6 +16,7 @@ The language lives in the application, which passes a highlighter and a completi
 
 ## Behavior
 
+* The completion list grows out of the cursor position and shrinks back when it closes (`grow`, `150 ms`, see [Motion](../foundations/motion.md#transitions)); the transition family is `code-field`.
 * A transparent textarea lies over the highlighted text, so editing, selection and the browser's undo work as usual.
 * `highlight(text)` returns `CodeSpan`s (byte range, token, optional message); syntax spans colour the text, error and warning spans underline it.
 * `complete((text, caret))` runs on every edit and on Ctrl+Space; a result (`CodeCompletion`: the replaced byte range and `ComboOption`s) opens the list at the caret.

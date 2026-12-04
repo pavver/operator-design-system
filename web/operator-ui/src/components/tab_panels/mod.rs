@@ -15,6 +15,10 @@ pub struct TabPanelsContext {
     pub animated: Signal<bool>,
     /// Enter transition of the panel that becomes active, with its side resolved.
     pub transition: Signal<Transition>,
+    /// The panel playing its exit, if any.
+    pub leaving: Signal<Option<usize>>,
+    /// Exit transition of the leaving panel, with its side resolved.
+    pub exit_transition: Signal<Transition>,
 }
 
 /// Default enter of a panel: a fade with a short move from below.
@@ -30,10 +34,13 @@ pub fn TabPanels(
     animated: Signal<bool>,
     /// Enter transition of the active panel; the default is a fade with a `1 DU` move from
     /// below over `panel_switch` (`150 ms`). `Auto` follows the switch direction: a later tab
-    /// enters from the end, an earlier one from the start. Panels have no exit: the previous
-    /// panel hides at once.
+    /// enters from the end, an earlier one from the start.
     #[prop(optional, into)]
     enter: MaybeProp<Transition>,
+    /// Exit transition of the previous panel, played over the entering one; the default is
+    /// none: the previous panel hides at once. `Auto` leaves opposite to the entering side.
+    #[prop(optional, into)]
+    exit: MaybeProp<Transition>,
     /// Padding in DU (`--op-tab-panels-padding`).
     #[prop(optional, into)]
     padding: MaybeProp<f32>,
@@ -42,14 +49,51 @@ pub fn TabPanels(
     children: Children,
 ) -> impl IntoView {
     let direction = RwSignal::new(TransitionSide::End);
+    let leaving = RwSignal::new(None::<usize>);
+    let exit_transition = RwSignal::new(Transition::NONE);
+    let generation = StoredValue::new(0_u64);
     Effect::new(move |previous: Option<usize>| {
         let current = value.get();
-        if let Some(previous) = previous {
-            direction.set(if current >= previous {
+        if let Some(previous) = previous
+            && previous != current
+        {
+            let forward = current >= previous;
+            direction.set(if forward {
                 TransitionSide::End
             } else {
                 TransitionSide::Start
             });
+            generation.update_value(|g| *g += 1);
+            let t = if animated.get_untracked() {
+                resolve_transition(
+                    "tab-panels",
+                    TransitionPhase::Exit,
+                    exit.get_untracked(),
+                    Transition::NONE,
+                )
+                .resolve_side(if forward {
+                    TransitionSide::Start
+                } else {
+                    TransitionSide::End
+                })
+            } else {
+                Transition::NONE
+            };
+            if t.is_none() {
+                leaving.set(None);
+            } else {
+                exit_transition.set(t);
+                leaving.set(Some(previous));
+                let started = generation.get_value();
+                set_timeout(
+                    move || {
+                        if generation.try_get_value() == Some(started) {
+                            let _ = leaving.try_set(None);
+                        }
+                    },
+                    std::time::Duration::from_millis(u64::from(t.total_ms())),
+                );
+            }
         }
         current
     });
@@ -70,6 +114,8 @@ pub fn TabPanels(
         value,
         animated,
         transition,
+        leaving: leaving.into(),
+        exit_transition: exit_transition.into(),
     });
 
     let metrics = vec![Metric::du("--op-tab-panels-padding", padding)];
@@ -100,7 +146,16 @@ pub fn TabPanel(
     let style_fn = root_style(vec![], style);
 
     let is_active = move || ctx.map(|c| c.value.get() == index).unwrap_or(false);
-    let transition = move || ctx.map_or(Transition::NONE, |c| c.transition.get());
+    let is_leaving = move || ctx.is_some_and(|c| c.leaving.get() == Some(index));
+    let transition = move || {
+        ctx.map_or(Transition::NONE, |c| {
+            if is_leaving() {
+                c.exit_transition.get()
+            } else {
+                c.transition.get()
+            }
+        })
+    };
     let full_style = move || {
         format!(
             "{}{}",
@@ -113,10 +168,21 @@ pub fn TabPanel(
         <div
             class=class_fn
             style=full_style
-            data-op-tr=move || (is_active() && !transition().is_none()).then_some("in")
+            data-op-tr=move || {
+                if transition().is_none() {
+                    None
+                } else if is_active() {
+                    Some("in")
+                } else if is_leaving() {
+                    Some("out")
+                } else {
+                    None
+                }
+            }
             role="tabpanel"
-            tabindex="0"
-            data-hidden=move || (!is_active()).then_some("")
+            tabindex=move || if is_active() { "0" } else { "-1" }
+            aria-hidden=move || is_leaving().then_some("true")
+            data-hidden=move || (!is_active() && !is_leaving()).then_some("")
         >
             {children()}
         </div>

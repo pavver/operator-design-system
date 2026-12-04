@@ -1,0 +1,11 @@
+date = "2026-12-04T21:03:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "Grows out of its control and shrinks back when it closes (`grow`, `150 ms`) instead of a plain fade; transition family `dropdown-menu`."
+check = "Open and close the list: it grows out of the field."
+
+[uk]
+summary = "Виростає зі свого елемента керування й стискається назад під час закриття (`grow`, `150 ms`) замість простого згасання; родина переходів — `dropdown-menu`."
+check = "Відкрийте й закрийте список: він виростає з поля."

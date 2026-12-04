@@ -171,6 +171,8 @@ pub mod prelude {
     pub use crate::components::stepper::*;
     #[cfg(feature = "sticker-picker")]
     pub use crate::components::sticker_picker::*;
+    #[cfg(feature = "swap")]
+    pub use crate::components::swap::*;
     #[cfg(feature = "swipe-item")]
     pub use crate::components::swipe_item::*;
     #[cfg(feature = "switch")]
@@ -239,9 +241,9 @@ pub mod prelude {
     pub use crate::core::observers::*;
     pub use crate::core::theme::{OperatorTheme, Theme, ThemeRoot};
     pub use crate::core::transition::{
-        FamilyTransitions, MotionMode, MotionSettings, PresenceOptions, PresenceState, Transition,
-        TransitionKind, TransitionPhase, TransitionSide, provide_motion_settings,
-        resolve_transition, use_presence,
+        FamilyTransitions, GROW_FROM_ANCHOR, MotionMode, MotionSettings, PresenceOptions,
+        PresenceState, Transition, TransitionKind, TransitionPhase, TransitionSide,
+        provide_motion_settings, resolve_transition, use_presence,
     };
     pub use crate::core::{
         ActionResult, AsyncAction, ControlState, Metric, ScopedSlot, Slot, UiIcons, UiStrings, du,

@@ -135,7 +135,7 @@ pub fn ComboboxPopup(
     });
 
     view! {
-        <Popover dismiss_on_scroll=true node_ref=popup_ref
+        <Popover family="combobox" default_transition=crate::core::GROW_FROM_ANCHOR dismiss_on_scroll=true node_ref=popup_ref
             open=open
             anchor=anchor
             placement=placement

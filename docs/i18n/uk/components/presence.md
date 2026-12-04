@@ -37,7 +37,8 @@
 | `style` | string | немає | Вбудований CSS кореневого елемента. |
 | `children` | view | обов’язковий | Вміст. |
 
-`Transition` створюється через `Transition::fade`, `fade_scale`, `fade_slide(side)`, `slide(side)`, `expand` або `Transition::NONE`, кожен із тривалістю з токенів руху.
+`Transition` створюється через `Transition::fade`, `fade_scale`, `fade_slide(side)`, `slide(side)`, `grow`, `expand` або `Transition::NONE`, кожен із тривалістю з токенів руху.
+`with_side` задає бік (`expand` з `Start` чи `End` відкриває ширину), `with_delay` — затримку, а `staggered(index)` — затримку елемента `index` у групі, що з'являється один за одним.
 Застосунок задає режим руху та перевизначення родин через `provide_motion_settings`.
 
 ## Кастомізація

@@ -1,0 +1,11 @@
+date = "2026-12-04T21:03:00Z"
+status = "draft"
+kind = "fix"
+
+[en]
+summary = "A layer closing while its page is torn down no longer crashes the application when the motion settings it was given are already gone; it falls back to the default settings."
+check = "Open the Presence page, choose Reduced in *Motion settings*, open another component page and open a layer there: it works."
+
+[uk]
+summary = "Шар, що закривається під час знищення сторінки, більше не обвалює застосунок, коли його налаштування руху вже знищено; він повертається до типових налаштувань."
+check = "Відкрийте сторінку Presence, виберіть Reduced у *Motion settings*, перейдіть на сторінку іншого компонента й відкрийте там шар: він працює."

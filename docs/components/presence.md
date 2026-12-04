@@ -37,7 +37,8 @@ Components that appear and disappear on their own, such as Dialog or Tooltip, al
 | `style` | string | none | Inline CSS on the root element. |
 | `children` | view | required | The content. |
 
-`Transition` is built with `Transition::fade`, `fade_scale`, `fade_slide(side)`, `slide(side)`, `expand` or `Transition::NONE`, each with a duration from the motion tokens.
+`Transition` is built with `Transition::fade`, `fade_scale`, `fade_slide(side)`, `slide(side)`, `grow`, `expand` or `Transition::NONE`, each with a duration from the motion tokens.
+`with_side` sets the side (`expand` with `Start` or `End` reveals the width), `with_delay` a delay, and `staggered(index)` the delay of item `index` in a group that enters one after another.
 The application sets the motion mode and the family overrides with `provide_motion_settings`.
 
 ## Customization

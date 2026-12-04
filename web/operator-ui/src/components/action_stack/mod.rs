@@ -6,8 +6,8 @@ use crate::components::{
     scrollbar::ScrollView,
 };
 use crate::core::{
-    ActionResult, AsyncAction, ControlState, Metric, Slot, root_class, root_style, sleep_ms,
-    ui_icon, ui_text,
+    ActionResult, AsyncAction, ControlState, Metric, Slot, Transition, TransitionPhase,
+    TransitionSide, resolve_transition, root_class, root_style, sleep_ms, ui_icon, ui_text,
 };
 use leptos::prelude::*;
 use leptos::task::spawn_local;
@@ -163,7 +163,7 @@ pub fn ActionStack(
             } else {
                 view! { <ActionButton text=label icon=icon.get_untracked() enabled=enabled state=trigger_state on_click=toggle content=content leading=leading trailing=trailing on:keydown=on_trigger_key/> }.into_any()
             }}
-            <Popover open=open anchor=anchor placement=Signal::derive(move || Placement::Side(side.get(), align.get())) class="op-action-stack-layer" aria_label=label role="menu" node_ref=layer style=layer_style
+            <Popover family="action-stack" default_transition=crate::core::GROW_FROM_ANCHOR open=open anchor=anchor placement=Signal::derive(move || Placement::Side(side.get(), align.get())) class="op-action-stack-layer" aria_label=label role="menu" node_ref=layer style=layer_style
                 dismiss_on_outside=true
                 dismiss_on_scroll=true
                 hold_open=Signal::derive(move || running.get().is_some())
@@ -173,12 +173,29 @@ pub fn ActionStack(
                 })>
                 <div class="op-action-stack-body" on:keydown=on_layer_key>
                 <ScrollView viewport_class="op-action-stack-actions op-scroll-contain" style=Signal::derive(root_style(vec![Metric::du("--op-action-stack-gap",gap)],None::<String>.into()))>
-                    {actions.get_value().into_iter().enumerate().map(|(index, item)| {
+                    {move || {
+                    let actions = actions.get_value();
+                    let count = actions.len();
+                    // Actions appear one after another, starting next to the trigger.
+                    let (from, reversed) = match side.get_untracked() {
+                        LayerSide::Above => (TransitionSide::Bottom, true),
+                        LayerSide::Below => (TransitionSide::Top, false),
+                        LayerSide::Left => (TransitionSide::End, false),
+                        LayerSide::Right => (TransitionSide::Start, false),
+                    };
+                    actions.into_iter().enumerate().map(|(index, item)| {
+                        let order = if reversed { count - 1 - index } else { index };
+                        let transition = resolve_transition(
+                            "action-stack-actions",
+                            TransitionPhase::Enter,
+                            None,
+                            Transition::fade_slide(from, motion::FADE_MS).staggered(order),
+                        );
                         let action = item.action;
                         let available = Signal::derive(move || {
                             enabled.get() && running.get().is_none_or(|r| r == index)
                         });
-                        view! { <ActionButton text=item.label icon=item.icon.unwrap_or(icons::CHEVRON_RIGHT) enabled=available attr:role="menuitem" on_click=move |()| {
+                        view! { <div class="op-action-stack-item" data-op-tr=(!transition.is_none()).then_some("in") style=transition.css_vars()><ActionButton text=item.label icon=item.icon.unwrap_or(icons::CHEVRON_RIGHT) enabled=available attr:role="menuitem" on_click=move |()| {
                             let action = action.clone();
                             async move {
                                 running.set(Some(index));
@@ -198,8 +215,9 @@ pub fn ActionStack(
                                 }
                                 result
                             }
-                        }/> }
-                    }).collect_view()}
+                        }/></div> }
+                    }).collect_view()
+                    }}
                 </ScrollView>
                 </div>
             </Popover>

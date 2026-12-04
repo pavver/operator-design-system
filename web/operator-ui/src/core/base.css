@@ -60,8 +60,9 @@
 
 /* Enter and exit transitions (core::transition): one pair of keyframes driven by variables.
    `translate` and `scale` are separate from `transform`, so components keep their own transforms. */
-.op-root [data-op-tr="in"] { animation: op-tr-in var(--op-tr-duration) var(--op-ease-standard) both; }
-.op-root [data-op-tr="out"] { animation: op-tr-out var(--op-tr-duration) var(--op-ease-standard) both; pointer-events: none; }
+.op-root [data-op-tr] { transform-origin: var(--op-tr-origin, center); }
+.op-root [data-op-tr="in"] { animation: op-tr-in var(--op-tr-duration) var(--op-ease-standard) var(--op-tr-delay, 0ms) both; }
+.op-root [data-op-tr="out"] { animation: op-tr-out var(--op-tr-duration) var(--op-ease-standard) var(--op-tr-delay, 0ms) both; pointer-events: none; }
 @keyframes op-tr-in { from { opacity: var(--op-tr-opacity, 1); translate: var(--op-tr-x, 0px) var(--op-tr-y, 0px); scale: var(--op-tr-scale, 1); } }
 @keyframes op-tr-out { to { opacity: var(--op-tr-opacity, 1); translate: var(--op-tr-x, 0px) var(--op-tr-y, 0px); scale: var(--op-tr-scale, 1); } }
 /* Expand animates the rows of a grid wrapper whose only child clips. */
@@ -71,6 +72,14 @@
 .op-root [data-op-tr="out"][data-op-tr-kind="expand"] { animation-name: op-tr-expand-out; }
 @keyframes op-tr-expand-in { from { grid-template-rows: 0fr; } }
 @keyframes op-tr-expand-out { to { grid-template-rows: 0fr; } }
+/* Expand along the inline axis: the content keeps its width and is revealed from its side. */
+.op-root [data-op-tr-kind="expand-x"] { display: grid; grid-template-columns: 1fr; width: fit-content; max-width: 100%; }
+.op-root [data-op-tr-kind="expand-x"] > * { min-width: 0; overflow: hidden; display: flex; justify-content: var(--op-tr-justify, flex-start); }
+.op-root [data-op-tr-kind="expand-x"] > * > * { flex: none; }
+.op-root [data-op-tr="in"][data-op-tr-kind="expand-x"] { animation-name: op-tr-expand-x-in; }
+.op-root [data-op-tr="out"][data-op-tr-kind="expand-x"] { animation-name: op-tr-expand-x-out; }
+@keyframes op-tr-expand-x-in { from { grid-template-columns: 0fr; } }
+@keyframes op-tr-expand-x-out { to { grid-template-columns: 0fr; } }
 
 /* Reduced motion: collapse every animation except the running pending indicators. */
 @media (prefers-reduced-motion: reduce) {

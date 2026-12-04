@@ -19,6 +19,7 @@ Replaces static text with an editing popover on demand, offering save and cancel
 
 ## Behavior
 
+* The editor grows out of the value it edits and shrinks back when it closes (`grow`, `150 ms`, see [Motion](../foundations/motion.md#transitions)); the transition family is `popup-edit`.
 * Clicking the trigger opens an anchored popover dialog containing a [TextField](text-field.md).
 * The input is automatically focused upon opening.
 * Submitting the form or clicking save runs validation and triggers the async save action.

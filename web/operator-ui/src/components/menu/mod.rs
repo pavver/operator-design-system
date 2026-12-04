@@ -250,7 +250,7 @@ pub fn Menu(
 
     view! {
                 <Popover dismiss_on_scroll=true
-                    family="menu" enter=enter exit=exit
+                    family="menu" enter=enter exit=exit default_transition=crate::core::GROW_FROM_ANCHOR
                     open=open
                     anchor=popover_anchor
                     placement=placement

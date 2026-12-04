@@ -49,7 +49,7 @@ It opens from an overflow button (⋮) or as a context menu at the pointer.
 
 ## Behavior
 
-* The menu fades in and out with the [Popover](popover.md) transition (`fade`, `150 ms`); its transition family is `menu`.
+* The menu and its submenus grow out of the control or the point they open from and shrink back when they close (`grow`, `150 ms`); the transition family is `menu`.
 * Scrolling the page or another container outside the menu closes it; scrolling inside it does not.
 * Opening moves focus to the first enabled item.
 * Arrow keys move between enabled items and wrap.
@@ -66,7 +66,7 @@ It opens from an overflow button (⋮) or as a context menu at the pointer.
 
 | Component | Properties |
 | :--- | :--- |
-| `Menu` | `open`, `anchor` (below an element, at a point or beside an element), `items`, `on_select(id)`, `label`, `parent_layer` (set for submenus), `enter` and `exit` (`Transition`, default fade over `150 ms`, see [Motion](../foundations/motion.md#transitions)). |
+| `Menu` | `open`, `anchor` (below an element, at a point or beside an element), `items`, `on_select(id)`, `label`, `parent_layer` (set for submenus), `enter` and `exit` (`Transition`, default grow over `150 ms`, see [Motion](../foundations/motion.md#transitions)). |
 | `MenuItem` | `new(id, label)`, `icon`, `shortcut`, `danger`, `disabled`, `separated`, `submenu(items)`. |
 | `MenuButton` | `items`, `on_select(id)`, `icon` (`more_vert`), `label` (`"More actions"`), `size` (`8 DU`). |
 | `ContextMenu` | `items`, `on_select(id)`, `children`: the area that opens the menu. |

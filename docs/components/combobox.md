@@ -18,6 +18,7 @@ It is a [DropdownMenu](dropdown-menu.md) that can be searched by typing.
 
 ## Behavior
 
+* The option list grows out of the field or the point it opens at and shrinks back when it closes (`grow`, `150 ms`, see [Motion](../foundations/motion.md#transitions)); the transition family is `combobox`.
 * Scrolling the page or another container outside the list closes it; scrolling inside it, or inside its own field, does not.
 * Focus, a click on the field, or Arrow Down opens the list with all options, whatever text is in the field.
 * A press on the `prepend` content (such as a flag) or on the arrow focuses the text and opens the list, or closes it when it is open; buttons and links the caller places there keep their own presses.

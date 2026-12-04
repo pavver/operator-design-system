@@ -12,10 +12,15 @@
   background-color: var(--op-tab-panels-background, transparent);
   color: var(--op-tab-panels-text, var(--op-text-primary));
   padding: var(--op-tab-panels-padding, 0);
+  /* A leaving panel plays its exit in the same cell as the entering one. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   --op-tr-distance: calc(var(--op-du) * 1);
 }
 
 .op-tab-panel {
+  grid-area: 1 / 1;
+  min-width: 0;
   width: 100%;
   outline: none;
 }

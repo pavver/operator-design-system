@@ -49,7 +49,7 @@
 
 ## Поведінка
 
-* Меню плавно з'являється й зникає з переходом [Popover](popover.md) (`fade`, `150 ms`); його родина переходів — `menu`.
+* Меню та підменю виростають з елемента керування чи точки, з якої відкриваються, і стискаються назад під час закриття (`grow`, `150 ms`); родина переходів — `menu`.
 * Прокручування сторінки чи іншого контейнера поза меню закриває його; прокручування всередині меню — ні.
 * Відкриття переносить фокус до першого ввімкненого елемента.
 * Клавіші зі стрілками циклічно переміщують фокус між увімкненими елементами.
@@ -66,7 +66,7 @@
 
 | Компонент | Властивості |
 | :--- | :--- |
-| `Menu` | `open`, `anchor` (під елементом, у точці або поруч з елементом), `items`, `on_select(id)`, `label`, `parent_layer` (для підменю), `enter` і `exit` (`Transition`, типово fade за `150 ms`, див. [Рух](../foundations/motion.md#переходи)). |
+| `Menu` | `open`, `anchor` (під елементом, у точці або поруч з елементом), `items`, `on_select(id)`, `label`, `parent_layer` (для підменю), `enter` і `exit` (`Transition`, типово grow за `150 ms`, див. [Рух](../foundations/motion.md#переходи)). |
 | `MenuItem` | `new(id, label)`, `icon`, `shortcut`, `danger`, `disabled`, `separated`, `submenu(items)`. |
 | `MenuButton` | `items`, `on_select(id)`, `icon` (`more_vert`), `label` (`"More actions"`), `size` (`8 DU`). |
 | `ContextMenu` | `items`, `on_select(id)`, `children`: область, що відкриває меню. |

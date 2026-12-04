@@ -204,6 +204,23 @@ fn side_from_anchor(anchor: PopoverAnchor, layer: FloatPos, w: f64, h: f64) -> T
     }
 }
 
+/// `--op-tr-origin` at the anchor point nearest to the layer, so a scaling layer grows out of
+/// the control it opens from.
+fn origin_from_anchor(anchor: PopoverAnchor, layer: FloatPos, w: f64, h: f64) -> String {
+    let (cx, cy) = match anchor {
+        PopoverAnchor::Rect {
+            left,
+            top,
+            width,
+            height,
+        } => (left + width / 2.0, top + height / 2.0),
+        PopoverAnchor::Point { x, y } => (x, y),
+    };
+    let x = (cx - layer.left).clamp(0.0, w);
+    let y = (cy - layer.top).clamp(0.0, h);
+    format!("--op-tr-origin:{x:.1}px {y:.1}px;")
+}
+
 fn compute_popover_style(
     position: Option<FloatPos>,
     width: Option<f64>,
@@ -488,6 +505,10 @@ pub fn Popover(
     /// Component family for application transition overrides.
     #[prop(default = "popover")]
     family: &'static str,
+    /// Default transition of the component that builds on this layer, used when neither
+    /// `enter` nor an application override is set; a fade over `fade` (`150 ms`) when absent.
+    #[prop(optional)]
+    default_transition: Option<Transition>,
     children: ChildrenFn,
 ) -> impl IntoView {
     let legacy_label = label;
@@ -505,6 +526,8 @@ pub fn Popover(
     let width = RwSignal::new(None::<f64>);
     let limit = RwSignal::new(FloatLimit::default());
     let enter_side = RwSignal::new(TransitionSide::Top);
+    let origin = RwSignal::new(String::new());
+    let default_transition = default_transition.unwrap_or(Transition::fade(motion::FADE_MS));
     let previous_focus = StoredValue::new(None::<SendWrapper<web_sys::HtmlElement>>);
     let host = use_context::<OverlayHost>();
     let presence = use_presence(
@@ -513,8 +536,8 @@ pub fn Popover(
             family,
             enter: Signal::derive(move || enter.get()),
             exit: Signal::derive(move || exit.get()),
-            default_enter: Transition::fade(motion::FADE_MS),
-            default_exit: Transition::fade(motion::FADE_MS),
+            default_enter: default_transition,
+            default_exit: default_transition,
         },
     );
     let tr_attr = presence.attr();
@@ -544,6 +567,7 @@ pub fn Popover(
             / operator_ui_tokens::DU_POINTS;
         let (placed, limits) = place_limited(a, placement, w, h, gap);
         enter_side.set(side_from_anchor(a, placed, w, h));
+        origin.set(origin_from_anchor(a, placed, w, h));
         limit.set(limits);
         pos.set(Some(placed));
         // The layer becomes visible on the next render; focusing a hidden element fails.
@@ -643,7 +667,7 @@ pub fn Popover(
             .get()
             .resolve_side(enter_side.get())
             .css_vars();
-        compute_popover_style(p, width.get(), limit.get(), custom_style()) + &vars
+        compute_popover_style(p, width.get(), limit.get(), custom_style()) + &vars + &origin.get()
     });
     let role = StoredValue::new(role);
 

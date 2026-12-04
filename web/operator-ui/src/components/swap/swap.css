@@ -1,0 +1,5 @@
+/* ------------------------------------------------------------------ */
+/* Swap: the old and the new content share one grid cell.             */
+/* ------------------------------------------------------------------ */
+.op-swap { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.op-swap-item { grid-area: 1 / 1; min-width: 0; }

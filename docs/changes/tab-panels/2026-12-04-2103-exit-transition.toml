@@ -1,0 +1,11 @@
+date = "2026-12-04T21:03:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "New `exit` prop: the previous panel plays its exit in the same place while the next panel enters, so a fade gives a crossfade. The default is still none."
+check = "Switch tabs in *Crossfade*: the panels crossfade; in the first example the previous panel still hides at once."
+
+[uk]
+summary = "Новий проп `exit`: попередня панель відтворює зникнення на тому самому місці, поки входить наступна, тож прозорість дає перехресне згасання. Типово, як і раніше, його немає."
+check = "Перемикайте вкладки в *Crossfade*: панелі перетікають одна в одну; у першому прикладі попередня панель, як і раніше, ховається одразу."

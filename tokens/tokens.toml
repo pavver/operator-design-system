@@ -116,6 +116,7 @@ segment_slide = 150
 dialog_enter = 150
 fade = 150
 panel_switch = 150
+stagger = 30
 tooltip_hide_delay = 800
 alarm_flash_half = 250
 tooltip_show_delay = 500

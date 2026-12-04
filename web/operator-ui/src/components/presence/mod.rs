@@ -1,8 +1,6 @@
 //! Enter and exit transitions around any content: Presence.
 
-use crate::core::{
-    PresenceOptions, Transition, TransitionKind, TransitionSide, root_class, use_presence,
-};
+use crate::core::{PresenceOptions, Transition, TransitionSide, root_class, use_presence};
 use leptos::prelude::*;
 use operator_ui_tokens::motion;
 
@@ -59,7 +57,7 @@ pub fn Presence(
                 class=root_class("op-presence", class)
                 data-op-tr=move || attr.get()
                 data-op-tr-kind=move || {
-                    (presence.transition.get().kind == TransitionKind::Expand).then_some("expand")
+                    presence.transition.get().resolve_side(TransitionSide::Bottom).kind_attr()
                 }
                 style=full_style
             >

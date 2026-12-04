@@ -153,6 +153,8 @@ pub mod split_pane;
 pub mod status_badge;
 #[cfg(feature = "stepper")]
 pub mod stepper;
+#[cfg(feature = "swap")]
+pub mod swap;
 #[cfg(feature = "swipe-item")]
 pub mod swipe_item;
 #[cfg(feature = "switch")]

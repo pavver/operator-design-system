@@ -24,7 +24,10 @@ pub enum TransitionKind {
     FadeSlide,
     /// A full move from a side, without opacity.
     Slide,
-    /// Height from zero; only [`Presence`](crate::components::presence::Presence) and
+    /// Opacity and a scale from 90% out of the anchor (or the side it comes from); for layers
+    /// that open from a control, such as menus and pickers.
+    Grow,
+    /// Height from zero, or width from zero for the `Start` and `End` sides; only [`Presence`](crate::components::presence::Presence) and
     /// [`Collapsible`](crate::components::accordion::Collapsible) support it, other components
     /// play it as [`TransitionKind::Fade`].
     Expand,
@@ -39,6 +42,7 @@ impl TransitionKind {
             Self::FadeScale => "fade-scale",
             Self::FadeSlide => "fade-slide",
             Self::Slide => "slide",
+            Self::Grow => "grow",
             Self::Expand => "expand",
         }
     }
@@ -64,6 +68,8 @@ pub struct Transition {
     pub side: TransitionSide,
     /// Duration in milliseconds; use a value from [`operator_ui_tokens::motion`].
     pub duration_ms: u32,
+    /// Wait before the transition starts, in milliseconds; staggers items of a group.
+    pub delay_ms: u32,
 }
 
 impl Default for Transition {
@@ -81,6 +87,7 @@ impl Transition {
             kind,
             side,
             duration_ms,
+            delay_ms: 0,
         }
     }
 
@@ -100,18 +107,40 @@ impl Transition {
         Self::new(TransitionKind::Slide, side, duration_ms)
     }
 
+    pub const fn grow(duration_ms: u32) -> Self {
+        Self::new(TransitionKind::Grow, TransitionSide::Auto, duration_ms)
+    }
+
     pub const fn expand(duration_ms: u32) -> Self {
         Self::new(TransitionKind::Expand, TransitionSide::Auto, duration_ms)
     }
 
     /// The same transition from another side.
     pub const fn with_side(self, side: TransitionSide) -> Self {
-        Self::new(self.kind, side, self.duration_ms)
+        Self { side, ..self }
     }
 
     /// The same transition with another duration.
     pub const fn with_duration(self, duration_ms: u32) -> Self {
-        Self::new(self.kind, self.side, duration_ms)
+        Self {
+            duration_ms,
+            ..self
+        }
+    }
+
+    /// The same transition starting after `delay_ms`.
+    pub const fn with_delay(self, delay_ms: u32) -> Self {
+        Self { delay_ms, ..self }
+    }
+
+    /// The transition of item `index` in a group whose items start `motion::STAGGER_MS` apart.
+    pub const fn staggered(self, index: usize) -> Self {
+        self.with_delay(index as u32 * motion::STAGGER_MS)
+    }
+
+    /// Time from the start until the transition ends.
+    pub const fn total_ms(self) -> u32 {
+        self.duration_ms + self.delay_ms
     }
 
     /// True when nothing is played.
@@ -119,14 +148,15 @@ impl Transition {
         self.kind == TransitionKind::None || self.duration_ms == 0
     }
 
-    /// The transition for reduced motion: movement is removed, a fade stays.
+    /// The transition for reduced motion: movement and delays are removed, a fade stays.
     pub fn reduced(self) -> Self {
         match self.kind {
-            TransitionKind::FadeScale | TransitionKind::FadeSlide | TransitionKind::Slide => {
-                Self::fade(self.duration_ms)
-            }
+            TransitionKind::FadeScale
+            | TransitionKind::FadeSlide
+            | TransitionKind::Slide
+            | TransitionKind::Grow => Self::fade(self.duration_ms),
             TransitionKind::Expand => Self::NONE,
-            TransitionKind::None | TransitionKind::Fade => self,
+            TransitionKind::None | TransitionKind::Fade => self.with_delay(0),
         }
     }
 
@@ -145,6 +175,7 @@ impl Transition {
             TransitionKind::None | TransitionKind::Expand => ("1", "1", None),
             TransitionKind::Fade => ("0", "1", None),
             TransitionKind::FadeScale => ("0", "0.95", None),
+            TransitionKind::Grow => ("0", "0.9", None),
             TransitionKind::FadeSlide => (
                 "0",
                 "1",
@@ -161,12 +192,40 @@ impl Transition {
             (Some(d), TransitionSide::Start) => (format!("calc({d} * -1)"), "0px".to_string()),
             (Some(d), TransitionSide::End) => (d.to_string(), "0px".to_string()),
         };
+        // Grow scales out of the side it comes from; a layer replaces it with its anchor point.
+        let origin = match self.side {
+            TransitionSide::Auto => "center",
+            TransitionSide::Top => "top",
+            TransitionSide::Bottom => "bottom",
+            TransitionSide::Start => "left",
+            TransitionSide::End => "right",
+        };
+        let justify = if self.side == TransitionSide::End {
+            "flex-end"
+        } else {
+            "flex-start"
+        };
         format!(
-            "--op-tr-duration:{}ms;--op-tr-opacity:{opacity};--op-tr-scale:{scale};--op-tr-x:{x};--op-tr-y:{y};",
-            self.duration_ms
+            "--op-tr-duration:{}ms;--op-tr-delay:{}ms;--op-tr-opacity:{opacity};--op-tr-scale:{scale};--op-tr-x:{x};--op-tr-y:{y};--op-tr-origin:{origin};--op-tr-justify:{justify};",
+            self.duration_ms, self.delay_ms
         )
     }
+
+    /// Value of the `data-op-tr-kind` attribute for wrappers that support `expand`: `expand`
+    /// for height, `expand-x` for width (`Start` and `End` sides).
+    pub fn kind_attr(self) -> Option<&'static str> {
+        match (self.kind, self.side) {
+            (TransitionKind::Expand, TransitionSide::Start | TransitionSide::End) => {
+                Some("expand-x")
+            }
+            (TransitionKind::Expand, _) => Some("expand"),
+            _ => None,
+        }
+    }
 }
+
+/// Default of layers that open from a control, such as menus and pickers: `grow` over `fade`.
+pub const GROW_FROM_ANCHOR: Transition = Transition::grow(motion::FADE_MS);
 
 /// How much motion the application plays.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
@@ -273,7 +332,8 @@ pub fn resolve_transition(
     instance: Option<Transition>,
     default: Transition,
 ) -> Transition {
-    let settings = use_context::<MotionContext>().map(|c| c.0.get_untracked());
+    // A component closing while its page is torn down may outlive the settings it was given.
+    let settings = use_context::<MotionContext>().and_then(|c| c.0.try_get_untracked());
     let settings = settings.unwrap_or_default();
     resolve_with(
         &settings,
@@ -415,7 +475,7 @@ pub fn use_presence(open: Signal<bool>, options: PresenceOptions) -> PresenceSta
                         let _ = mounted.try_set(false);
                     }
                 },
-                Duration::from_millis(u64::from(t.duration_ms)),
+                Duration::from_millis(u64::from(t.total_ms())),
             );
         }
     });
@@ -430,6 +490,22 @@ pub fn use_presence(open: Signal<bool>, options: PresenceOptions) -> PresenceSta
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn stagger_and_reduced_grow() {
+        let t = Transition::grow(150).staggered(3);
+        assert_eq!(t.delay_ms, 3 * motion::STAGGER_MS);
+        assert_eq!(t.total_ms(), 150 + 3 * motion::STAGGER_MS);
+        assert_eq!(t.reduced(), Transition::fade(150));
+        assert_eq!(
+            Transition::expand(200)
+                .with_side(TransitionSide::End)
+                .kind_attr(),
+            Some("expand-x")
+        );
+        assert_eq!(Transition::expand(200).kind_attr(), Some("expand"));
+        assert_eq!(Transition::fade(150).kind_attr(), None);
+    }
 
     fn settings(mode: MotionMode) -> MotionSettings {
         MotionSettings {
