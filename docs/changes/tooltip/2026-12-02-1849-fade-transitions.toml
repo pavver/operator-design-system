@@ -1,0 +1,11 @@
+date = "2026-12-02T18:49:00Z"
+status = "approved"
+kind = "feature"
+
+[en]
+summary = "The tooltip fades in and out with the Popover transition; new `enter` and `exit` props, family `tooltip`."
+check = "Hover an icon button and move away: the tooltip fades in after the delay and fades out."
+
+[uk]
+summary = "Підказка плавно з'являється й зникає з переходом Popover; нові пропи `enter` і `exit`, родина `tooltip`."
+check = "Наведіть на кнопку з іконкою й відведіть курсор: підказка плавно з'являється після затримки й плавно зникає."

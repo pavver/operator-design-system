@@ -22,7 +22,7 @@ The dialog is a dynamic container and follows the clamp model from [units.md](..
 
 ## Behavior
 
-* Enter: scrim fades in and the dialog scales from 95% over `dialog_enter` (`150 ms`).
+* Enter: the scrim fades in and the dialog fades in with a scale from 95% over `dialog_enter` (`150 ms`); exit reverses it. The transitions are configurable, see [Motion](../foundations/motion.md#transitions); the scrim always fades over the dialog duration. The family is `dialog`.
 * Opening moves focus into the dialog.
 * While the dialog is open, the page behind it does not scroll.
 * When `dismissible`, Escape, a scrim click, and the close button close it.
@@ -51,6 +51,8 @@ The dialog is a dynamic container and follows the clamp model from [units.md](..
 | `destructive` | bool | `false` | Dangerous confirm button. |
 | `alert` | bool | `false` | `alertdialog` role. |
 | `children` | view | required | Body. |
+| `enter` | `Transition` | fade-scale, `150 ms` | Enter transition, see [Motion](../foundations/motion.md#transitions). |
+| `exit` | `Transition` | mirrors `enter` | Exit transition. |
 
 The customization properties are optional and accept reactive values where indicated.
 

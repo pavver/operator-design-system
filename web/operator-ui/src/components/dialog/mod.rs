@@ -4,12 +4,13 @@ use crate::components::action_button::ActionButton;
 use crate::components::icon_button::IconButton;
 use crate::components::scrollbar::ScrollView;
 use crate::core::{
-    ActionResult, AsyncAction, ControlState, Metric, PendingRun, Slot, root_class, root_style,
-    sleep_ms, ui_icon, ui_text, use_state_visual,
+    ActionResult, AsyncAction, ControlState, Metric, PendingRun, PresenceOptions, Slot, Transition,
+    TransitionKind, root_class, root_style, sleep_ms, ui_icon, ui_text, use_presence,
+    use_state_visual,
 };
 use leptos::prelude::*;
 use leptos::task::spawn_local;
-use operator_ui_tokens::{Icon as IconData, icons};
+use operator_ui_tokens::{Icon as IconData, icons, motion};
 
 pub(crate) const CSS: &str = include_str!("dialog.css");
 
@@ -66,6 +67,14 @@ pub fn Dialog(
     #[prop(optional, into)] footer: Slot,
     #[prop(optional, into)] close_label: MaybeProp<String>,
     #[prop(optional)] close_icon: Option<IconData>,
+    /// Enter transition of the panel; the default is a fade with a scale from 95% over
+    /// `dialog_enter` (`150 ms`). The scrim fades over the same duration.
+    #[prop(optional, into)]
+    enter: MaybeProp<Transition>,
+    /// Exit transition of the panel; the default mirrors the enter. After a successful confirm
+    /// the dialog closes without an exit.
+    #[prop(optional, into)]
+    exit: MaybeProp<Transition>,
     children: ChildrenFn,
 ) -> impl IntoView {
     let confirm_text = ui_text(confirm_text, "dialog.confirm", "OK");
@@ -105,6 +114,35 @@ pub fn Dialog(
     });
     let visual = use_state_visual(border);
     let has_confirm = on_confirm.is_some();
+    // A successful confirm closes the dialog at once, without the exit transition.
+    let close_now = RwSignal::new(false);
+    let presence = use_presence(
+        open.into(),
+        PresenceOptions {
+            family: "dialog",
+            enter: Signal::derive(move || enter.get()),
+            exit: Signal::derive(move || {
+                if close_now.get() {
+                    Some(Transition::NONE)
+                } else {
+                    exit.get()
+                }
+            }),
+            default_enter: Transition::fade_scale(motion::DIALOG_ENTER_MS),
+            default_exit: Transition::fade_scale(motion::DIALOG_ENTER_MS),
+        },
+    );
+    let tr_attr = presence.attr();
+    let panel_vars = move || presence.transition.get().css_vars();
+    let scrim_vars = move || {
+        let t = presence.transition.get();
+        let scrim = if t.kind == TransitionKind::None {
+            t
+        } else {
+            Transition::fade(t.duration_ms)
+        };
+        scrim.css_vars()
+    };
 
     let dismiss = move || {
         if dismissible.get_untracked() && !confirming.get_untracked() {
@@ -114,6 +152,7 @@ pub fn Dialog(
     crate::core::use_page_scroll_lock(open);
     Effect::new(move |_| {
         if open.get() {
+            close_now.set(false);
             confirming.set(false);
             running.set(false);
             result.set(ControlState::Idle);
@@ -146,6 +185,7 @@ pub fn Dialog(
                     spawn_local(async move {
                         sleep_ms(RESULT_MS).await;
                         if success {
+                            close_now.set(true);
                             open.set(false);
                         } else {
                             result.set(ControlState::Idle);
@@ -170,10 +210,11 @@ pub fn Dialog(
     };
 
     view! {
-        <Show when=move || open.get()>
+        <Show when=move || presence.mounted.get()>
             <div
                 class=root_class("op-dialog-scrim", class)
-                style=move || root_style.get()
+                style=move || format!("{}{}", scrim_vars(), root_style.get().unwrap_or_default())
+                data-op-tr=move || tr_attr.get()
                 on:click=move |_| dismiss()
                 on:keydown=move |ev| {
                     if ev.key() == "Escape" {
@@ -191,6 +232,8 @@ pub fn Dialog(
                     data-state=move || visual.state.get()
                     data-result=move || visual.result.get()
                     data-fading=move || visual.fading.get().then_some("")
+                    data-op-tr=move || tr_attr.get()
+                    style=panel_vars
                     on:click=|ev| ev.stop_propagation()
                 >
                     <div class="op-dialog-head">

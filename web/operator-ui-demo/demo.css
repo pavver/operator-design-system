@@ -270,3 +270,5 @@ body { background: #181818; }
   .docs-brand { min-width: 0; }
   .docs-brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
+
+.demo-presence-stage { min-height: calc(var(--op-du) * 24); overflow: hidden; }

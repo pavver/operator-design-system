@@ -17,6 +17,8 @@ fn stylesheet() -> &'static str {
         let parts = [
             TOKENS_CSS,
             BASE_CSS,
+            #[cfg(feature = "presence")]
+            crate::components::presence::CSS,
             #[cfg(feature = "primitives")]
             crate::components::primitives::CSS,
             STATE_CSS,

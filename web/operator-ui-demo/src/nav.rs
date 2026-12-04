@@ -96,6 +96,7 @@ pub const NAV: &[(&str, &[&str])] = &[
             "components/confirm-dialog",
             "components/sheet",
             "components/popover",
+            "components/presence",
             "components/popup-edit",
             "components/hover-card",
         ],

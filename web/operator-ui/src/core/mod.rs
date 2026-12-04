@@ -14,6 +14,7 @@ mod state;
 #[cfg(any(feature = "code-block", feature = "console-terminal"))]
 pub(crate) mod styled_text;
 pub mod theme;
+pub mod transition;
 mod units;
 mod visual;
 
@@ -34,5 +35,6 @@ pub(crate) use scroll_lock::use_page_scroll_lock;
 pub(crate) use state::field_state;
 pub use state::{ControlState, Press, link_state};
 pub use theme::{OperatorTheme, Theme, ThemeRoot};
+pub use transition::*;
 pub use units::{du, tu};
 pub use visual::*;

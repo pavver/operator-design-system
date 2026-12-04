@@ -35,11 +35,8 @@
   --raised-c: var(--op-toast-shadow, color-mix(in srgb, var(--op-shadow) 45%, transparent));
   color: var(--op-toast-text, var(--op-text-primary));
   pointer-events: auto;
-  animation: op-toast-in var(--op-motion-dialog-enter) var(--op-ease-standard);
-  transition: opacity var(--op-motion-dialog-enter) var(--op-ease-standard), transform var(--op-motion-dialog-enter) var(--op-ease-standard);
+  --op-tr-distance: calc(var(--op-toast-shift, calc(var(--op-du) * 2)) * var(--toast-direction, 1));
 }
-.op-toast[data-leaving] { opacity: 0; transform: translateY(calc(var(--op-toast-shift, calc(var(--op-du) * 2)) * var(--toast-direction, 1))); }
-@keyframes op-toast-in { from { opacity: 0; transform: translateY(calc(var(--op-toast-shift, calc(var(--op-du) * 2)) * var(--toast-direction, 1))); } }
 .op-toast-icon { display: inline-flex; color: var(--op-toast-tone, var(--tone)); flex: none; }
 .op-toast-icon { grid-area: icon; margin-right: var(--op-toast-gap, var(--op-dim-gutter)); }
 .op-toast-text { grid-area: text; min-width: 0; overflow-wrap: anywhere; padding: var(--op-toast-padding-y, var(--op-dim-pad-tight)) 0; }

@@ -1,0 +1,11 @@
+date = "2026-12-02T18:49:00Z"
+status = "approved"
+kind = "feature"
+
+[en]
+summary = "The layer fades in and out over `fade` (`150 ms`) instead of appearing at once, and stays mounted while its exit plays. New `enter`, `exit` and `family` props follow the transition subsystem of [Motion](../foundations/motion.md#transitions); `Auto` moves away from the anchor. Every layer built on Popover inherits the transitions."
+check = "Open and close the layers on the Popover, ActionStack, DropdownMenu and Combobox pages: each one fades in and out; pressing outside during the exit does not reopen it."
+
+[uk]
+summary = "Шар плавно з'являється й зникає за `fade` (`150 ms`) замість миттєвої появи й лишається змонтованим, поки грає зникнення. Нові пропи `enter`, `exit` і `family` працюють за підсистемою переходів з [Рух](../foundations/motion.md#переходи); `Auto` рухає шар від якоря. Усі шари на основі Popover успадковують переходи."
+check = "Відкрийте й закрийте шари на сторінках Popover, ActionStack, DropdownMenu і Combobox: кожен плавно з'являється й зникає; натискання поза шаром під час зникнення не відкриває його знову."

@@ -51,6 +51,12 @@ pub fn Tooltip(
     #[prop(optional, into)] max_width: MaybeProp<f32>,
     #[prop(optional, into)] class: MaybeProp<String>,
     #[prop(optional, into)] style: MaybeProp<String>,
+    /// Enter transition; the default is the Popover fade.
+    #[prop(optional, into)]
+    enter: MaybeProp<crate::core::Transition>,
+    /// Exit transition; the default mirrors the enter.
+    #[prop(optional, into)]
+    exit: MaybeProp<crate::core::Transition>,
     #[prop(optional, into)] content: Slot,
     children: Children,
 ) -> impl IntoView {
@@ -188,6 +194,7 @@ pub fn Tooltip(
         >
             {children()}
             <Popover dismiss_on_scroll=true
+                family="tooltip" enter=enter exit=exit
                 open=open
                 anchor=anchor
                 placement=Placement::Above

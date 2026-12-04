@@ -122,6 +122,12 @@ pub fn Menu(
     #[prop(optional, into)] header: Slot,
     #[prop(optional, into)] footer: Slot,
     #[prop(optional_no_strip, into)] submenu_icon: Option<IconData>,
+    /// Enter transition; the default is the Popover fade.
+    #[prop(optional, into)]
+    enter: MaybeProp<crate::core::Transition>,
+    /// Exit transition; the default mirrors the enter.
+    #[prop(optional, into)]
+    exit: MaybeProp<crate::core::Transition>,
     /// Layer of the menu this one is a submenu of.
     #[prop(optional)]
     parent_layer: Option<u64>,
@@ -244,6 +250,7 @@ pub fn Menu(
 
     view! {
                 <Popover dismiss_on_scroll=true
+                    family="menu" enter=enter exit=exit
                     open=open
                     anchor=popover_anchor
                     placement=placement

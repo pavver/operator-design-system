@@ -1,8 +1,11 @@
 use crate::components::icon_button::IconButton;
 use crate::components::scrollbar::ScrollView;
-use crate::core::{Metric, Slot, root_class, root_style, ui_icon, ui_text};
+use crate::core::{
+    Metric, PresenceOptions, Slot, Transition, TransitionKind, TransitionSide, root_class,
+    root_style, ui_icon, ui_text, use_presence,
+};
 use leptos::prelude::*;
-use operator_ui_tokens::{Icon as IconData, icons};
+use operator_ui_tokens::{Icon as IconData, icons, motion};
 
 pub(crate) const CSS: &str = include_str!("sheet.css");
 
@@ -45,6 +48,13 @@ pub fn Sheet(
     #[prop(optional, into)] aria_label: MaybeProp<String>,
     #[prop(optional, into)] close_label: MaybeProp<String>,
     #[prop(optional)] close_icon: Option<IconData>,
+    /// Enter transition of the panel; the default slides it in from its edge over
+    /// `sheet_slide` (`200 ms`). The scrim fades over the same duration.
+    #[prop(optional, into)]
+    enter: MaybeProp<Transition>,
+    /// Exit transition of the panel; the default mirrors the enter.
+    #[prop(optional, into)]
+    exit: MaybeProp<Transition>,
     children: ChildrenFn,
 ) -> impl IntoView {
     let close_label = ui_text(close_label, "sheet.close", "Close");
@@ -84,6 +94,32 @@ pub fn Sheet(
         SheetSide::Right => "right",
         SheetSide::Bottom => "bottom",
     };
+    let edge = match side {
+        SheetSide::Left => TransitionSide::Start,
+        SheetSide::Right => TransitionSide::End,
+        SheetSide::Bottom => TransitionSide::Bottom,
+    };
+    let presence = use_presence(
+        open.into(),
+        PresenceOptions {
+            family: "sheet",
+            enter: Signal::derive(move || enter.get()),
+            exit: Signal::derive(move || exit.get()),
+            default_enter: Transition::slide(TransitionSide::Auto, motion::SHEET_SLIDE_MS),
+            default_exit: Transition::slide(TransitionSide::Auto, motion::SHEET_SLIDE_MS),
+        },
+    );
+    let tr_attr = presence.attr();
+    let panel_vars = move || presence.transition.get().resolve_side(edge).css_vars();
+    let scrim_vars = move || {
+        let t = presence.transition.get();
+        let scrim = if t.kind == TransitionKind::None {
+            t
+        } else {
+            Transition::fade(t.duration_ms)
+        };
+        scrim.css_vars()
+    };
     crate::core::use_page_scroll_lock(open);
     Effect::new(move |_| {
         if open.get() {
@@ -96,10 +132,11 @@ pub fn Sheet(
     });
     let title_view = title.clone();
     view! {
-        <Show when=move || open.get()>
+        <Show when=move || presence.mounted.get()>
             <div
                 class=root_class("op-sheet-scrim", class)
-                style=move || root_style.get()
+                style=move || format!("{}{}", scrim_vars(), root_style.get().unwrap_or_default())
+                data-op-tr=move || tr_attr.get()
                 on:click=move |_| open.set(false)
                 on:keydown=move |ev| {
                     if ev.key() == "Escape" {
@@ -115,6 +152,8 @@ pub fn Sheet(
                     aria-label=move || label.get()
                     tabindex="-1"
                     data-side=side_name
+                    data-op-tr=move || tr_attr.get()
+                    style=panel_vars
                     on:click=|ev| ev.stop_propagation()
                 >
                     {(side == SheetSide::Bottom).then(|| view! { <span class="op-sheet-handle" aria-hidden="true"></span> })}

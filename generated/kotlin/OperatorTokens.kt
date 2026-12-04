@@ -70,6 +70,8 @@ object OperatorMotion {
     const val PendingIndicatorFade: Int = 200
     const val SegmentSlide: Int = 150
     const val DialogEnter: Int = 150
+    const val Fade: Int = 150
+    const val PanelSwitch: Int = 150
     const val TooltipHideDelay: Int = 800
     const val AlarmFlashHalf: Int = 250
     const val TooltipShowDelay: Int = 500

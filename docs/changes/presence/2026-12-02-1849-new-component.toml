@@ -1,0 +1,11 @@
+date = "2026-12-02T18:49:00Z"
+status = "approved"
+kind = "new"
+
+[en]
+summary = "New component: a wrapper that gives any content an enter and an exit transition from [Motion](../foundations/motion.md#transitions) and keeps it mounted while the exit plays."
+check = "Open the Presence page: try every preset and side in *Presets*, toggle the chips in *Around any component*, and switch Full, Reduced and Off in *Motion settings*."
+
+[uk]
+summary = "Новий компонент: обгортка, що додає будь-якому вмісту перехід появи та зникнення з [Рух](../foundations/motion.md#переходи) і тримає його змонтованим, поки грає зникнення."
+check = "Відкрийте сторінку Presence: спробуйте кожен пресет і бік у *Presets*, перемикайте чипи в *Around any component* і перемикайте Full, Reduced та Off у *Motion settings*."

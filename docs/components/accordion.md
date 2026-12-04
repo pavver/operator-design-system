@@ -17,7 +17,7 @@ A standalone section is a Collapsible; an Accordion keeps only one section open.
 ## Behavior
 
 * A click on the header toggles the section.
-* The content height animates over `expand` (`200 ms`) with the standard curve; the chevron rotates with it.
+* The content height animates over `expand` (`200 ms`) with the standard curve; the chevron rotates with it. `Collapsible` takes `enter` (opening) and `exit` (closing), see [Motion](../foundations/motion.md#transitions); it plays only `expand` and `none`, other kinds use their duration with `expand`. The family is `collapsible`.
 * Closed content stays mounted but is inert: it is not focusable and is hidden from assistive technology.
 * In an Accordion, opening a section closes the open one.
 
@@ -26,7 +26,7 @@ A standalone section is a Collapsible; an Accordion keeps only one section open.
 | Component | Properties |
 | :--- | :--- |
 | `Accordion` | `children`: sections. |
-| `Collapsible` | `title`, `subtitle`, `open` (external signal), `initially_open`, `trailing`, `children`. |
+| `Collapsible` | `title`, `subtitle`, `open` (external signal), `initially_open`, `trailing`, `enter` and `exit` (`Transition`, default `expand` over `200 ms`, see [Motion](../foundations/motion.md#transitions)), `children`. |
 
 ### Customization API
 

@@ -45,7 +45,7 @@ It is the place for the error text that a control cannot show in its own border.
 * The toast counts the wrapped lines of its text and switches to the tall layout at 4 lines or more.
 * It switches back only at 2 lines or fewer, because the tall layout gives the text more width.
 * The count follows width changes and text scaling.
-* Enter: fade in and move `2 DU` away from the nearest edge over `150 ms`; exit reverses it.
+* Enter: fade in and move `2 DU` (`shift`) away from the nearest edge over `dialog_enter` (`150 ms`); exit reverses it. `ToastHost` and `Toast` take `enter` and `exit`, see [Motion](../foundations/motion.md#transitions); without an exit a dismissed toast is removed at once. The family is `toast`.
 * The position is set on the host and can change at runtime; toasts already on screen move with the stack.
 * Toasts are created through a toaster handle provided by a host at the root of the application.
 * `report(result, what)` shows an error toast for a failed result and does nothing on success.
@@ -62,6 +62,7 @@ It is the place for the error text that a control cannot show in its own border.
 | `message(tone, text)` | Shorthand without an action. |
 | `report(result, what)` | Error toast "`what` failed: reason" for a failed result. |
 | `dismiss(id)` | Closes a toast. |
+| `enter`, `exit` | Optional `Transition` props of `ToastHost` and `Toast`; default fade-slide over `150 ms`, see [Motion](../foundations/motion.md#transitions). |
 
 The customization properties are optional and accept reactive values where indicated.
 

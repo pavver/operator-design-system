@@ -2,7 +2,8 @@
 
 use crate::components::primitives::Icon;
 use crate::core::{
-    ActionResult, Metric, Slot, root_class, root_style, spawn_ripple, ui_icon, ui_text,
+    ActionResult, Metric, Slot, Transition, TransitionPhase, TransitionSide, resolve_transition,
+    root_class, root_style, spawn_ripple, ui_icon, ui_text,
 };
 use leptos::context::Provider;
 use leptos::prelude::*;
@@ -28,7 +29,14 @@ pub struct Toaster {
     position: RwSignal<ToastPosition>,
     failed: Signal<String>,
     failed_reason: Signal<String>,
+    /// Resolved transitions of the toasts in this host.
+    enter: Transition,
+    exit: Transition,
 }
+
+/// Default enter and exit of a toast: a fade with a move from the stack edge.
+pub(crate) const TOAST_TRANSITION: Transition =
+    Transition::fade_slide(TransitionSide::Auto, motion::DIALOG_ENTER_MS);
 
 impl Toaster {
     /// Moves the toast stack; toasts already on screen move with it.
@@ -104,12 +112,16 @@ impl Toaster {
         let Some(Some(leaving)) = found else {
             return;
         };
+        if self.exit.is_none() {
+            let _ = items.try_update(|v| v.retain(|e| e.id != id));
+            return;
+        }
         let _ = leaving.try_set(true);
         set_timeout(
             move || {
                 let _ = items.try_update(|v| v.retain(|e| e.id != id));
             },
-            Duration::from_millis(u64::from(motion::DIALOG_ENTER_MS)),
+            Duration::from_millis(u64::from(self.exit.duration_ms)),
         );
     }
 }
@@ -156,6 +168,13 @@ pub fn ToastHost(
     #[prop(optional, into)] dismiss_label: MaybeProp<String>,
     #[prop(optional_no_strip, into)] icon: Option<IconData>,
     #[prop(optional_no_strip, into)] dismiss_icon: Option<IconData>,
+    /// Enter transition of every toast; the default is a fade with a `2 DU` move from the
+    /// stack edge (`shift`) over `dialog_enter` (`150 ms`).
+    #[prop(optional_no_strip, into)]
+    enter: Option<Transition>,
+    /// Exit transition of every toast; the default mirrors the enter.
+    #[prop(optional_no_strip, into)]
+    exit: Option<Transition>,
     children: Children,
 ) -> impl IntoView {
     let label = ui_text(label, "toast.notifications", "Notifications");
@@ -172,6 +191,8 @@ pub fn ToastHost(
         position: RwSignal::new(position),
         failed,
         failed_reason,
+        enter: resolve_transition("toast", TransitionPhase::Enter, enter, TOAST_TRANSITION),
+        exit: resolve_transition("toast", TransitionPhase::Exit, exit, TOAST_TRANSITION),
     };
     // `Provider` scopes the context to the children. A bare `provide_context` would also reach
     // later siblings, which then keep a handle to this host after it is disposed.
@@ -211,6 +232,7 @@ fn ToastView(
     let (header, actions, footer) = slots.get_value();
     view! {
         <Toast spec=spec leaving=leaving header=header actions=actions footer=footer
+            enter=toaster.enter exit=toaster.exit
             tone_label=tone_label dismiss_label=dismiss_label icon=icon dismiss_icon=dismiss_icon
             on_dismiss=Callback::new(move |()| toaster.dismiss(id))
             on_hover=Callback::new(move |is_hovered| {

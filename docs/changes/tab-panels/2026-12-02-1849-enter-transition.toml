@@ -1,0 +1,11 @@
+date = "2026-12-02T18:49:00Z"
+status = "approved"
+kind = "feature"
+
+[en]
+summary = "The panel enter uses the shared transitions with a new `enter` prop, family `tab-panels`; `Auto` follows the switch direction. The default stays a fade with a `1 DU` move from below over `panel_switch` (`150 ms`)."
+check = "Switch tabs: the active panel fades in from below; with `animated` off it appears at once."
+
+[uk]
+summary = "Поява панелі використовує спільні переходи з новим пропом `enter`, родина `tab-panels`; `Auto` слідує напрямку перемикання. Типово це, як і раніше, прозорість зі зсувом на `1 DU` знизу за `panel_switch` (`150 ms`)."
+check = "Перемикайте вкладки: активна панель проявляється знизу; з вимкненим `animated` вона з'являється одразу."

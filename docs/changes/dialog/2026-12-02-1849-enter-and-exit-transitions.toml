@@ -1,0 +1,11 @@
+date = "2026-12-02T18:49:00Z"
+status = "approved"
+kind = "feature"
+
+[en]
+summary = "The dialog now also plays an exit: the panel fades out with a scale to 95% and the scrim fades over the same duration. New `enter` and `exit` props, family `dialog`; a successful confirm still closes at once."
+check = "Open and close a dialog with Cancel, Escape and the scrim; confirm a dialog with the success outcome: it closes without the exit."
+
+[uk]
+summary = "Діалог тепер має й зникнення: панель зникає з масштабом до 95%, а затемнення — за ту саму тривалість. Нові пропи `enter` і `exit`, родина `dialog`; успішне підтвердження, як і раніше, закриває його одразу."
+check = "Відкрийте й закрийте діалог кнопкою Cancel, клавішею Escape та кліком на затемненні; підтвердьте діалог з успішним результатом: він закривається без зникнення."

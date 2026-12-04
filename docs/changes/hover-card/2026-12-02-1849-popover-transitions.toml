@@ -1,0 +1,11 @@
+date = "2026-12-02T18:49:00Z"
+status = "approved"
+kind = "feature"
+
+[en]
+summary = "The card uses the Popover transition instead of its own fade, so it also fades out; new `enter` and `exit` props, family `hover-card`."
+check = "Hover the anchor and leave it: the card fades in and out."
+
+[uk]
+summary = "Картка використовує перехід Popover замість власного, тож тепер і плавно зникає; нові пропи `enter` і `exit`, родина `hover-card`."
+check = "Наведіть на якір і відведіть курсор: картка плавно з'являється й зникає."

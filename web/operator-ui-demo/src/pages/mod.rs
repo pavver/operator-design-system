@@ -60,6 +60,7 @@ mod pagination;
 mod parallax;
 mod popover;
 mod popup_edit;
+mod presence;
 mod primitives;
 mod property_list;
 mod ptt_button;
@@ -134,6 +135,7 @@ pub fn examples(slug: &str) -> Option<(fn() -> AnyView, bool)> {
         "components/console-terminal" => (console_terminal::console, false),
         "components/marquee-text" => (marquee_text::marquee, false),
         "components/theme-toggle" => (theme_toggle::theme_toggle, false),
+        "components/presence" => (presence::presence, false),
         "components/primitives" => (primitives::primitives, false),
         "components/tooltip" => (tooltip::tooltip, false),
         "components/toast" => (toast::toast, true),

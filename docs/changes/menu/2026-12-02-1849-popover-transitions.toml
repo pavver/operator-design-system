@@ -1,0 +1,11 @@
+date = "2026-12-02T18:49:00Z"
+status = "approved"
+kind = "feature"
+
+[en]
+summary = "The menu uses the Popover transition instead of its own fade, so it also fades out; new `enter` and `exit` props, family `menu`."
+check = "Open a menu and a submenu, then close them: both fade in and out once, without a double fade."
+
+[uk]
+summary = "Меню використовує перехід Popover замість власного, тож тепер і плавно зникає; нові пропи `enter` і `exit`, родина `menu`."
+check = "Відкрийте меню й підменю, потім закрийте: обидва плавно з'являються й зникають один раз, без подвійного проявлення."

@@ -18,7 +18,7 @@ On the left it is the navigation drawer; on the right a details panel; at the bo
 
 ## Behavior
 
-* The sheet slides in from its edge over `sheet_slide` (`200 ms`) with the standard curve while the scrim fades in.
+* The sheet slides in from its edge over `sheet_slide` (`200 ms`) with the standard curve while the scrim fades in; closing slides it back out. The transitions are configurable, see [Motion](../foundations/motion.md#transitions); `Auto` is the sheet edge. The family is `sheet`.
 * Opening moves focus into the sheet.
 * Escape, a scrim click, or the close button closes it.
 * The body scrolls on its own.
@@ -33,6 +33,8 @@ On the left it is the navigation drawer; on the right a details panel; at the bo
 | `title` | string | none | Header and accessible name. |
 | `size` | reactive DU metric | `75` | Width or maximum height. |
 | `children` | view | required | Content. |
+| `enter` | `Transition` | slide, `200 ms` | Enter transition, see [Motion](../foundations/motion.md#transitions). |
+| `exit` | `Transition` | mirrors `enter` | Exit transition. |
 
 The customization properties are optional and accept reactive values where indicated.
 

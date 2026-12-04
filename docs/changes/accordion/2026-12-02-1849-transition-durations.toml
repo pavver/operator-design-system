@@ -1,0 +1,11 @@
+date = "2026-12-02T18:49:00Z"
+status = "approved"
+kind = "feature"
+
+[en]
+summary = "`Collapsible` takes `enter` and `exit` for opening and closing, family `collapsible`; `none` and reduced motion open and close at once."
+check = "Open and close sections: the height animates over `200 ms` as before."
+
+[uk]
+summary = "`Collapsible` приймає `enter` і `exit` для відкриття й закриття, родина `collapsible`; `none` і зменшений рух відкривають і закривають одразу."
+check = "Відкривайте й закривайте розділи: висота анімується за `200 ms`, як раніше."

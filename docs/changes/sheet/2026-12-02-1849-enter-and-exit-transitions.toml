@@ -1,0 +1,11 @@
+date = "2026-12-02T18:49:00Z"
+status = "approved"
+kind = "feature"
+
+[en]
+summary = "The sheet now also slides out when it closes, and the scrim fades out. New `enter` and `exit` props, family `sheet`; `Auto` is the sheet edge."
+check = "Open and close the left, right and bottom sheets: each slides back to its edge."
+
+[uk]
+summary = "Шторка тепер і засувається під час закриття, а затемнення зникає. Нові пропи `enter` і `exit`, родина `sheet`; `Auto` — край шторки."
+check = "Відкрийте й закрийте ліву, праву й нижню шторки: кожна засувається до свого краю."

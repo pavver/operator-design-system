@@ -123,6 +123,8 @@ pub mod prelude {
     pub use crate::components::popover::*;
     #[cfg(feature = "popup-edit")]
     pub use crate::components::popup_edit::*;
+    #[cfg(feature = "presence")]
+    pub use crate::components::presence::*;
     #[cfg(feature = "primitives")]
     pub use crate::components::primitives::*;
     #[cfg(feature = "property-list")]
@@ -236,6 +238,11 @@ pub mod prelude {
     #[cfg(feature = "observers")]
     pub use crate::core::observers::*;
     pub use crate::core::theme::{OperatorTheme, Theme, ThemeRoot};
+    pub use crate::core::transition::{
+        FamilyTransitions, MotionMode, MotionSettings, PresenceOptions, PresenceState, Transition,
+        TransitionKind, TransitionPhase, TransitionSide, provide_motion_settings,
+        resolve_transition, use_presence,
+    };
     pub use crate::core::{
         ActionResult, AsyncAction, ControlState, Metric, ScopedSlot, Slot, UiIcons, UiStrings, du,
         root_class, root_style, sleep_ms, tu, ui_icon, ui_text, use_pending_indicator,

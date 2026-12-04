@@ -22,6 +22,7 @@ It names an icon-only button or explains an abbreviation; it never holds interac
 
 ## Behavior
 
+* The tooltip fades in and out with the [Popover](popover.md) transition (`fade`, `150 ms`); its transition family is `tooltip`.
 * Scrolling the page or another container outside the tooltip closes it; scrolling inside it does not.
 ### Opening
 
@@ -51,6 +52,8 @@ The same placement and look are used by the tooltip of [MarqueeText](marquee-tex
 | `delay_ms` | integer | `500` | Hover delay before opening. |
 | `enabled` | bool | `true` | Turns the tooltip off without removing it. |
 | `children` | view | required | The anchor. |
+| `enter` | `Transition` | fade, `150 ms` | Enter transition, see [Motion](../foundations/motion.md#transitions). |
+| `exit` | `Transition` | mirrors `enter` | Exit transition. |
 
 The customization properties are optional and accept reactive values where indicated.
 

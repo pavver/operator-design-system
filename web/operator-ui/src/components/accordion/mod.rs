@@ -1,9 +1,12 @@
 //! Expandable sections: Accordion and Collapsible.
 
 use crate::components::primitives::Icon;
-use crate::core::{Metric, Slot, root_class, root_style, spawn_ripple, ui_icon, ui_text};
+use crate::core::{
+    Metric, Slot, Transition, TransitionKind, TransitionPhase, resolve_transition, root_class,
+    root_style, spawn_ripple, ui_icon, ui_text,
+};
 use leptos::prelude::*;
-use operator_ui_tokens::icons;
+use operator_ui_tokens::{icons, motion};
 use std::sync::atomic::{AtomicU64, Ordering as AtomicOrdering};
 
 pub(crate) const CSS: &str = include_str!("accordion.css");
@@ -79,6 +82,13 @@ pub fn Collapsible(
     /// Extra content at the end of the header row, for example a counter.
     #[prop(optional, into)]
     trailing: Slot,
+    /// Opening transition; the default is `expand` over `expand` (`200 ms`). Collapsible plays
+    /// only `expand` and `none`; any other kind plays as `expand` with its duration.
+    #[prop(optional, into)]
+    enter: MaybeProp<Transition>,
+    /// Closing transition; the default mirrors the opening.
+    #[prop(optional, into)]
+    exit: MaybeProp<Transition>,
     children: Children,
     #[prop(optional, into)] header: Slot,
     #[prop(optional, into)] actions: Slot,
@@ -122,6 +132,24 @@ pub fn Collapsible(
             .update(|o| *o = if *o == Some(id) { None } else { Some(id) }),
         None => local.update(|o| *o = !*o),
     };
+    let duration_ms = Signal::derive(move || {
+        let (phase, instance) = if is_open.get() {
+            (TransitionPhase::Enter, enter.get())
+        } else {
+            (TransitionPhase::Exit, exit.get().or_else(|| enter.get()))
+        };
+        let t = resolve_transition(
+            "collapsible",
+            phase,
+            instance,
+            Transition::expand(motion::EXPAND_MS),
+        );
+        if t.kind == TransitionKind::None {
+            0
+        } else {
+            t.duration_ms
+        }
+    });
     let panel_id = format!("op-collapse-{id}");
     let metrics = vec![
         Metric::du("--op-accordion-header-height", header_height),
@@ -146,7 +174,14 @@ pub fn Collapsible(
         Metric::tu("--op-accordion-subtitle-line-height", subtitle_line_height),
     ];
     view! {
-        <div class=root_class("op-collapse", class) style=root_style(metrics, style) data-open=move || is_open.get().then_some("")>
+        <div
+            class=root_class("op-collapse", class)
+            style={
+                let custom = root_style(metrics, style);
+                move || format!("--op-collapse-duration:{}ms;{}", duration_ms.get(), custom().unwrap_or_default())
+            }
+            data-open=move || is_open.get().then_some("")
+        >
             <button
                 type="button"
                 class="op-rippled op-collapse-head"

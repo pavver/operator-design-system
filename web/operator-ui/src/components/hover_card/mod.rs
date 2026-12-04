@@ -58,6 +58,12 @@ pub fn HoverCard(
     #[prop(optional, into)] header: Slot,
     #[prop(optional, into)] actions: Slot,
     #[prop(optional, into)] footer: Slot,
+    /// Enter transition; the default is the Popover fade.
+    #[prop(optional, into)]
+    enter: MaybeProp<crate::core::Transition>,
+    /// Exit transition; the default mirrors the enter.
+    #[prop(optional, into)]
+    exit: MaybeProp<crate::core::Transition>,
     /// The anchor.
     children: Children,
 ) -> impl IntoView {
@@ -159,6 +165,7 @@ pub fn HoverCard(
             {children()}
         </span>
         <Popover dismiss_on_scroll=true
+            family="hover-card" enter=enter exit=exit
             open=open
             anchor=anchor
             placement=placement

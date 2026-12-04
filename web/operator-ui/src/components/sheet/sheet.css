@@ -1,22 +1,18 @@
 /* ------------------------------------------------------------------ */
 /* Sheet                                                               */
 /* ------------------------------------------------------------------ */
-.op-sheet-scrim { position: fixed; inset: 0; z-index: 45; background: var(--op-sheet-scrim, var(--op-overlay-scrim)); animation: op-fade-in var(--op-motion-sheet-slide) var(--op-ease-standard); }
+.op-sheet-scrim { position: fixed; inset: 0; z-index: 45; background: var(--op-sheet-scrim, var(--op-overlay-scrim)); }
 .op-sheet {
   position: absolute;
   display: flex;
   flex-direction: column;
   background-color: var(--op-sheet-background, var(--op-surface));
   overflow: hidden;
-  animation: var(--sheet-anim) var(--op-motion-sheet-slide) var(--op-ease-standard);
 }
 .op-root .op-sheet:focus-visible { outline: none; }
-.op-sheet[data-side="left"] { --sheet-anim: op-sheet-left; top: 0; bottom: 0; left: 0; width: min(var(--op-sheet-size, calc(var(--op-du) * 75)), 85vw); --raised-frame: inset calc(var(--op-dim-border) * -1) 0 0 var(--op-sheet-border, var(--op-accent)); }
-.op-sheet[data-side="right"] { --sheet-anim: op-sheet-right; top: 0; bottom: 0; right: 0; width: min(var(--op-sheet-size, calc(var(--op-du) * 75)), 85vw); --raised-frame: inset var(--op-dim-border) 0 0 var(--op-sheet-border, var(--op-accent)); }
-.op-sheet[data-side="bottom"] { --sheet-anim: op-sheet-bottom; left: 0; right: 0; bottom: 0; max-height: min(var(--op-sheet-size, calc(var(--op-du) * 75)), 85vh); --raised-frame: inset 0 var(--op-dim-border) 0 var(--op-sheet-border, var(--op-accent)); }
-@keyframes op-sheet-left { from { transform: translateX(-100%); } }
-@keyframes op-sheet-right { from { transform: translateX(100%); } }
-@keyframes op-sheet-bottom { from { transform: translateY(100%); } }
+.op-sheet[data-side="left"] { top: 0; bottom: 0; left: 0; width: min(var(--op-sheet-size, calc(var(--op-du) * 75)), 85vw); --raised-frame: inset calc(var(--op-dim-border) * -1) 0 0 var(--op-sheet-border, var(--op-accent)); }
+.op-sheet[data-side="right"] { top: 0; bottom: 0; right: 0; width: min(var(--op-sheet-size, calc(var(--op-du) * 75)), 85vw); --raised-frame: inset var(--op-dim-border) 0 0 var(--op-sheet-border, var(--op-accent)); }
+.op-sheet[data-side="bottom"] { left: 0; right: 0; bottom: 0; max-height: min(var(--op-sheet-size, calc(var(--op-du) * 75)), 85vh); --raised-frame: inset 0 var(--op-dim-border) 0 var(--op-sheet-border, var(--op-accent)); }
 .op-sheet-handle { align-self: center; flex: none; width: var(--op-sheet-handle-width, calc(var(--op-du) * 10)); height: var(--op-sheet-handle-height, var(--op-dim-pad-tight)); margin-top: var(--op-sheet-gap, var(--op-dim-gutter)); background-color: var(--op-sheet-handle, var(--op-border-strong)); }
 .op-sheet-head { display: flex; align-items: center; gap: var(--op-sheet-gap, var(--op-dim-gutter)); flex: none; min-height: var(--op-sheet-header-height, var(--op-dim-row-control)); padding: 0 var(--op-sheet-gap, var(--op-dim-gutter)) 0 var(--op-sheet-header-padding-start, var(--op-dim-margin-screen)); box-shadow: inset 0 calc(var(--op-dim-border) * -1) 0 var(--op-sheet-divider, var(--op-divider)); }
 .op-sheet-title { flex: 1; min-width: 0; font-size: var(--op-sheet-title-font-size, var(--op-type-row-title-size)); line-height: var(--op-sheet-title-line-height, var(--op-type-row-title-line)); font-weight: 500; }

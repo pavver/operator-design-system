@@ -113,6 +113,8 @@ pub mod parallax;
 pub mod popover;
 #[cfg(feature = "popup-edit")]
 pub mod popup_edit;
+#[cfg(feature = "presence")]
+pub mod presence;
 #[cfg(feature = "primitives")]
 pub mod primitives;
 #[cfg(feature = "property-list")]

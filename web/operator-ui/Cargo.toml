@@ -47,6 +47,7 @@ reviewed = [
     "menu",
     "pagination",
     "popover",
+    "presence",
     "primitives",
     "radio-group",
     "scroll-area",
@@ -205,6 +206,7 @@ pagination = ["icon-button"]
 parallax = ["observers"]
 popover = []
 popup-edit = ["action-button", "popover", "text-field"]
+presence = []
 primitives = []
 property-list = ["icon-button"]
 pull-to-refresh = ["primitives"]

@@ -3,9 +3,13 @@
 use crate::core::overlay::{
     FloatLimit, FloatPos, OverlayHost, place_at, place_below_start, place_on_side, viewport,
 };
-use crate::core::{Metric, Slot, root_class, root_style, ui_text};
+use crate::core::{
+    Metric, PresenceOptions, Slot, Transition, TransitionSide, root_class, root_style, ui_text,
+    use_presence,
+};
 use leptos::portal::Portal;
 use leptos::prelude::*;
+use operator_ui_tokens::motion;
 use send_wrapper::SendWrapper;
 use std::sync::atomic::{AtomicU64, Ordering};
 use wasm_bindgen::JsCast;
@@ -174,6 +178,30 @@ fn place_side(rect: &web_sys::DomRect, w: f64, h: f64, gap: f32) -> FloatPos {
     };
     let top = rect.top().clamp(0.0, (vh - h).max(0.0));
     FloatPos { left, top }
+}
+
+/// The side a sliding transition of a placed layer comes from: away from the anchor.
+fn side_from_anchor(anchor: PopoverAnchor, layer: FloatPos, w: f64, h: f64) -> TransitionSide {
+    let (left, top, right, bottom) = match anchor {
+        PopoverAnchor::Rect {
+            left,
+            top,
+            width,
+            height,
+        } => (left, top, left + width, top + height),
+        PopoverAnchor::Point { x, y } => (x, y, x, y),
+    };
+    if layer.top >= bottom - 1.0 {
+        TransitionSide::Top
+    } else if layer.top + h <= top + 1.0 {
+        TransitionSide::Bottom
+    } else if layer.left >= right - 1.0 {
+        TransitionSide::Start
+    } else if layer.left + w <= left + 1.0 {
+        TransitionSide::End
+    } else {
+        TransitionSide::Top
+    }
 }
 
 fn compute_popover_style(
@@ -451,6 +479,15 @@ pub fn Popover(
     /// Called once per opening, after the first placement, with the layer visible.
     #[prop(optional)]
     on_placed: Option<Callback<()>>,
+    /// Enter transition; the default is a fade over `fade` (`150 ms`).
+    #[prop(optional, into)]
+    enter: MaybeProp<Transition>,
+    /// Exit transition; the default mirrors the enter.
+    #[prop(optional, into)]
+    exit: MaybeProp<Transition>,
+    /// Component family for application transition overrides.
+    #[prop(default = "popover")]
+    family: &'static str,
     children: ChildrenFn,
 ) -> impl IntoView {
     let legacy_label = label;
@@ -467,8 +504,20 @@ pub fn Popover(
     let pos = RwSignal::new(None::<FloatPos>);
     let width = RwSignal::new(None::<f64>);
     let limit = RwSignal::new(FloatLimit::default());
+    let enter_side = RwSignal::new(TransitionSide::Top);
     let previous_focus = StoredValue::new(None::<SendWrapper<web_sys::HtmlElement>>);
     let host = use_context::<OverlayHost>();
+    let presence = use_presence(
+        open.into(),
+        PresenceOptions {
+            family,
+            enter: Signal::derive(move || enter.get()),
+            exit: Signal::derive(move || exit.get()),
+            default_enter: Transition::fade(motion::FADE_MS),
+            default_exit: Transition::fade(motion::FADE_MS),
+        },
+    );
+    let tr_attr = presence.attr();
 
     let measure = move || {
         let Some(el) = layer.try_get_untracked().flatten() else {
@@ -494,6 +543,7 @@ pub fn Popover(
             .unwrap_or(0.0)
             / operator_ui_tokens::DU_POINTS;
         let (placed, limits) = place_limited(a, placement, w, h, gap);
+        enter_side.set(side_from_anchor(a, placed, w, h));
         limit.set(limits);
         pos.set(Some(placed));
         // The layer becomes visible on the next render; focusing a hidden element fails.
@@ -587,16 +637,23 @@ pub fn Popover(
         style,
     );
     let full_style = Signal::derive(move || {
-        compute_popover_style(pos.get(), width.get(), limit.get(), custom_style())
+        let p = pos.get();
+        let vars = presence
+            .transition
+            .get()
+            .resolve_side(enter_side.get())
+            .css_vars();
+        compute_popover_style(p, width.get(), limit.get(), custom_style()) + &vars
     });
     let role = StoredValue::new(role);
 
     view! {
-        <Show when=move || open.get()>
+        <Show when=move || presence.mounted.get()>
             <Portal mount=mount_point(host)>
                 <div
                     node_ref=layer
                     class=root_class("op-popover op-raised", class)
+                    data-op-tr=move || pos.get().and(tr_attr.get())
                     data-passive=passive.then_some("")
                     data-op-layer=layer_id.to_string()
                     data-op-parent=parent_layer.map(|p| p.to_string())

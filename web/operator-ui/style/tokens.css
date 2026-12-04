@@ -70,6 +70,8 @@
   --op-motion-pending-indicator-fade: 200ms;
   --op-motion-segment-slide: 150ms;
   --op-motion-dialog-enter: 150ms;
+  --op-motion-fade: 150ms;
+  --op-motion-panel-switch: 150ms;
   --op-motion-tooltip-hide-delay: 800ms;
   --op-motion-alarm-flash-half: 250ms;
   --op-motion-tooltip-show-delay: 500ms;

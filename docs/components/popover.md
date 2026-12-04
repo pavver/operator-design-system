@@ -41,6 +41,7 @@ Components built on Popover keep this frame and only map its color to their own 
 
 ## Behavior
 
+* Opening plays the enter transition and closing the exit transition, by default a fade over `fade` (`150 ms`), resolved as described in [Motion](../foundations/motion.md#transitions). The layer stays mounted and ignores the pointer while its exit plays. `Auto` moves away from the anchor. Every layer built on Popover inherits this.
 * Scrolling of any ancestor and resizing the window re-place an open layer; `dismiss_on_resize` closes it instead (menus).
 * `dismiss_on_scroll` closes the layer when the page or any container outside it scrolls, instead of following the anchor.
 * Scrolling inside the layer neither re-places nor closes it, so its own scroll view keeps its offset and smooth wheel and touch scrolling.
@@ -71,6 +72,9 @@ Components built on Popover keep this frame and only map its color to their own 
 | `layer_id`, `parent_layer` | layer id | new id, none | Link a layer to the layer it opens from (`new_layer_id()`). |
 | `on_placed` | callback | none | Runs after each placement, for example to focus the first item. |
 | `children` | view | required | Layer content. |
+| `enter` | `Transition` | fade, `150 ms` | Enter transition, see [Motion](../foundations/motion.md#transitions). |
+| `exit` | `Transition` | mirrors `enter` | Exit transition. |
+| `family` | string | `popover` | Family name for application transition overrides. |
 
 The customization properties are optional and accept reactive values where indicated.
 

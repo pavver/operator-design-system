@@ -10,6 +10,12 @@ pub fn Toast(
     #[prop(optional, into)] on_dismiss: Option<Callback<()>>,
     #[prop(optional, into)] on_hover: Option<Callback<bool>>,
     #[prop(optional, into)] leaving: Signal<bool>,
+    /// Enter transition; the default is a fade with a move from the stack edge (`shift`).
+    #[prop(optional_no_strip, into)]
+    enter: Option<Transition>,
+    /// Exit transition, played while `leaving`; the default mirrors the enter.
+    #[prop(optional_no_strip, into)]
+    exit: Option<Transition>,
     #[prop(optional, into)] shift: MaybeProp<f32>,
     #[prop(optional, into)] viewport_margin: MaybeProp<f32>,
     #[prop(optional, into)] gap: MaybeProp<f32>,
@@ -39,6 +45,10 @@ pub fn Toast(
     #[prop(optional_no_strip, into)] icon: Option<IconData>,
     #[prop(optional_no_strip, into)] dismiss_icon: Option<IconData>,
 ) -> impl IntoView {
+    let enter_t = resolve_transition("toast", TransitionPhase::Enter, enter, TOAST_TRANSITION)
+        .resolve_side(TransitionSide::Bottom);
+    let exit_t = resolve_transition("toast", TransitionPhase::Exit, exit, TOAST_TRANSITION)
+        .resolve_side(TransitionSide::Bottom);
     let tone = spec.tone;
     let dismiss_label = ui_text(dismiss_label, "toast.dismiss", "Dismiss");
     let dismiss_icon = ui_icon(dismiss_icon, "toast.dismiss", icons::CLOSE);
@@ -115,12 +125,22 @@ pub fn Toast(
     view! {
         <div
             class=root_class("op-toast op-raised", class)
-            style=root_style(vec![Metric::du("--op-toast-shadow-y", shadow_y),Metric::du("--op-toast-padding-end", padding_end),Metric::du("--op-toast-shift", shift),Metric::du("--op-toast-viewport-margin", viewport_margin),Metric::du("--op-toast-gap", gap),Metric::du("--op-toast-width", width),Metric::du("--op-toast-min-height", min_height),Metric::du("--op-toast-padding-y", padding_y),Metric::du("--op-toast-padding-start", padding_start),Metric::du("--op-toast-shadow-blur", shadow_blur),Metric::tu("--op-toast-label-font-size", label_font_size),Metric::tu("--op-toast-label-line-height", label_line_height),Metric::du("--op-toast-text-padding-end", text_padding_end),Metric::du("--op-toast-button-size", button_size),Metric::tu("--op-toast-font-size", font_size),Metric::tu("--op-toast-line-height", line_height),Metric::du("--op-toast-icon-size", icon_size),Metric::du("--op-toast-close-icon-size", close_icon_size),Metric::tu("--op-toast-letter-spacing", letter_spacing)], style)
+            style={
+                let custom = root_style(vec![Metric::du("--op-toast-shadow-y", shadow_y),Metric::du("--op-toast-padding-end", padding_end),Metric::du("--op-toast-shift", shift),Metric::du("--op-toast-viewport-margin", viewport_margin),Metric::du("--op-toast-gap", gap),Metric::du("--op-toast-width", width),Metric::du("--op-toast-min-height", min_height),Metric::du("--op-toast-padding-y", padding_y),Metric::du("--op-toast-padding-start", padding_start),Metric::du("--op-toast-shadow-blur", shadow_blur),Metric::tu("--op-toast-label-font-size", label_font_size),Metric::tu("--op-toast-label-line-height", label_line_height),Metric::du("--op-toast-text-padding-end", text_padding_end),Metric::du("--op-toast-button-size", button_size),Metric::tu("--op-toast-font-size", font_size),Metric::tu("--op-toast-line-height", line_height),Metric::du("--op-toast-icon-size", icon_size),Metric::du("--op-toast-close-icon-size", close_icon_size),Metric::tu("--op-toast-letter-spacing", letter_spacing)], style);
+                move || {
+                    let t = if leaving.get() { exit_t } else { enter_t };
+                    format!("{}{}", t.css_vars(), custom().unwrap_or_default())
+                }
+            }
             role=role
             data-tone=tone.as_str()
             data-header=header.is_set().then_some("")
             data-tall=move || tall.get().then_some("")
             data-leaving=move || leaving.get().then_some("")
+            data-op-tr=move || {
+                let t = if leaving.get() { exit_t } else { enter_t };
+                (!t.is_none()).then_some(if leaving.get() { "out" } else { "in" })
+            }
             on:pointerenter=move |_| { if let Some(cb) = on_hover { cb.run(true); } }
             on:pointerleave=move |_| { if let Some(cb) = on_hover { cb.run(false); } }
         >

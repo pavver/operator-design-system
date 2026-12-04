@@ -21,6 +21,7 @@ Unlike a [Tooltip](tooltip.md), it holds any content, including links and button
 
 ## Behavior
 
+* The card fades in and out with the [Popover](popover.md) transition (`fade`, `150 ms`); its transition family is `hover-card`.
 * Scrolling the page or another container outside the card closes it; scrolling inside it does not.
 * A mouse opens the card after hovering the anchor for the tooltip delay.
 * The card stays open while the pointer is over the anchor or the card; it closes `200 ms` after the pointer leaves both.
@@ -40,6 +41,8 @@ Unlike a [Tooltip](tooltip.md), it holds any content, including links and button
 | `placement` | `Placement` | `BelowStart` | Position next to the anchor. |
 | `label` | string | none | Accessible name of the card. |
 | `open_on_focus` | bool | `true` | Open on keyboard focus. |
+| `enter` | `Transition` | fade, `150 ms` | Enter transition, see [Motion](../foundations/motion.md#transitions). |
+| `exit` | `Transition` | mirrors `enter` | Exit transition. |
 
 The customization properties are optional and accept reactive values where indicated.
 

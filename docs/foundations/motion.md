@@ -20,7 +20,9 @@ All values are in milliseconds and live in the `[motion]` table of [tokens.toml]
 | `pending_indicator_delay` | `700` | Pending time before a control replaces its content with the spinner. |
 | `pending_indicator_fade` | `200` | Fade-in of the pending spinner. |
 | `segment_slide` | `150` | Sliding indicators and value jumps. |
-| `dialog_enter` | `150` | Dialog entry. |
+| `dialog_enter` | `150` | Dialog and toast entry and exit. |
+| `fade` | `150` | Fade of floating layers ([Popover](../components/popover.md) and the layers built on it) and of [Presence](../components/presence.md). |
+| `panel_switch` | `150` | Enter of a [TabPanels](../components/tab-panels.md) panel. |
 | `tooltip_hide_delay` | `800` | Delay before a value tooltip hides. |
 | `alarm_flash_half` | `250` | Half period of alarm flashing. |
 | `tooltip_show_delay` | `500` | Hover time before a [Tooltip](../components/tooltip.md) opens. |
@@ -48,3 +50,53 @@ All values are in milliseconds and live in the `[motion]` table of [tokens.toml]
 * Border, background, text, and icon transitions of one control start in the same frame.
 * A movement that is undone (rollback) uses the same duration and curve as the movement that caused it.
 * Movement follows the pointer exactly during a drag and never animates behind it.
+
+## Transitions
+
+An element that appears or disappears plays an enter or an exit transition.
+Every component uses the same small set of presets, so the interface moves the same way everywhere and the platforms can port it as one interpolation.
+
+### Presets
+
+| Preset | Movement | Default for |
+| :--- | :--- | :--- |
+| `none` | Appears and disappears at once. | Reduced or disabled motion. |
+| `fade` | Opacity. | Popover and the layers built on it, Presence. |
+| `fade-scale` | Opacity and a scale from 95%. | Dialog. |
+| `fade-slide` | Opacity and a short move from a side, `2 DU` by default (`--op-tr-distance`). | Toast, TabPanels (`1 DU`). |
+| `slide` | A full move from a side, opacity unchanged. | Sheet. |
+| `expand` | Height from zero. | Collapsible; Presence. |
+
+* Presets use only opacity, translation, scale and height: no blur, no 3D, no overshoot.
+* The side is `top`, `bottom`, `start`, `end` or `auto`.
+  `auto` is chosen by the component: away from the anchor for layers, the sheet edge, the stack edge for toasts, the switch direction for tab panels; elsewhere it is `bottom`.
+* A transition has a duration from a motion token and uses the standard curve.
+* The exit mirrors the enter unless it is set separately, following the rule that a reversed movement uses the same duration and curve.
+* While an exit plays, the element stays in place and ignores the pointer; opening it again cancels the exit.
+* `expand` needs a wrapper that clips its content; components that cannot clip play it as `fade`.
+
+### Choosing a transition
+
+A component resolves the transition of each phase in this order:
+
+1. The `enter` or `exit` property of the instance.
+2. The application override for the component family, such as `tooltip`, `dialog` or `presence`.
+3. The component default from its specification.
+
+Then the motion mode applies:
+
+| Mode | Effect |
+| :--- | :--- |
+| Full | Transitions as resolved. |
+| Reduced | Movement is removed: `fade-scale`, `fade-slide` and `slide` become `fade`, `expand` becomes `none`. |
+| Off | Every transition is `none`. |
+
+* The application chooses the mode and the family overrides; the mode can change at runtime.
+* By default the system reduced-motion preference turns Full into Reduced; the application can opt out.
+* Continuous animations (spinners, pending laps, pulses, skeletons) are not transitions and keep their own rules.
+
+### Any component
+
+[Presence](../components/presence.md) adds an enter and an exit to any content, such as a panel, a button or a list row.
+Components that appear and disappear on their own take `enter` and `exit` directly: Popover and its layers, Tooltip, Menu, HoverCard, Dialog, Sheet, Toast, TabPanels and Collapsible.
+

@@ -1,0 +1,11 @@
+date = "2026-12-02T18:49:00Z"
+status = "approved"
+kind = "refactor"
+
+[en]
+summary = "The enter and exit use the shared transitions; `ToastHost` and `Toast` take `enter` and `exit`, family `toast`. The look is unchanged; without an exit a dismissed toast is removed at once."
+check = "Show toasts at the top and the bottom and dismiss them: they move from and to the stack edge as before."
+
+[uk]
+summary = "Поява та зникнення використовують спільні переходи; `ToastHost` і `Toast` приймають `enter` та `exit`, родина `toast`. Вигляд не змінився; без зникнення закрите повідомлення прибирається одразу."
+check = "Покажіть повідомлення зверху й знизу та закрийте їх: вони рухаються від краю стосу й до нього, як раніше."
