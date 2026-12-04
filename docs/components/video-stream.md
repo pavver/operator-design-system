@@ -36,6 +36,7 @@ Do not use `VideoStream` for static pre-recorded embedded clips with iframes; us
 | `ratio` | f32 | `1.7778` | Aspect ratio (width / height). |
 | `max_width` | DU | none | Maximum width in DU. |
 | `max_height` | DU | none | Maximum height in DU. |
+| `border_width` | DU | `0.25 DU` | Border stroke width in DU. |
 | `muted` | bool | `true` | Mute state; defaults to true for autoplay compatibility. |
 | `autoplay` | bool | `true` | Autoplay flag. |
 | `live` | bool | `true` | Displays pulsing LIVE badge. |

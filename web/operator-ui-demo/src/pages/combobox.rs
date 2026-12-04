@@ -101,6 +101,7 @@ pub fn combobox() -> AnyView {
                 on_select=Callback::new(move |o: ComboOption| added.set(o.text().to_string()))
                 on_custom=Callback::new(move |t: String| added.set(format!("custom: {t}")))
                 screen_margin=6.0
+                width=70.0
             />
         </Example>
         <Example title="Customization" block=true>

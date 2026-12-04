@@ -43,6 +43,9 @@ pub fn VideoStream(
     /// Maximum height in DU (`--op-video-stream-max-height`).
     #[prop(optional, into)]
     max_height: MaybeProp<f32>,
+    /// Border stroke width in DU (`--op-video-stream-border-width`).
+    #[prop(optional, into)]
+    border_width: MaybeProp<f32>,
     /// Whether audio is muted (default `true` to ensure browser autoplay policies pass).
     #[prop(default = true.into(), into)]
     muted: Signal<bool>,
@@ -161,6 +164,7 @@ pub fn VideoStream(
         vec![
             Metric::du("--op-video-stream-max-width", max_width),
             Metric::du("--op-video-stream-max-height", max_height),
+            Metric::du("--op-video-stream-border-width", border_width),
         ],
         style,
     );

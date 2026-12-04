@@ -1,0 +1,11 @@
+date = "2026-12-05T01:00:00Z"
+status = "draft"
+kind = "fix"
+
+[en]
+summary = "VideoStream gets the `border_width` prop that its spec already listed; before, the border width could only be set through the CSS variable."
+check = "On the VideoStream page, the Customization stream has a thicker border than the others."
+
+[uk]
+summary = "VideoStream отримує prop `border_width`, який уже був у специфікації; раніше товщину рамки можна було задати лише CSS-змінною."
+check = "На сторінці VideoStream потік у прикладі «Налаштування» має товщу рамку, ніж інші."
