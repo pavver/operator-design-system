@@ -66,6 +66,9 @@
 .op-field-prepend, .op-field-append { display: flex; align-items: center; align-self: stretch; flex: none; color: var(--op-text-secondary); }
 .op-field-prepend { margin-right: var(--op-dim-pad-tight); }
 .op-field-append { margin-left: var(--op-dim-pad-tight); }
+/* An icon slot sits as far from the control as from the box edge. */
+.op-field-prepend:has(> .op-icon:only-child) { margin-right: var(--op-field-padding-x, var(--op-dim-pad-card)); }
+.op-field-append:has(> .op-icon:only-child) { margin-left: var(--op-field-padding-x, var(--op-dim-pad-card)); }
 /* Borderless: no surface and no base outline until focused or showing a result. */
 .op-field-root[data-variant="borderless"] .op-field { background-color: transparent; }
 .op-field-root[data-variant="borderless"] .op-field[data-state="idle"]:not([data-error])::before,

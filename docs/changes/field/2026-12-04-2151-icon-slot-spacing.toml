@@ -1,0 +1,11 @@
+date = "2026-12-04T21:51:00Z"
+status = "draft"
+kind = "fix"
+
+[en]
+summary = "A `prepend` or `append` slot holding only an icon keeps the box padding towards the control instead of `pad_tight`, so the icon sits midway between the edge and the text; text slots such as a currency sign stay tight."
+check = "On the TextField page, *Customization*: the info icon has equal space on both sides; in Field *Slots* the `$` prefix still sits close to the value."
+
+[uk]
+summary = "Слот `prepend` чи `append`, що містить лише іконку, тримає до елемента керування відступ поля замість `pad_tight`, тож іконка стоїть посередині між краєм і текстом; текстові слоти, як-от знак валюти, лишаються щільними."
+check = "На сторінці TextField у *Налаштуваннях* іконка має однаковий простір з обох боків; у *Слотах* Field префікс `$` і далі стоїть близько до значення."

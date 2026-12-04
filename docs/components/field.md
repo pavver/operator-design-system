@@ -12,7 +12,7 @@ TextField, SearchField, the value fields and Combobox are built on it, and an ap
 | Label | `caption` type in `text_secondary` above the box; `accent` while the box is focused. |
 | Hint, error | `caption` type below the box; the error uses `error` and draws a standard `error` outline on the box. |
 | Gaps | `--op-field-gap` between label, row and hint, default `gap_micro`; `--op-field-slot-gap` between the box and the `before`/`after` slots, default `gutter`. |
-| Inner slots | `prepend` and `append` sit inside the box with `pad_tight` towards the control. |
+| Inner slots | `prepend` and `append` sit inside the box with `pad_tight` towards the control; a slot holding only an icon keeps the box padding (`--op-field-padding-x`) towards the control, so the icon is centered between the edge and the text. |
 
 ## Variants
 
@@ -76,4 +76,4 @@ TextField, SearchField, the value fields and Combobox are built on it, and an ap
 
 ## Live examples
 
-The Field demo shows label and hint, an error, borderless styling, all four surrounding slots, and a custom native slider control.
+The Field demo shows label and hint, an error, borderless styling, all four surrounding slots, inner slots with text and with icons, a borderless field with an outer button, and a custom native slider control.
