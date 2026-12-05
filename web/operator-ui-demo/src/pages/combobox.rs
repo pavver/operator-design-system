@@ -111,7 +111,7 @@ pub fn combobox() -> AnyView {
                 slot_size=12.0 gap=1.0 font_size=18.0 icon_size=6.0 option_gap=1.5 option_padding_x=4.5 detail_font_size=15.0 detail_line_height=19.0
                 letter_spacing=1.0 option_icon_size=6.0 section_padding_y=1.5
                 append=|| view! { <span class="op-field-affix">"°"</span> }
-                before=|| view! { <Icon icon=icons::FILTER_LIST/> } after=|| view! { <IconButton icon=icons::REFRESH label="Refresh"/> }
+                before=|| view! { <Icon icon=icons::FILTER_LIST/> } after=|| view! { <IconButton size=12.0 icon_size=6.0 icon=icons::REFRESH label="Refresh"/> }
                 hint_slot=|| view! { <span class="op-t-caption demo-muted">{l("Hint slot", "Слот підказки")}</span> }
                 header=|| view! { <small>{l("Header slot", "Слот заголовка")}</small> }
                 before_options=|| view! { <small class="demo-muted">{l("Before options", "Перед варіантами")}</small> }

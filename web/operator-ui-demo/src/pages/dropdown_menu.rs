@@ -35,7 +35,7 @@ pub fn dropdown() -> AnyView {
                 <DropdownMenu options=vec!["G54".into(), "G55".into(), "G56".into()] selected=RwSignal::new("G54".to_string())
                     label=l("Work offset", "Робоча система") hint=l("Applies to the next job", "Діє для наступного завдання")
                     prepend=|| view! { <Icon icon=icons::SETTINGS/> } append=|| view! { <span class="op-field-affix">"WCS"</span> }
-                    before=|| view! { <Icon icon=icons::FILTER_LIST/> } after=|| view! { <IconButton icon=icons::REFRESH label="Refresh"/> }/>
+                    before=|| view! { <Icon icon=icons::FILTER_LIST/> } after=|| view! { <IconButton size=10.0 icon_size=6.0 icon=icons::REFRESH label="Refresh"/> }/>
                 <DropdownMenu options=vec!["Metric".into(), "Imperial".into()] selected=RwSignal::new("Metric".to_string())
                     variant=FieldVariant::Borderless error=l("Units differ from the job", "Одиниці не збігаються із завданням")
                     label_slot=|| view! { <span class="op-t-caption">{l("Units (label slot)", "Одиниці (слот підпису)")}</span> }/>

@@ -58,19 +58,21 @@ pub fn field() -> AnyView {
                     hint_slot=|| view! { <span class="op-t-caption demo-muted">{l("Hint slot", "Слот підказки")}</span> }
                     prepend=|| view! { <span class="op-field-affix">"F"</span> }
                     append=|| view! { <span class="op-field-affix">"mm/min"</span> }
-                    after=|| view! { <IconButton icon=icons::SETTINGS label="Settings"/> }
+                    after=|| view! { <IconButton size=10.0 icon_size=6.0 icon=icons::SETTINGS label="Settings"/> }
                 >
                     <input class="op-field-input" inputmode="decimal" aria-label="Feed" on:focus=move |_| focus[4].set(true) on:blur=move |_| focus[4].set(false) value="1200"/>
                 </Field>
             </div>
         </Example>
-        <Example title="Info with a tooltip" note="An explanation icon is an IconButton inside a Tooltip, so it is reachable by pointer and keyboard. A plain Icon in a slot is decoration only." block=true>
+        <Example title="Info with a hint" note="An explanation icon is an info IconButton inside a HoverCard: hover, a click, a tap or Tab opens the help. A plain Icon in a slot is decoration only." block=true>
             <Field state=state(6) label=l("Spindle limit", "Обмеження шпинделя")
                 append=|| view! { <span class="op-field-affix">"rpm"</span> }
                 after=|| view! {
-                    <Tooltip text=l("Highest speed the job may request; higher S words are clamped.", "Найвища швидкість, яку може запросити програма; більші значення S обмежуються.")>
-                        <IconButton icon=icons::INFO label=l("About the spindle limit", "Про обмеження шпинделя")/>
-                    </Tooltip>
+                    <HoverCard placement=Placement::Above aria_label=l("About the spindle limit", "Про обмеження шпинделя") card=|| view! {
+                        <span class="op-t-body">{l("Highest speed the job may request; higher S words are clamped.", "Найвища швидкість, яку може запросити програма; більші значення S обмежуються.")}</span>
+                    }>
+                        <IconButton size=10.0 icon_size=6.0 icon=icons::INFO label=l("About the spindle limit", "Про обмеження шпинделя") on_click=Callback::new(|()| {})/>
+                    </HoverCard>
                 }
             >
                 <input class="op-field-input" inputmode="numeric" aria-label="Spindle limit" value="18000"

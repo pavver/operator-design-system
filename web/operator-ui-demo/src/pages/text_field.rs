@@ -53,7 +53,7 @@ pub fn text_field() -> AnyView {
                     prepend=|| view! { <Icon icon=icons::SEARCH/> }
                     append=|| view! { <span class="op-field-affix">".nc"</span> }
                     before=|| view! { <Icon icon=icons::FILTER_LIST/> }
-                    after=|| view! { <IconButton icon=icons::SETTINGS label="Settings"/> }/>
+                    after=|| view! { <IconButton size=10.0 icon_size=6.0 icon=icons::SETTINGS label="Settings"/> }/>
                 <TextField value=RwSignal::new("1200".to_string()) placeholder=""
                     prepend=|| view! { <span class="op-field-affix">"F"</span> }
                     append=|| view! { <span class="op-field-affix">"mm/min"</span> }

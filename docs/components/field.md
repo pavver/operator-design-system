@@ -77,4 +77,4 @@ TextField, SearchField, the value fields and Combobox are built on it, and an ap
 
 ## Live examples
 
-The Field demo shows label and hint, an error, a table of work offsets made of borderless fields (focus, an error and a disabled row), all four surrounding slots, inner slots with text and with icons, a borderless field with an outer button, an info IconButton with a Tooltip in the `after` slot, and a custom native slider control.
+The Field demo shows label and hint, an error, a table of work offsets made of borderless fields (focus, an error and a disabled row), all four surrounding slots, inner slots with text and with icons, a borderless field with an outer button, an info IconButton with a HoverCard in the `after` slot, and a custom native slider control.
