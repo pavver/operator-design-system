@@ -609,6 +609,13 @@ pub mod icons {
         view_box: "0 -960 960 960",
         paths: &["M232-444v-72h496v72H232Z"],
     };
+    pub const SAVE: Icon = Icon {
+        name: "save",
+        view_box: "0 -960 960 960",
+        paths: &[
+            "M816-672v528H144v-672h528l144 144Zm-72 30L642-744H216v528h528v-426ZM480-252q45 0 76.5-31.5T588-360q0-45-31.5-76.5T480-468q-45 0-76.5 31.5T372-360q0 45 31.5 76.5T480-252ZM264-552h336v-144H264v144Zm-48-77v413-528 115Z",
+        ],
+    };
     pub const SEARCH: Icon = Icon {
         name: "search",
         view_box: "0 -960 960 960",
@@ -683,6 +690,7 @@ pub mod icons {
         OPEN_IN_NEW,
         REFRESH,
         REMOVE,
+        SAVE,
         SEARCH,
         SETTINGS,
         VIDEOCAM,

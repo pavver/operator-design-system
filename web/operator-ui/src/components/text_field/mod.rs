@@ -101,7 +101,7 @@ pub fn TextField(
         "text-field.hide-password",
         "Hide password",
     );
-    let save_icon = ui_icon(save_icon, "text-field.save", icons::CHECK);
+    let save_icon = ui_icon(save_icon, "text-field.save", icons::SAVE);
     let reveal_icon = ui_icon(reveal_icon, "text-field.reveal", icons::VISIBILITY);
     let conceal_icon = ui_icon(conceal_icon, "text-field.conceal", icons::VISIBILITY_OFF);
     let custom_style = Signal::derive(root_style(

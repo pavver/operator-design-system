@@ -1,0 +1,11 @@
+date = "2026-12-05T17:00:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "The save button shows the new `save` icon (Material Symbols Sharp `save`, added to the icon set) by default instead of `check`; `check` stays for the success result. Override with `save_icon` or the `text-field.save` icon key."
+check = "On the TextField page, edit a value: the save button shows a floppy-disk icon next to SAVE; after a successful save it shows the check icon."
+
+[uk]
+summary = "Кнопка збереження типово показує нову піктограму `save` (Material Symbols Sharp `save`, додано до набору піктограм) замість `check`; `check` лишається для успішного результату. Перевизначається через `save_icon` або ключ піктограми `text-field.save`."
+check = "На сторінці TextField змініть значення: кнопка збереження показує піктограму дискети поруч із ЗБЕРЕГТИ; після успішного збереження вона показує галочку."

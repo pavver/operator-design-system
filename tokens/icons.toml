@@ -12,6 +12,7 @@
 
 [icons]
 check = { material = "check" }
+save = { material = "save" }
 close = { material = "close" }
 visibility = { material = "visibility" }
 visibility_off = { material = "visibility_off" }

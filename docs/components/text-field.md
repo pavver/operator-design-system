@@ -93,7 +93,7 @@ The save button hides `100 ms` before the field leaves its result state, so its 
 | `state` | `ControlState?` | none | External state override. |
 | `enabled` | bool | `true` | Interactivity. |
 | `save_text` | string | `"SAVE"` | Save button label. |
-| `save_icon` | icon | `check` | Save button icon. |
+| `save_icon` | icon | `save` | Save button icon. |
 | `on_save` | async `(String) -> ActionResult` | none | Save handler; enables the save button. |
 | `password` | bool | `false` | Masks the input. |
 | `show_reveal` | bool | `true` | Shows the reveal toggle on password fields. |
@@ -187,7 +187,7 @@ All text-like inputs provide the same six field slots.
 
 | Key | Prop | Default |
 | :--- | :--- | :--- |
-| `text-field.save` | `save_icon` | `check` |
+| `text-field.save` | `save_icon` | `save` |
 | `text-field.reveal` | `reveal_icon` | `visibility` |
 | `text-field.conceal` | `conceal_icon` | `visibility_off` |
 

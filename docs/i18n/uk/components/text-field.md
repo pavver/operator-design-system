@@ -93,7 +93,7 @@
 | `state` | `ControlState?` | немає | Зовнішнє перевизначення стану. |
 | `enabled` | bool | `true` | Інтерактивність. |
 | `save_text` | string | `"SAVE"` | Підпис кнопки збереження. |
-| `save_icon` | піктограма | `check` | Піктограма кнопки збереження. |
+| `save_icon` | піктограма | `save` | Піктограма кнопки збереження. |
 | `on_save` | асинхронний `(String) -> ActionResult` | немає | Обробник збереження; вмикає кнопку збереження. |
 | `password` | bool | `false` | Приховує введений текст. |
 | `show_reveal` | bool | `true` | Показує перемикач показу в полях пароля. |
@@ -187,7 +187,7 @@
 
 | Ключ | Проп | Типове значення |
 | :--- | :--- | :--- |
-| `text-field.save` | `save_icon` | `check` |
+| `text-field.save` | `save_icon` | `save` |
 | `text-field.reveal` | `reveal_icon` | `visibility` |
 | `text-field.conceal` | `conceal_icon` | `visibility_off` |
 
