@@ -1,0 +1,11 @@
+date = "2026-12-05T18:00:00Z"
+status = "draft"
+kind = "fix"
+
+[en]
+summary = "An IconButton used as the HoverCard anchor no longer shows its own `label` tooltip next to the card; the card replaces it, so hovering an info button opens one layer. The `hover-card` feature now also enables `tooltip`."
+check = "On the HoverCard page, hover the info button: only the card opens, no tooltip with its label. On the Field page, *Info with a hint*: hover, click or Tab to the info button opens the card."
+
+[uk]
+summary = "IconButton, що є якорем HoverCard, більше не показує власну підказку з `label` поруч із карткою; картка її замінює, тож наведення на кнопку «інфо» відкриває один шар. Функція `hover-card` тепер також вмикає `tooltip`."
+check = "На сторінці HoverCard наведіть курсор на кнопку «інфо»: відкривається лише картка, без підказки з підписом. На сторінці Field у *Інфо з підказкою*: наведення, клік або Tab на кнопку «інфо» відкриває картку."

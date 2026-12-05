@@ -27,6 +27,7 @@ Unlike a [Tooltip](tooltip.md), it holds any content, including links and button
 * The card stays open while the pointer is over the anchor or the card; it closes `200 ms` after the pointer leaves both.
 * A press on the anchor (touch, pen or a click) toggles the card, so it works without hover.
 * Keyboard focus on the anchor opens it (`open_on_focus`).
+* The card replaces the anchor's own tooltip: an [IconButton](icon-button.md) inside it does not show its `label` tooltip, so only one layer opens.
 * Escape and a press outside the card and the anchor close it.
 * The card is a [Popover](popover.md) layer below the anchor (flipped above without room), so clipping ancestors never cut it.
 

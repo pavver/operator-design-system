@@ -1,7 +1,9 @@
 //! HoverCard: rich floating card for details of an element, opened by hover, focus or a press.
 
 use crate::components::popover::{Placement, Popover, PopoverAnchor};
+use crate::components::tooltip::InsideTooltip;
 use crate::core::{JobToken, Metric, Slot, root_class, root_style, ui_text};
+use leptos::context::Provider;
 use leptos::prelude::*;
 use std::time::Duration;
 
@@ -162,7 +164,8 @@ pub fn HoverCard(
                 }
             }
         >
-            {children()}
+            // The card replaces the anchor's own tooltip (an IconButton label), so only one layer opens.
+            <Provider value=InsideTooltip>{children()}</Provider>
         </span>
         <Popover dismiss_on_scroll=true
             family="hover-card" enter=enter exit=exit
