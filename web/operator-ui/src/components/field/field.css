@@ -64,11 +64,21 @@
 .op-field[data-error]::before { box-shadow: inset 0 0 0 var(--op-dim-border) var(--op-error); }
 /* Slots inside the box: a square slot for icons, or content-sized text (prefix, unit). */
 .op-field-prepend, .op-field-append { display: flex; align-items: center; align-self: stretch; flex: none; color: var(--op-text-secondary); }
-.op-field-prepend { margin-right: var(--op-dim-pad-tight); }
-.op-field-append { margin-left: var(--op-dim-pad-tight); }
-/* An icon slot sits as far from the control as from the box edge. */
-.op-field-prepend:has(> .op-icon:only-child) { margin-right: var(--op-field-padding-x, var(--op-dim-pad-card)); }
-.op-field-append:has(> .op-icon:only-child) { margin-left: var(--op-field-padding-x, var(--op-dim-pad-card)); }
+/* Slots have no spacing of their own and sit flush against the box edge; the content owns its spacing. */
+.op-field:has(> .op-field-prepend > *) { padding-left: 0; }
+.op-field:has(> .op-field-append > *) { padding-right: 0; }
+/* Bare text without an element keeps the box padding and gets pad_tight towards the control. */
+.op-field-prepend:not(:has(*)) { margin-right: var(--op-dim-pad-tight); }
+.op-field-append:not(:has(*)) { margin-left: var(--op-dim-pad-tight); }
+/* An icon gets a square cell of slot_size, like the reveal button. */
+.op-field-prepend > .op-icon, .op-field-append > .op-icon {
+  box-sizing: content-box;
+  padding: 0 calc((var(--op-field-slot-size, var(--op-dim-row-standard)) - var(--op-icon-size, var(--op-dim-icon-large))) / 2);
+}
+/* Text affix: box padding towards the edge, pad_tight towards the control. */
+.op-field-affix { flex: none; white-space: nowrap; }
+.op-field-prepend > .op-field-affix { padding: 0 var(--op-dim-pad-tight) 0 var(--op-field-padding-x, var(--op-dim-pad-card)); }
+.op-field-append > .op-field-affix { padding: 0 var(--op-field-padding-x, var(--op-dim-pad-card)) 0 var(--op-dim-pad-tight); }
 /* Borderless: no surface and no base outline until focused or showing a result. */
 .op-field-root[data-variant="borderless"] .op-field { background-color: transparent; }
 .op-field-root[data-variant="borderless"] .op-field[data-state="idle"]:not([data-error])::before,

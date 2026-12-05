@@ -1,11 +1,13 @@
 date = "2026-12-04T21:51:00Z"
-status = "draft"
-kind = "fix"
+status = "approved"
+kind = "breaking"
 
 [en]
-summary = "A `prepend` or `append` slot holding only an icon keeps the box padding towards the control instead of `pad_tight`, so the icon sits midway between the edge and the text; text slots such as a currency sign stay tight."
-check = "On the TextField page, *Customization*: the info icon has equal space on both sides; in Field *Slots* the `$` prefix still sits close to the value."
+summary = "Inner `prepend` and `append` slots have no spacing of their own and sit flush against the box edge, so custom content can reach the border. An `Icon` gets a square `slot_size` cell (like the reveal button and the SearchField icon) instead of the box padding on both sides; text affixes use the new `op-field-affix` class (box padding towards the edge, `pad_tight` towards the control). SearchField, value fields and Combobox drop their own slot overrides; LanguagePicker's flag keeps the box padding itself."
+check = "On the Field and TextField pages, *Slots*: icons sit in square cells with equal small space on both sides; `$`, `USD`, `F` and `mm/min` keep the box padding towards the edge; SearchField, NumberField with a unit, Combobox and LanguagePicker with a flag look as before."
+migration = "Wrap text placed in `prepend` or `append` in `<span class=\"op-field-affix\">`; otherwise an element-wrapped text touches the box edge. Icons and bare text need no change."
 
 [uk]
-summary = "Слот `prepend` чи `append`, що містить лише іконку, тримає до елемента керування відступ поля замість `pad_tight`, тож іконка стоїть посередині між краєм і текстом; текстові слоти, як-от знак валюти, лишаються щільними."
-check = "На сторінці TextField у *Налаштуваннях* іконка має однаковий простір з обох боків; у *Слотах* Field префікс `$` і далі стоїть близько до значення."
+summary = "Внутрішні слоти `prepend` і `append` не мають власних відступів і прилягають до краю поля, тож власний вміст може доходити до рамки. `Icon` отримує квадратну комірку `slot_size` (як кнопка показу пароля та іконка SearchField) замість відступу поля з обох боків; текстові афікси використовують новий клас `op-field-affix` (відступ поля до краю, `pad_tight` до елемента керування). SearchField, поля значень і Combobox більше не мають власних перевизначень слотів; прапорець LanguagePicker сам тримає відступ поля."
+check = "На сторінках Field і TextField у *Слотах*: іконки стоять у квадратних комірках з однаковим невеликим простором з обох боків; `$`, `USD`, `F` і `mm/min` тримають відступ поля до краю; SearchField, NumberField з одиницями, Combobox і LanguagePicker із прапорцем виглядають як раніше."
+migration = "Текст у `prepend` чи `append` обгорніть у `<span class=\"op-field-affix\">`, інакше текст в елементі торкатиметься краю поля. Іконки та простий текст змін не потребують."

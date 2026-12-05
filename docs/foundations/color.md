@@ -49,7 +49,7 @@ That file is the single source of truth; this document explains the roles.
 
 | Token | Dark | Light | Meaning |
 | :--- | :--- | :--- | :--- |
-| `accent` | `#F0A53A` | `#A35C00` | Focus, selection, the current value. |
+| `accent` | `#F0A53A` | `#A35C00` | Focus, selection, the current value. Selected text is highlighted with `accent` at 30% opacity. |
 | `pending` | `#6FB3C8` | `#2C7489` | Work in progress. |
 | `success` | `#8CBF6E` | `#477A2E` | Confirmed result. |
 | `error` | `#E8664F` | `#B3361F` | Failed result, destructive action. |

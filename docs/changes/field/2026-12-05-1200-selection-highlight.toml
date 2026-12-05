@@ -1,0 +1,11 @@
+date = "2026-12-05T12:00:00Z"
+status = "approved"
+kind = "fix"
+
+[en]
+summary = "Selected text inside the operator root is highlighted with `accent` at 30% opacity instead of the system blue; the highlight is translucent, so text color and borders under it (badge outlines, field outlines) stay visible. The Field demo shows borderless fields in a table of work offsets instead of a lone field."
+check = "On the Field page, *Borderless in a table*: focus a value and select part of it — the highlight is a translucent amber, not blue; select a page with badges and their outlines stay visible; the focused cell shows its outline, Z shows an error outline, B is disabled. Pagination's page input keeps its own selection look."
+
+[uk]
+summary = "Виділений текст усередині кореня operator підсвічується кольором `accent` з непрозорістю 30% замість системного синього; підсвітка напівпрозора, тож колір тексту й рамки під нею (контури бейджів, полів) лишаються видимими. Демо Field показує поля без рамки в таблиці робочих зміщень замість одного окремого поля."
+check = "На сторінці Field у *Без рамки в таблиці*: сфокусуйте значення й виділіть його частину — підсвітка напівпрозора бурштинова, не синя; при виділенні сторінки з бейджами їхні рамки лишаються видимими; сфокусована комірка має контур, Z — контур помилки, B вимкнено. Поле сторінки Pagination зберігає власний вигляд виділення."

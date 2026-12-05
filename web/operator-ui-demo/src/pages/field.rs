@@ -6,68 +6,115 @@ use leptos::prelude::*;
 use operator_ui::prelude::*;
 
 pub fn field() -> AnyView {
+    let focus = [(); 6].map(|_| RwSignal::new(false));
+    let state = move |i: usize| focus_state(focus[i]);
+    let device_label = l("Device name", "Назва пристрою");
+    let address_label = l("Address", "Адреса");
+    let amount_label = l("Amount", "Сума");
+    let level_label = l("Level", "Рівень");
+    view! {
+        <Example title="Label and hint" block=true>
+            <Field state=state(0) label=device_label hint=l("Use a descriptive name", "Використайте зрозумілу назву")>
+                <input class="op-field-input" aria-label=move || device_label.get() on:focus=move |_| focus[0].set(true) on:blur=move |_| focus[0].set(false) value="North gate"/>
+            </Field>
+        </Example>
+        <Example title="Error" block=true>
+            <Field state=state(1) label=address_label hint="This hint is replaced" error=l("Enter a valid address", "Введіть правильну адресу")>
+                <input class="op-field-input" aria-label=move || address_label.get() on:focus=move |_| focus[1].set(true) on:blur=move |_| focus[1].set(false) aria-invalid="true" value="invalid"/>
+            </Field>
+        </Example>
+        <Example title="Borderless in a table" note="Work offsets G54: each value is a borderless field that reads as table text until it is focused. Z holds an invalid value; B is locked." block=true>
+            <div class="demo-offsets">
+                <div class="demo-offsets-row demo-offsets-head op-t-caption">
+                    <span>{l("Axis", "Вісь")}</span>
+                    <span class="demo-offsets-value">{l("Offset", "Зміщення")}</span>
+                    <span>{l("Unit", "Одиниці")}</span>
+                </div>
+                <OffsetRow axis="X" value="120.000"/>
+                <OffsetRow axis="Y" value="45.500"/>
+                <OffsetRow axis="Z" value="-2..0"/>
+                <OffsetRow axis="B" value="0.000" unit="deg" locked=true/>
+            </div>
+        </Example>
+        <Example title="Slots" note="Outer slots, inner text slots, and inner icon slots; an icon keeps the box padding towards the text." block=true>
+            <div class="demo-stack">
+                <Field state=state(2) label=amount_label
+                    prepend=|| view! { <span class="op-field-affix">"$"</span> }
+                    append=|| view! { <span class="op-field-affix">"USD"</span> }
+                    before=|| view! { <Icon icon=icons::INFO/> }
+                    after=|| view! { <span>{l("net", "нетто")}</span> }
+                    metrics=FieldMetrics { height: 12.0.into(), padding_x: 4.0.into(), slot_size: 12.0.into(), gap: 2.0.into(), slot_gap: 3.0.into(), font_size: 16.0.into() }
+                >
+                    <input class="op-field-input" inputmode="decimal" aria-label=move || amount_label.get() on:focus=move |_| focus[2].set(true) on:blur=move |_| focus[2].set(false) value="125.00"/>
+                </Field>
+                <Field state=state(3) label=l("Search", "Пошук")
+                    prepend=|| view! { <Icon icon=icons::SEARCH/> }
+                    append=|| view! { <Icon icon=icons::INFO/> }
+                >
+                    <input class="op-field-input" aria-label="Search" on:focus=move |_| focus[3].set(true) on:blur=move |_| focus[3].set(false) placeholder="bracket.nc"/>
+                </Field>
+                <Field state=state(4) variant=FieldVariant::Borderless
+                    label_slot=|| view! { <span class="op-t-caption">{l("Feed (label slot)", "Подача (слот підпису)")}</span> }
+                    hint_slot=|| view! { <span class="op-t-caption demo-muted">{l("Hint slot", "Слот підказки")}</span> }
+                    prepend=|| view! { <span class="op-field-affix">"F"</span> }
+                    append=|| view! { <span class="op-field-affix">"mm/min"</span> }
+                    after=|| view! { <IconButton icon=icons::SETTINGS label="Settings"/> }
+                >
+                    <input class="op-field-input" inputmode="decimal" aria-label="Feed" on:focus=move |_| focus[4].set(true) on:blur=move |_| focus[4].set(false) value="1200"/>
+                </Field>
+            </div>
+        </Example>
+        <Example title="Custom control" note="Field owns the shell; the caller owns the control and its state." block=true>
+            <Field state=state(5) label=level_label hint=l("A native slider inside Field", "Звичайний повзунок усередині Field")>
+                <input class="op-field-input" type="range" min="0" max="100" aria-label=move || level_label.get()
+                    on:focus=move |_| focus[5].set(true) on:blur=move |_| focus[5].set(false)/>
+            </Field>
+        </Example>
+    }.into_any()
+}
+
+/// One work-offset row: an axis name, a borderless field with its own focus and validation, and a unit.
+#[component]
+fn OffsetRow(
+    axis: &'static str,
+    value: &'static str,
+    #[prop(default = "mm")] unit: &'static str,
+    #[prop(optional)] locked: bool,
+) -> impl IntoView {
+    let text = RwSignal::new(value.to_string());
     let focused = RwSignal::new(false);
-    let custom_state = Signal::derive(move || {
+    let focused_state = focus_state(focused);
+    let state = Signal::derive(move || {
+        if locked {
+            ControlState::Disabled
+        } else {
+            focused_state.get()
+        }
+    });
+    let error = Signal::derive(move || {
+        text.with(|t| t.trim().parse::<f64>().is_err())
+            .then(|| l("Not a number", "Не число").get())
+    });
+    view! {
+        <div class="demo-offsets-row">
+            <span class="op-t-row-title">{axis}</span>
+            <Field state=state variant=FieldVariant::Borderless error=error>
+                <input class="op-field-input" inputmode="decimal" aria-label=format!("{axis} offset") disabled=locked
+                    prop:value=move || text.get() on:input=move |ev| text.set(event_target_value(&ev))
+                    on:focus=move |_| focused.set(true) on:blur=move |_| focused.set(false)/>
+            </Field>
+            <span class="demo-muted">{unit}</span>
+        </div>
+    }
+}
+
+/// Field leaves state to the caller: each example tracks its control's focus to show the focus outline.
+fn focus_state(focused: RwSignal<bool>) -> Signal<ControlState> {
+    Signal::derive(move || {
         if focused.get() {
             ControlState::Focused
         } else {
             ControlState::Idle
         }
-    });
-    let device_label = l("Device name", "Назва пристрою");
-    let address_label = l("Address", "Адреса");
-    let inline_label = l("Inline value", "Вбудоване значення");
-    let amount_label = l("Amount", "Сума");
-    let level_label = l("Level", "Рівень");
-    view! {
-        <Example title="Label and hint" block=true>
-            <Field state=ControlState::Idle label=device_label hint=l("Use a descriptive name", "Використайте зрозумілу назву")>
-                <input class="op-field-input" aria-label=move || device_label.get() value="North gate"/>
-            </Field>
-        </Example>
-        <Example title="Error" block=true>
-            <Field state=ControlState::Idle label=address_label hint="This hint is replaced" error=l("Enter a valid address", "Введіть правильну адресу")>
-                <input class="op-field-input" aria-label=move || address_label.get() aria-invalid="true" value="invalid"/>
-            </Field>
-        </Example>
-        <Example title="Borderless" block=true>
-            <Field state=ControlState::Idle variant=FieldVariant::Borderless label=inline_label>
-                <input class="op-field-input" aria-label=move || inline_label.get() value="Editable table cell"/>
-            </Field>
-        </Example>
-        <Example title="Slots" note="Outer slots, inner text slots, and inner icon slots; an icon keeps the box padding towards the text." block=true>
-            <div class="demo-stack">
-                <Field state=ControlState::Idle label=amount_label
-                    prepend=|| view! { <span>"$"</span> }
-                    append=|| view! { <span>"USD"</span> }
-                    before=|| view! { <Icon icon=icons::INFO/> }
-                    after=|| view! { <span>{l("net", "нетто")}</span> }
-                    metrics=FieldMetrics { height: 12.0.into(), padding_x: 4.0.into(), slot_size: 12.0.into(), gap: 2.0.into(), slot_gap: 3.0.into(), font_size: 16.0.into() }
-                >
-                    <input class="op-field-input" inputmode="decimal" aria-label=move || amount_label.get() value="125.00"/>
-                </Field>
-                <Field state=ControlState::Idle label=l("Search", "Пошук")
-                    prepend=|| view! { <Icon icon=icons::SEARCH/> }
-                    append=|| view! { <Icon icon=icons::INFO/> }
-                >
-                    <input class="op-field-input" aria-label="Search" placeholder="bracket.nc"/>
-                </Field>
-                <Field state=ControlState::Idle variant=FieldVariant::Borderless
-                    label_slot=|| view! { <span class="op-t-caption">{l("Feed (label slot)", "Подача (слот підпису)")}</span> }
-                    hint_slot=|| view! { <span class="op-t-caption demo-muted">{l("Hint slot", "Слот підказки")}</span> }
-                    prepend=|| view! { <span>"F"</span> }
-                    append=|| view! { <span>"mm/min"</span> }
-                    after=|| view! { <IconButton icon=icons::SETTINGS label="Settings"/> }
-                >
-                    <input class="op-field-input" inputmode="decimal" aria-label="Feed" value="1200"/>
-                </Field>
-            </div>
-        </Example>
-        <Example title="Custom control" note="Field owns the shell; the caller owns the control and its state." block=true>
-            <Field state=custom_state label=level_label hint=l("A native slider inside Field", "Звичайний повзунок усередині Field")>
-                <input class="op-field-input" type="range" min="0" max="100" aria-label=move || level_label.get()
-                    on:focus=move |_| focused.set(true) on:blur=move |_| focused.set(false)/>
-            </Field>
-        </Example>
-    }.into_any()
+    })
 }

@@ -37,6 +37,8 @@
 :where(.op-root a.op-sb) { text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :where(.op-root a.op-sb[aria-disabled="true"]) { cursor: default; }
 .op-root :focus-visible { outline: var(--op-dim-border-thick) solid var(--op-accent); outline-offset: var(--op-dim-gap-micro); }
+/* Selected text: a translucent accent instead of the system highlight, so borders and text under it stay visible. */
+.op-root ::selection { background-color: color-mix(in srgb, var(--op-accent) 30%, transparent); }
 
 .op-t-app-title { font-size: var(--op-type-app-title-size); line-height: var(--op-type-app-title-line); font-weight: var(--op-type-app-title-weight); }
 .op-t-screen-title { font-size: var(--op-type-screen-title-size); line-height: var(--op-type-screen-title-line); font-weight: var(--op-type-screen-title-weight); }

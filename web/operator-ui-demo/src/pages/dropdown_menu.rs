@@ -34,7 +34,7 @@ pub fn dropdown() -> AnyView {
             <div class="demo-grid-2">
                 <DropdownMenu options=vec!["G54".into(), "G55".into(), "G56".into()] selected=RwSignal::new("G54".to_string())
                     label=l("Work offset", "Робоча система") hint=l("Applies to the next job", "Діє для наступного завдання")
-                    prepend=|| view! { <Icon icon=icons::SETTINGS/> } append=|| view! { <span>"WCS"</span> }
+                    prepend=|| view! { <Icon icon=icons::SETTINGS/> } append=|| view! { <span class="op-field-affix">"WCS"</span> }
                     before=|| view! { <Icon icon=icons::INFO/> } after=|| view! { <IconButton icon=icons::REFRESH label="Refresh"/> }/>
                 <DropdownMenu options=vec!["Metric".into(), "Imperial".into()] selected=RwSignal::new("Metric".to_string())
                     variant=FieldVariant::Borderless error=l("Units differ from the job", "Одиниці не збігаються із завданням")

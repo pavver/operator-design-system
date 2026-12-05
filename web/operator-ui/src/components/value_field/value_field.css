@@ -222,8 +222,6 @@
 .op-calendar { font-size: var(--op-field-font-size, var(--op-type-body-size)); line-height: var(--op-field-line-height, var(--op-type-body-line)); }
 .op-calendar-weekday { font-size: var(--op-field-caption-font-size, var(--op-type-caption-size)); line-height: var(--op-field-caption-line-height, var(--op-type-caption-line)); }
 
-.op-value-field .op-field-append { margin-left: 0; }
-
 /* ClockPicker. The dial, its centre, the hand tip and the selected number are round. */
 .op-clock-picker {
   display: flex;

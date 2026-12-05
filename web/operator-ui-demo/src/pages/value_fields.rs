@@ -126,13 +126,13 @@ pub fn value_fields() -> AnyView {
                 <TimeField value=RwSignal::new(27_000_u32) label=l("Time", "Час") height=12.0 font_size=16.0
                     before=|| view! { <Icon icon=icons::INFO/> }/>
                 <DateTimeField value=when label=l("Start date", "Дата початку") height=12.0 icon_size=6.0 calendar_cell_size=10.0
-                    picker_label=l("Open calendar", "Відкрити календар") append=|| view! { <span>"local"</span> }/>
+                    picker_label=l("Open calendar", "Відкрити календар") append=|| view! { <span class="op-field-affix">"local"</span> }/>
                 <ColorField value=color label=l("Colour", "Колір") height=12.0 preview_size=6.0 swatch_size=10.0
                     plane_height=32.0 bar_height=8.0 before=|| view! { <Icon icon=icons::INFO/> }/>
                 <ParsedField value=RwSignal::new(42_i32) format=Callback::new(|v: i32| v.to_string())
                     parse=Callback::new(|text: String| text.parse::<i32>().ok())
                     label=l("Custom parser", "Власний парсер") height=12.0 padding_x=4.0
-                    append=|| view! { <span>{l("items", "елементів")}</span> }/>
+                    append=|| view! { <span class="op-field-affix">{l("items", "елементів")}</span> }/>
                 <Calendar selected=Signal::stored(Some((2026, 11, 17))) on_pick=Callback::new(|_| {})
                     cell_size=8.0 padding=3.0 next_label=l("Next month", "Наступний місяць")
                     footer=|| view! { <span>{l("Choose a day", "Виберіть день")}</span> }/>
@@ -148,7 +148,7 @@ pub fn value_fields() -> AnyView {
                     label_slot=|| view! { <span class="op-t-caption">{l("Start (label slot)", "Початок (слот підпису)")}</span> }
                     hint_slot=|| view! { <span class="op-t-caption demo-muted">{l("Hint slot", "Слот підказки")}</span> }/>
                 <DateTimeField value=when label=l("Inner slots", "Внутрішні слоти")
-                    prepend=|| view! { <Icon icon=icons::INFO/> } append=|| view! { <span>"UTC"</span> }/>
+                    prepend=|| view! { <Icon icon=icons::INFO/> } append=|| view! { <span class="op-field-affix">"UTC"</span> }/>
             </div>
         </Example>
         <Example title="Inline DurationPicker and Calendar" note="The pickers alone, with header and footer slots and every metric at a non-default value." block=true>

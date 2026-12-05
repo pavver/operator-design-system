@@ -21,7 +21,10 @@
   height: var(--op-language-picker-flag-height, calc(var(--op-du) * 4));
   overflow: hidden;
   box-sizing: border-box;
+  margin-right: var(--op-dim-pad-tight);
 }
+/* Inner slots sit flush against the box edge, so a leading flag keeps the box padding itself. */
+.op-field-prepend > .op-language-picker-flag:first-child { margin-left: var(--op-field-padding-x, var(--op-dim-pad-card)); }
 
 .op-language-picker-flag::after {
   content: "";

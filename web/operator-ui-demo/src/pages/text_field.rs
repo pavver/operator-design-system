@@ -51,17 +51,17 @@ pub fn text_field() -> AnyView {
             <div class="demo-stack demo-narrow">
                 <TextField value=RwSignal::new(String::new()) placeholder="bracket.nc" label=l("Search", "Пошук")
                     prepend=|| view! { <Icon icon=icons::SEARCH/> }
-                    append=|| view! { <span>".nc"</span> }
+                    append=|| view! { <span class="op-field-affix">".nc"</span> }
                     before=|| view! { <Icon icon=icons::INFO/> }
                     after=|| view! { <IconButton icon=icons::SETTINGS label="Settings"/> }/>
                 <TextField value=RwSignal::new("1200".to_string()) placeholder=""
-                    prepend=|| view! { <span>"F"</span> }
-                    append=|| view! { <span>"mm/min"</span> }
+                    prepend=|| view! { <span class="op-field-affix">"F"</span> }
+                    append=|| view! { <span class="op-field-affix">"mm/min"</span> }
                     label_slot=|| view! { <span class="op-t-caption">{l("Feed (custom label slot)", "Подача (власний слот підпису)")}</span> }
                     hint_slot=|| view! { <span class="op-t-caption demo-muted">{l("Custom hint slot", "Власний слот підказки")}</span> }/>
                 <TextField value=RwSignal::new("hunter2".to_string()) placeholder="" password=true label=l("Password", "Пароль")
                     prepend=|| view! { <Icon icon=icons::INFO/> }
-                    append=|| view! { <span>"8+"</span> }/>
+                    append=|| view! { <span class="op-field-affix">"8+"</span> }/>
                 <TextField value=RwSignal::new("Gate-South".to_string()) initial_value=RwSignal::new("Gate-North".to_string()) placeholder="" label=l("Modified value", "Змінене значення")
                     on_save=AsyncAction::new(|_v: String| async move { ActionResult::Success })
                     append=|| view! { <Icon icon=icons::INFO/> }/>

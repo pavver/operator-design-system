@@ -70,6 +70,7 @@ pub fn ukrainian(key: &str) -> Option<&'static str> {
         "Compact" => "Компактний вигляд",
         "Label and hint" => "Підпис і підказка",
         "Borderless" => "Без рамки",
+        "Borderless in a table" => "Без рамки в таблиці",
         "Slots" => "Слоти",
         "Custom control" => "Власний елемент керування",
         "Current palette" => "Поточна палітра",

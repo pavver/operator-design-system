@@ -33,7 +33,7 @@ pub fn text_area() -> AnyView {
                 min_rows=2 max_length=240 resize_label=l("Drag to resize", "Потягніть, щоб змінити розмір")
                 before=|| view! { <Icon icon=icons::INFO/> }
                 height=30.0 slot_size=12.0 gap=1.0 font_size=18.0 grip_size=3.0 counter_gap=1.5 caption_font_size=15.0 caption_line_height=19.0
-                prepend=|| view! { <Icon icon=icons::SETTINGS/> } append=|| view! { <span>"txt"</span> }
+                prepend=|| view! { <Icon icon=icons::SETTINGS/> } append=|| view! { <span class="op-field-affix">"txt"</span> }
                 after=|| view! { <IconButton icon=icons::DELETE label="Clear"/> }
                 label_slot=|| view! { <span class="op-t-caption">"Label slot"</span> }
                 hint_slot=|| view! { <span class="op-t-caption demo-muted">"Hint slot"</span> }/>

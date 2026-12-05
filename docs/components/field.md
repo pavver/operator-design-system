@@ -12,7 +12,7 @@ TextField, SearchField, the value fields and Combobox are built on it, and an ap
 | Label | `caption` type in `text_secondary` above the box; `accent` while the box is focused. |
 | Hint, error | `caption` type below the box; the error uses `error` and draws a standard `error` outline on the box. |
 | Gaps | `--op-field-gap` between label, row and hint, default `gap_micro`; `--op-field-slot-gap` between the box and the `before`/`after` slots, default `gutter`. |
-| Inner slots | `prepend` and `append` sit inside the box with `pad_tight` towards the control; a slot holding only an icon keeps the box padding (`--op-field-padding-x`) towards the control, so the icon is centered between the edge and the text. |
+| Inner slots | `prepend` and `append` have no spacing of their own: with an element inside, the slot sits flush against the box edge and its content sizes itself, so a custom control can reach the border. An `Icon` gets a square cell `--op-field-slot-size` wide with the icon centered, like the reveal button. Text wrapped in `op-field-affix` keeps the box padding (`--op-field-padding-x`) towards the edge and `pad_tight` towards the control. Bare text without an element keeps the box padding and `pad_tight`. |
 
 ## Variants
 
@@ -62,7 +62,7 @@ TextField, SearchField, the value fields and Combobox are built on it, and an ap
 
 | Slot | Place |
 | :--- | :--- |
-| `prepend`, `append` | Inside the box, before and after the control. |
+| `prepend`, `append` | Inside the box, before and after the control, flush against the edge. Wrap text in `<span class="op-field-affix">`. |
 | `before`, `after` | Outside the box, on the same row. |
 | `label_slot` | Replaces the label. |
 | `hint_slot` | Replaces the hint and error line. |
@@ -76,4 +76,4 @@ TextField, SearchField, the value fields and Combobox are built on it, and an ap
 
 ## Live examples
 
-The Field demo shows label and hint, an error, borderless styling, all four surrounding slots, inner slots with text and with icons, a borderless field with an outer button, and a custom native slider control.
+The Field demo shows label and hint, an error, a table of work offsets made of borderless fields (focus, an error and a disabled row), all four surrounding slots, inner slots with text and with icons, a borderless field with an outer button, and a custom native slider control.

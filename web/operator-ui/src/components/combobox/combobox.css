@@ -27,4 +27,3 @@
 
 .op-combo-detail, .op-combo-section { font-size: var(--op-field-detail-font-size, var(--op-type-caption-size)); line-height: var(--op-field-detail-line-height, var(--op-type-caption-line)); }
 
-.op-combobox .op-field-append { margin-left: 0; }

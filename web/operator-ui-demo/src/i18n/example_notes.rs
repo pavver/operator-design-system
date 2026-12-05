@@ -158,6 +158,9 @@ pub fn ukrainian(key: &str) -> Option<&'static str> {
         "The mode applies to the examples inside this box: full, reduced (fades only) or off." => {
             "Режим діє на приклади в цій рамці: повний, зменшений (лише згасання) або вимкнений."
         }
+        "Work offsets G54: each value is a borderless field that reads as table text until it is focused. Z holds an invalid value; B is locked." => {
+            "Робочі зміщення G54: кожне значення — поле без рамки, яке виглядає як текст таблиці, доки не отримає фокус. У Z неправильне значення, B заблоковано."
+        }
         "Field owns the shell; the caller owns the control and its state." => {
             "Field відповідає за оболонку; викликальний код — за елемент керування та його стан."
         }
