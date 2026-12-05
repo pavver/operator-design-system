@@ -1,0 +1,11 @@
+date = "2026-12-05T17:30:00Z"
+status = "draft"
+kind = "docs"
+
+[en]
+summary = "Demo slot icons now match their field (lock, search, filter, edit, colour) instead of a generic info icon that invited a hover; the Field page shows the accessible pattern for an explanation: an info IconButton inside a Tooltip in the `after` slot."
+check = "On the Field page, *Info with a tooltip*: hovering or tabbing to the info button shows the tooltip. Field, TextField, value fields, Combobox, DropdownMenu and other field demos no longer use the info icon in slots."
+
+[uk]
+summary = "Іконки в слотах демо тепер відповідають своєму полю (замок, пошук, фільтр, редагування, колір) замість загальної іконки «інфо», яка спонукала навести курсор; сторінка Field показує доступний спосіб пояснення: IconButton «інфо» всередині Tooltip у слоті `after`."
+check = "На сторінці Field у *Інфо з підказкою*: наведення курсора або перехід клавішею Tab на кнопку «інфо» показує підказку. Демо Field, TextField, полів значень, Combobox, DropdownMenu та інших полів більше не використовують іконку «інфо» у слотах."

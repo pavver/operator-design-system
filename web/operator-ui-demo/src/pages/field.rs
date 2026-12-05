@@ -6,7 +6,7 @@ use leptos::prelude::*;
 use operator_ui::prelude::*;
 
 pub fn field() -> AnyView {
-    let focus = [(); 6].map(|_| RwSignal::new(false));
+    let focus = [(); 7].map(|_| RwSignal::new(false));
     let state = move |i: usize| focus_state(focus[i]);
     let device_label = l("Device name", "Назва пристрою");
     let address_label = l("Address", "Адреса");
@@ -36,12 +36,12 @@ pub fn field() -> AnyView {
                 <OffsetRow axis="B" value="0.000" unit="deg" locked=true/>
             </div>
         </Example>
-        <Example title="Slots" note="Outer slots, inner text slots, and inner icon slots; an icon keeps the box padding towards the text." block=true>
+        <Example title="Slots" note="Outer slots, inner text slots, and inner icon slots; inner slots sit flush against the edge, an icon gets a square cell and text uses `op-field-affix`." block=true>
             <div class="demo-stack">
                 <Field state=state(2) label=amount_label
                     prepend=|| view! { <span class="op-field-affix">"$"</span> }
                     append=|| view! { <span class="op-field-affix">"USD"</span> }
-                    before=|| view! { <Icon icon=icons::INFO/> }
+                    before=|| view! { <Icon icon=icons::EDIT/> }
                     after=|| view! { <span>{l("net", "нетто")}</span> }
                     metrics=FieldMetrics { height: 12.0.into(), padding_x: 4.0.into(), slot_size: 12.0.into(), gap: 2.0.into(), slot_gap: 3.0.into(), font_size: 16.0.into() }
                 >
@@ -49,7 +49,7 @@ pub fn field() -> AnyView {
                 </Field>
                 <Field state=state(3) label=l("Search", "Пошук")
                     prepend=|| view! { <Icon icon=icons::SEARCH/> }
-                    append=|| view! { <Icon icon=icons::INFO/> }
+                    append=|| view! { <Icon icon=icons::FILTER_LIST/> }
                 >
                     <input class="op-field-input" aria-label="Search" on:focus=move |_| focus[3].set(true) on:blur=move |_| focus[3].set(false) placeholder="bracket.nc"/>
                 </Field>
@@ -63,6 +63,19 @@ pub fn field() -> AnyView {
                     <input class="op-field-input" inputmode="decimal" aria-label="Feed" on:focus=move |_| focus[4].set(true) on:blur=move |_| focus[4].set(false) value="1200"/>
                 </Field>
             </div>
+        </Example>
+        <Example title="Info with a tooltip" note="An explanation icon is an IconButton inside a Tooltip, so it is reachable by pointer and keyboard. A plain Icon in a slot is decoration only." block=true>
+            <Field state=state(6) label=l("Spindle limit", "Обмеження шпинделя")
+                append=|| view! { <span class="op-field-affix">"rpm"</span> }
+                after=|| view! {
+                    <Tooltip text=l("Highest speed the job may request; higher S words are clamped.", "Найвища швидкість, яку може запросити програма; більші значення S обмежуються.")>
+                        <IconButton icon=icons::INFO label=l("About the spindle limit", "Про обмеження шпинделя")/>
+                    </Tooltip>
+                }
+            >
+                <input class="op-field-input" inputmode="numeric" aria-label="Spindle limit" value="18000"
+                    on:focus=move |_| focus[6].set(true) on:blur=move |_| focus[6].set(false)/>
+            </Field>
         </Example>
         <Example title="Custom control" note="Field owns the shell; the caller owns the control and its state." block=true>
             <Field state=state(5) label=level_label hint=l("A native slider inside Field", "Звичайний повзунок усередині Field")>

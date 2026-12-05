@@ -78,7 +78,7 @@ pub fn language_picker() -> AnyView {
                     flag_width=8.0
                     flag_height=5.33
                     width=60.0
-                    prepend=|| view! { <Icon icon=icons::INFO/> } append=|| view! { <span class="op-field-affix">"UI"</span> }
+                    prepend=|| view! { <Icon icon=icons::EDIT/> } append=|| view! { <span class="op-field-affix">"UI"</span> }
                     before=|| view! { <Icon icon=icons::SETTINGS/> } after=|| view! { <span class="op-t-caption">"lang"</span> }
                     label_slot=|| view! { <span class="op-t-caption">"Label slot"</span> }
                     hint_slot=|| view! { <span class="op-t-caption demo-muted">"Hint slot"</span> }

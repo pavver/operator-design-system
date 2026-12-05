@@ -26,7 +26,7 @@ pub fn dropdown() -> AnyView {
             <DropdownMenu options=vec!["Low".into(), "Medium".into(), "High".into()] selected=RwSignal::new("Medium".to_string())
                 label=l("Quality", "Якість") aria_label=l("Select quality", "Виберіть якість")
                 height=12.0 padding_x=4.0 row_height=10.0 max_height=30.0
-                prepend=|| view! { <Icon icon=icons::INFO/> }
+                prepend=|| view! { <Icon icon=icons::SETTINGS/> }
                 option=Callback::new(|item: String| view! { <strong>{item}</strong> }.into_any())
                 footer=|| view! { <span>{l("Select one option", "Виберіть один варіант")}</span> }/>
         </Example>
@@ -35,7 +35,7 @@ pub fn dropdown() -> AnyView {
                 <DropdownMenu options=vec!["G54".into(), "G55".into(), "G56".into()] selected=RwSignal::new("G54".to_string())
                     label=l("Work offset", "Робоча система") hint=l("Applies to the next job", "Діє для наступного завдання")
                     prepend=|| view! { <Icon icon=icons::SETTINGS/> } append=|| view! { <span class="op-field-affix">"WCS"</span> }
-                    before=|| view! { <Icon icon=icons::INFO/> } after=|| view! { <IconButton icon=icons::REFRESH label="Refresh"/> }/>
+                    before=|| view! { <Icon icon=icons::FILTER_LIST/> } after=|| view! { <IconButton icon=icons::REFRESH label="Refresh"/> }/>
                 <DropdownMenu options=vec!["Metric".into(), "Imperial".into()] selected=RwSignal::new("Metric".to_string())
                     variant=FieldVariant::Borderless error=l("Units differ from the job", "Одиниці не збігаються із завданням")
                     label_slot=|| view! { <span class="op-t-caption">{l("Units (label slot)", "Одиниці (слот підпису)")}</span> }/>

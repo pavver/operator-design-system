@@ -119,16 +119,16 @@ pub fn value_fields() -> AnyView {
             <div class="demo-grid-2">
                 <NumberField value=RwSignal::new(Some(12.0)) label=l("Amount", "Кількість")
                     height=12.0 padding_x=4.0 unit_gap=2.0 unit=Signal::stored("kg".to_string())
-                    prepend=|| view! { <Icon icon=icons::INFO/> }/>
+                    prepend=|| view! { <Icon icon=icons::EDIT/> }/>
                 <DurationField value=RwSignal::new(90_000_i64) label=l("Duration", "Тривалість")
                     height=12.0 gap=2.0 minute_unit=l("m", "хв") second_unit=l("s", "с")
                     after=|| view! { <span>{l("elapsed", "минуло")}</span> }/>
                 <TimeField value=RwSignal::new(27_000_u32) label=l("Time", "Час") height=12.0 font_size=16.0
-                    before=|| view! { <Icon icon=icons::INFO/> }/>
+                    before=|| view! { <Icon icon=icons::SETTINGS/> }/>
                 <DateTimeField value=when label=l("Start date", "Дата початку") height=12.0 icon_size=6.0 calendar_cell_size=10.0
                     picker_label=l("Open calendar", "Відкрити календар") append=|| view! { <span class="op-field-affix">"local"</span> }/>
                 <ColorField value=color label=l("Colour", "Колір") height=12.0 preview_size=6.0 swatch_size=10.0
-                    plane_height=32.0 bar_height=8.0 before=|| view! { <Icon icon=icons::INFO/> }/>
+                    plane_height=32.0 bar_height=8.0 before=|| view! { <Icon icon=icons::COLORIZE/> }/>
                 <ParsedField value=RwSignal::new(42_i32) format=Callback::new(|v: i32| v.to_string())
                     parse=Callback::new(|text: String| text.parse::<i32>().ok())
                     label=l("Custom parser", "Власний парсер") height=12.0 padding_x=4.0
@@ -148,7 +148,7 @@ pub fn value_fields() -> AnyView {
                     label_slot=|| view! { <span class="op-t-caption">{l("Start (label slot)", "Початок (слот підпису)")}</span> }
                     hint_slot=|| view! { <span class="op-t-caption demo-muted">{l("Hint slot", "Слот підказки")}</span> }/>
                 <DateTimeField value=when label=l("Inner slots", "Внутрішні слоти")
-                    prepend=|| view! { <Icon icon=icons::INFO/> } append=|| view! { <span class="op-field-affix">"UTC"</span> }/>
+                    prepend=|| view! { <Icon icon=icons::SETTINGS/> } append=|| view! { <span class="op-field-affix">"UTC"</span> }/>
             </div>
         </Example>
         <Example title="Inline DurationPicker and Calendar" note="The pickers alone, with header and footer slots and every metric at a non-default value." block=true>

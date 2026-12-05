@@ -143,8 +143,8 @@ pub fn ukrainian(key: &str) -> Option<&'static str> {
         "With an exit, the previous panel fades out in the same place while the next one enters." => {
             "Із переходом зникнення попередня панель згасає на тому самому місці, поки входить наступна."
         }
-        "Outer slots, inner text slots, and inner icon slots; an icon keeps the box padding towards the text." => {
-            "Зовнішні слоти, внутрішні текстові слоти та слоти з іконками; іконка тримає до тексту відступ поля."
+        "Outer slots, inner text slots, and inner icon slots; inner slots sit flush against the edge, an icon gets a square cell and text uses `op-field-affix`." => {
+            "Зовнішні слоти, внутрішні текстові слоти та слоти з іконками; внутрішні слоти прилягають до краю, іконка отримує квадратну комірку, а текст використовує `op-field-affix`."
         }
         "Pick a preset and a side, then hide and show the card. Grow scales out of the side; expand with start or end reveals the width." => {
             "Виберіть пресет і бік, потім сховайте й покажіть картку. Grow масштабується з боку; expand зі start чи end відкриває ширину."
@@ -160,6 +160,9 @@ pub fn ukrainian(key: &str) -> Option<&'static str> {
         }
         "Work offsets G54: each value is a borderless field that reads as table text until it is focused. Z holds an invalid value; B is locked." => {
             "Робочі зміщення G54: кожне значення — поле без рамки, яке виглядає як текст таблиці, доки не отримає фокус. У Z неправильне значення, B заблоковано."
+        }
+        "An explanation icon is an IconButton inside a Tooltip, so it is reachable by pointer and keyboard. A plain Icon in a slot is decoration only." => {
+            "Іконка пояснення — це IconButton усередині Tooltip, тож до неї можна дістатися і мишею, і клавіатурою. Звичайна Icon у слоті лише декоративна."
         }
         "Field owns the shell; the caller owns the control and its state." => {
             "Field відповідає за оболонку; викликальний код — за елемент керування та його стан."
