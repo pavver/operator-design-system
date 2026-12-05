@@ -1,0 +1,11 @@
+date = "2026-12-05T18:10:00Z"
+status = "draft"
+kind = "fix"
+
+[en]
+summary = "After a mouse click on the anchor the tooltip comes back: while the pointer stays over the anchor it opens again `tooltip_show_delay` after the button is released, instead of staying hidden until the pointer leaves and re-enters."
+check = "On the Tooltip page, click an anchor and keep the pointer on it: the tooltip hides on press and returns about 500 ms after release; moving away closes it at once."
+
+[uk]
+summary = "Після кліку мишею по якорю підказка повертається: поки курсор лишається над якорем, вона знову відкривається через `tooltip_show_delay` після відпускання кнопки, а не лишається схованою до повторного наведення."
+check = "На сторінці Tooltip клацніть по якорю й тримайте курсор на ньому: підказка ховається при натисканні й повертається приблизно через 500 мс після відпускання; відведення курсора закриває її одразу."

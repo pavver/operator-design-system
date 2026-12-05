@@ -83,6 +83,8 @@ pub fn Tooltip(
     let show_job = JobToken::new();
     let pressed = RwSignal::new(false);
     let long_pressed = StoredValue::new(false);
+    // Whether a mouse pointer is over the anchor; a click hides the tooltip and it returns after the delay.
+    let hovered = StoredValue::new(false);
 
     let show = move || {
         if !enabled.get_untracked()
@@ -130,11 +132,13 @@ pub fn Tooltip(
             class="op-tooltip-anchor"
             on:pointerenter=move |e| {
                 if e.pointer_type() == "mouse" {
+                    hovered.set_value(true);
                     show_later(delay_ms);
                 }
             }
             on:pointerleave=move |e| {
                 if e.pointer_type() == "mouse" {
+                    hovered.set_value(false);
                     hide();
                 }
             }
@@ -158,6 +162,9 @@ pub fn Tooltip(
             }
             on:pointerup=move |e| {
                 if e.pointer_type() == "mouse" {
+                    if hovered.get_value() {
+                        show_later(delay_ms);
+                    }
                     return;
                 }
                 pressed.set(false);

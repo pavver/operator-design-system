@@ -26,14 +26,14 @@ It names an icon-only button or explains an abbreviation; it never holds interac
 * Scrolling the page or another container outside the tooltip closes it; scrolling inside it does not.
 ### Opening
 
-* Mouse: opens after `tooltip_show_delay` (`500 ms`) of hover; leaving the anchor closes it at once.
+* Mouse: opens after `tooltip_show_delay` (`500 ms`) of hover; leaving the anchor closes it at once. A click closes it; while the pointer stays over the anchor it opens again `tooltip_show_delay` after the button is released.
 * Keyboard: opens when the anchor receives focus and closes on blur or Escape.
 * Touch: a `long_press` (`500 ms`) opens it; it closes `3500 ms` after the finger lifts.
 * A long press that opened the tooltip does not also activate the anchor.
 * A press anywhere outside the anchor closes it.
 * An empty text or a disabled tooltip never opens.
 * The native browser tooltip (`title` attribute) is never used, so only one tooltip can appear.
-* [IconButton](icon-button.md) shows its `label` in a tooltip on its own; wrapping it in a `Tooltip` replaces that text instead of adding a second tooltip.
+* [IconButton](icon-button.md) shows its `label` in a tooltip on its own; wrapping it in a `Tooltip` replaces that text instead of adding a second tooltip, and inside a [HoverCard](hover-card.md) the card replaces it.
 
 ### Placement
 
