@@ -1,0 +1,11 @@
+date = "2026-12-05T17:10:00Z"
+status = "draft"
+kind = "fix"
+
+[en]
+summary = "A focused field with an explicit `error` shows the accent focus outline instead of the red error outline; the error text stays below the box and the error outline returns on blur."
+check = "On the Field page, focus the Address field in *Error* and the Z cell in *Borderless in a table*: the outline turns accent, the error text stays red; leaving the field brings the red outline back."
+
+[uk]
+summary = "Поле з явним `error` у фокусі показує акцентний контур фокусу замість червоного контуру помилки; текст помилки лишається під полем, а контур помилки повертається після втрати фокусу."
+check = "На сторінці Field сфокусуйте поле Адреса в *Помилці* та комірку Z у *Без рамки в таблиці*: контур стає акцентним, текст помилки лишається червоним; після виходу з поля червоний контур повертається."

@@ -25,6 +25,7 @@ TextField, SearchField, the value fields and Combobox are built on it, and an ap
 
 * The box shows the state of the control as described in [states.md](../foundations/states.md): focused, disabled, pending (run segment), success and error.
 * An explicit `error` retains its outline in the borderless variant, including while idle or disabled.
+* While the control is focused the outline shows focus (`accent`) instead of the error; the error text stays below the box and the error outline returns on blur.
 * `error` replaces `hint`; both are announced (`role="alert"` for the error).
 * The field never owns the value; the wrapped control does.
 

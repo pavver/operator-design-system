@@ -61,7 +61,8 @@
 .op-field-root:has(.op-field[data-state="focused"]) > .op-field-label { color: var(--op-accent); }
 .op-field-bottom { font-size: var(--op-type-caption-size); line-height: var(--op-type-caption-line); color: var(--op-text-secondary); }
 .op-field-error { color: var(--op-error); }
-.op-field[data-error]::before { box-shadow: inset 0 0 0 var(--op-dim-border) var(--op-error); }
+/* Focus wins over an explicit error: the outline turns accent while editing; the error text stays below. */
+.op-field[data-error]:not([data-state="focused"])::before { box-shadow: inset 0 0 0 var(--op-dim-border) var(--op-error); }
 /* Slots inside the box: a square slot for icons, or content-sized text (prefix, unit). */
 .op-field-prepend, .op-field-append { display: flex; align-items: center; align-self: stretch; flex: none; color: var(--op-text-secondary); }
 /* Slots have no spacing of their own and sit flush against the box edge; the content owns its spacing. */
