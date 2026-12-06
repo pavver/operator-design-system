@@ -1,4 +1,5 @@
-//! DurationPicker: one column per unit with increase and decrease buttons and a number input.
+//! DurationPicker: one column per unit with increase and decrease buttons around a readout of the
+//! number over the unit name, styled like the ClockPicker readout.
 
 use super::parse::{DURATION_UNITS_MS, join_duration, split_duration};
 use crate::components::primitives::Icon;
@@ -41,6 +42,8 @@ pub fn DurationPicker(
     #[prop(optional, into)]
     decrease_label: MaybeProp<String>,
     #[prop(optional, into)] negative_label: MaybeProp<String>,
+    #[prop(optional, into)] positive_label: MaybeProp<String>,
+    #[prop(optional, into)] sign_label: MaybeProp<String>,
     #[prop(optional)] increase_icon: Option<IconData>,
     #[prop(optional)] decrease_icon: Option<IconData>,
     #[prop(optional, into)] padding: MaybeProp<f32>,
@@ -77,8 +80,18 @@ pub fn DurationPicker(
         "Decrease {unit}",
     );
     let negative_label = ui_text(negative_label, "duration-picker.negative", "Negative");
-    let increase_icon = ui_icon(increase_icon, "duration-picker.increase", icons::ADD);
-    let decrease_icon = ui_icon(decrease_icon, "duration-picker.decrease", icons::REMOVE);
+    let positive_label = ui_text(positive_label, "duration-picker.positive", "Positive");
+    let sign_label = ui_text(sign_label, "duration-picker.sign", "Sign");
+    let increase_icon = ui_icon(
+        increase_icon,
+        "duration-picker.increase",
+        icons::EXPAND_LESS,
+    );
+    let decrease_icon = ui_icon(
+        decrease_icon,
+        "duration-picker.decrease",
+        icons::EXPAND_MORE,
+    );
     let custom_style = root_style(
         vec![
             Metric::du("--op-field-popup-padding", padding),
@@ -128,6 +141,7 @@ pub fn DurationPicker(
                 >
                     {move || view! { <Icon icon=increase_icon.get() size=dim::ICON_SMALL attr:style=icon_style/> }}
                 </button>
+                <label class="op-duration-readout">
                 <input
                     node_ref=input
                     type="text"
@@ -172,7 +186,8 @@ pub fn DurationPicker(
                         }
                     }
                 />
-                <span class="op-duration-unit op-t-caption">{move || name.get()}</span>
+                <span class="op-duration-unit" aria-hidden="true">{move || name.get()}</span>
+                </label>
                 <button
                     type="button"
                     class="op-rippled op-duration-step"
@@ -190,16 +205,29 @@ pub fn DurationPicker(
             {header.run()}
             <div class="op-duration-columns">
                 {signed.then(|| view! {
-                    <button
-                        type="button"
-                        class="op-rippled op-duration-sign"
-                        aria-label=move || negative_label.get()
-                        aria-pressed=move || negative().to_string()
-                        disabled=move || !enabled.get()
-                        on:click=move |_| set(-value.get_untracked())
-                    >
-                        {move || if negative() { "−" } else { "+" }}
-                    </button>
+                    <div class="op-duration-column op-duration-sign-column" role="group" aria-label=move || sign_label.get()>
+                        <span class="op-duration-unit">{move || sign_label.get()}</span>
+                        <button
+                            type="button"
+                            class="op-rippled op-duration-sign"
+                            aria-label=move || positive_label.get()
+                            aria-pressed=move || (!negative()).to_string()
+                            disabled=move || !enabled.get()
+                            on:click=move |_| set(value.get_untracked().saturating_abs())
+                        >
+                            "+"
+                        </button>
+                        <button
+                            type="button"
+                            class="op-rippled op-duration-sign"
+                            aria-label=move || negative_label.get()
+                            aria-pressed=move || negative().to_string()
+                            disabled=move || !enabled.get()
+                            on:click=move |_| set(-value.get_untracked().saturating_abs())
+                        >
+                            "−"
+                        </button>
+                    </div>
                 })}
                 {(0..5).filter(|i| shown[*i]).map(column).collect_view()}
             </div>

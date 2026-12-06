@@ -6,8 +6,9 @@ Rectangular button that runs an async action and shows its outcome.
 
 * **Container:** owns the state border and the result background.
 * **Label:** optional icon followed by text.
-* **Status content:** spinner or result icon, drawn in place of the label.
-* **Ghost label:** an invisible copy of the label that keeps the width stable while status content is shown.
+* **Pending loader:** a spinner in the center that cross-fades into a segment running inside the border.
+* **Status content:** result icon or `pending_content`, drawn in place of the label.
+* **Ghost label:** invisible copies of the label and of `pending_content` that keep the width of the wider one while status content is shown.
 
 ## Geometry
 
@@ -25,12 +26,28 @@ Rectangular button that runs an async action and shows its outcome.
 | :--- | :--- | :--- | :--- |
 | `Idle` | `surface` | `text_primary` | `border` |
 | `Pressed` | `pressed` | `text_primary` | `border_strong` |
-| `Pending` | `surface` | Label, then the [delayed spinner](../foundations/states.md#delayed-spinner) | Running segment, unless disabled by `show_pending_border` |
+| `Pending` | `surface` | Nothing while the spinner turns, then the label or `pending_content` | `border`, with the [pending loader](#pending-loader) inside |
 | `Success` | `success` at 15% | `success` | Pulsing `success` |
 | `Error` | `error` at 15% | `error` | Pulsing `error` |
 | `Disabled` | `disabled_surface` | `text_disabled` | `disabled_border` |
 
-A **dangerous** button uses `error` content on `error` at 15% when idle, and `error` at 30% when pressed.
+## Variants
+
+`variant` sets the colors of the resting, hover, pressed and pending looks.
+Results, focus, selection and the disabled look are the same for every variant.
+
+| Variant | Use | Background | Content | Outline |
+| :--- | :--- | :--- | :--- | :--- |
+| `Standard` | Most actions. | `surface`; hover `hover`; pressed `pressed` | `text_primary` | `border`; hover and pressed `border_strong` |
+| `Primary` | The main action of a group, such as OK, Save or Next. | `accent`; hover mixed 12% and pressed 24% with `text_primary`, which raises the contrast with `on_accent` in both modes | `on_accent` | `accent` |
+| `Ghost` | Secondary actions in toolbars and dense panels. | Transparent; hover `hover`; pressed `pressed` | `text_primary` | None |
+| `Danger` | Destructive actions. | `error` at 15%; hover 22%; pressed 30% | `error` | `border`; hover and pressed `border_strong` |
+| `DangerSolid` | Irreversible actions that need the strongest warning. | `error`; hover mixed 12% and pressed 24% with `text_primary`, which raises the contrast with `on_accent` in both modes | `on_accent` | `error` |
+| `Success` | Confirming a good outcome, such as Accept. | `success` at 15%; hover 22%; pressed 30% | `success` | `border`; hover and pressed `border_strong` |
+| `Warning` | Proceeding despite a risk. | `warning` at 15%; hover 22%; pressed 30% | `warning` | `border`; hover and pressed `border_strong` |
+
+The running segment is the same in every variant: `pending` on the edge. On `Primary` and `DangerSolid` the edge under it turns into a `surface` ring while pending, because `pending` can match the fill, and the spinner uses the content color.
+A group shows at most one `Primary` button.
 
 ## Behavior
 
@@ -42,7 +59,18 @@ A **dangerous** button uses `error` content on `error` at 15% when idle, and `er
 3. The result then fades out over `500 ms`.
 
 With `keep_flash_icon_on_success`, a success keeps the check icon for the whole `800 ms`.
-A dangerous button ignores clicks during its result phase.
+
+### Pending loader
+
+ActionButton prototypes one loader in place of the running border segment and the [delayed spinner](../foundations/states.md#delayed-spinner); other controls keep those until it is adopted.
+
+1. On entering `Pending` the loader is a spinner of `icon_small` size and spinner stroke in the center, in place of the label.
+2. After `pending_handoff_delay` (`500 ms`) the spinner fades out over `pending_handoff` (`600 ms`), while a 25% segment with the same stroke width, running inside the `border` one lap per `pending_lap`, and the label or `pending_content` fade in.
+3. A request faster than `pending_handoff_delay` shows only the spinner, then the result.
+
+The loader is `pending`, or the content color on `Primary` and `DangerSolid`, since it always stays on the fill.
+With `show_pending_border = false` the spinner stays in the center until the result.
+`Danger` and `DangerSolid` buttons ignore clicks during their result phase.
 
 ## Link Mode
 
@@ -71,7 +99,7 @@ Use it when the press opens a page or an external resource rather than running a
 | `enabled` | bool | `true` |
 | `show_pending_border` | bool | `true` |
 | `keep_flash_icon_on_success` | bool | `false` |
-| `dangerous` | bool | `false` |
+| `variant` | `ButtonVariant` | `Standard` |
 | `on_click` | async `() -> ActionResult` | none |
 | `href` | string | none |
 | `new_tab` | bool | `false` |
@@ -87,6 +115,7 @@ Use it when the press opens a page or an external resource rather than running a
 | `leading` | slot | none |
 | `trailing` | slot | none |
 | `content` | slot | none |
+| `pending_content` | slot | label |
 | `loading_label` | reactive string | `action-button.loading` |
 | `success_label` | reactive string | `action-button.success` |
 | `error_label` | reactive string | `action-button.error` |
@@ -128,11 +157,15 @@ ActionButton and IconButton share `--op-button-*` variables for metrics and colo
 | `--op-button-background` | `var(--op-surface)` |
 | `--op-button-disabled-text` | `var(--op-text-disabled)` |
 | `--op-button-text` | `var(--op-text-primary)` |
+| `--op-button-primary` | `var(--op-accent)` |
+| `--op-button-on-solid` | `var(--op-on-accent)` |
+| `--op-button-warning` | `var(--op-warning)` |
 | Slot | Place |
 | :--- | :--- |
 | `leading` | Before the default content. |
 | `trailing` | After the default content. |
 | `content` | Replaces the default text or icon; pending and result feedback keep priority. |
+| `pending_content` | Replaces the label while pending, once the spinner has handed over to the border segment. |
 
 ### Strings
 
@@ -158,6 +191,8 @@ The demo page shows these examples:
 
 * **Customization**: Metric props and slots customize this instance; its translated string follows the language selector.
 * **Interactive**: Async action with a pending running border, a 500 ms result icon flash and a 300 ms tail. Clicks are blocked while pending.
+* **Pending content**: The spinner turns in place of the label, then fades into a segment inside the border. pending_content replaces the label from then on: here with a text and with an icon.
+* **Variants**: Each variant changes the idle, hover, pressed and pending colors; results, focus, selection and disabled look the same. The first button in a row runs an action.
 * **Static states**.
 * **Long text**.
 * **Link mode**: With href the button renders a real link: crawlers follow it, and middle-click, Ctrl+click, and the context menu work. Only Idle, Pressed, and Disabled apply.

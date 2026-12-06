@@ -167,6 +167,23 @@ pub fn Cell(label: &'static str, children: Children) -> impl IntoView {
     }
 }
 
+pub const VARIANTS: [(&str, ButtonVariant); 7] = [
+    ("Standard", ButtonVariant::Standard),
+    ("Primary", ButtonVariant::Primary),
+    ("Ghost", ButtonVariant::Ghost),
+    ("Danger", ButtonVariant::Danger),
+    ("Danger solid", ButtonVariant::DangerSolid),
+    ("Success", ButtonVariant::Success),
+    ("Warning", ButtonVariant::Warning),
+];
+
+/// States shown next to every button variant.
+pub const VARIANT_STATES: [(&str, ControlState); 3] = [
+    ("Pressed", ControlState::Pressed),
+    ("Pending", ControlState::Pending),
+    ("Success", ControlState::Success),
+];
+
 pub const STATES: [(&str, ControlState); 7] = [
     ("Idle", ControlState::Idle),
     ("Pressed", ControlState::Pressed),

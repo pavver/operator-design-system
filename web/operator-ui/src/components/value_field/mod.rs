@@ -7,7 +7,13 @@
 pub mod color_math;
 pub mod parse;
 mod parsed;
-#[cfg(feature = "duration-field")]
+#[cfg(any(
+    feature = "color-field",
+    feature = "date-time-field",
+    feature = "date-range-field",
+    feature = "duration-field",
+    feature = "time-field"
+))]
 mod picker_popup;
 // Reuse the popup helper without adding dropdown-menu as a value-field dependency.
 #[cfg(all(
@@ -58,7 +64,7 @@ mod time;
 #[cfg(any(feature = "date-time-field", feature = "date-range-field"))]
 pub use calendar::Calendar;
 #[cfg(feature = "time-field")]
-pub use clock::ClockPicker;
+pub use clock::{ClockHand, ClockPicker};
 #[cfg(feature = "color-field")]
 pub use color::ColorField;
 #[cfg(feature = "color-field")]

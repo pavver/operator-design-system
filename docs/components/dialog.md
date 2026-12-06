@@ -29,6 +29,7 @@ The dialog is a dynamic container and follows the clamp model from [units.md](..
   A non-dismissible dialog hides the close button and must be closed by an action.
 * Without `on_confirm`, buttons come from `actions` and the caller closes the dialog.
 * With `on_confirm`, the dialog adds Cancel and a confirm [ActionButton](action-button.md) after `actions`, and Cancel replaces the close button.
+  The confirm button is `Primary`, or `Danger` with `destructive`.
 * Confirm runs the action without closing the dialog.
   The dialog border and the confirm button enter `Pending`; Cancel is disabled and the dialog cannot be dismissed.
 * On **success** the dialog shows `Success` for `500 ms`, then closes immediately without a fade.
@@ -48,7 +49,7 @@ The dialog is a dynamic container and follows the clamp model from [units.md](..
 | `on_confirm` | async `() -> ActionResult` | none | Confirm action; adds Cancel and confirm buttons. |
 | `confirm_text` | string | `"OK"` | Confirm button label. |
 | `cancel_text` | string | `"Cancel"` | Cancel button label. |
-| `destructive` | bool | `false` | Dangerous confirm button. |
+| `destructive` | bool | `false` | Shows the confirm button as `Danger` instead of `Primary`. |
 | `alert` | bool | `false` | `alertdialog` role. |
 | `children` | view | required | Body. |
 | `enter` | `Transition` | fade-scale, `150 ms` | Enter transition, see [Motion](../foundations/motion.md#transitions). |

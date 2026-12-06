@@ -91,7 +91,7 @@ fn Panel() -> impl IntoView {
                     <ActionButton text="Syncing…" state=ControlState::Pending/>
                     <ActionButton text="Saved" state=ControlState::Success/>
                     <ActionButton text="Timeout" state=ControlState::Error/>
-                    <ActionButton text="Delete" dangerous=true/>
+                    <ActionButton text="Delete" variant=ButtonVariant::Danger/>
                     <ActionButton text="Unavailable" enabled=false/>
                 </div>
                 <TextField value=name placeholder="Device name" label="Device name"/>

@@ -2,9 +2,9 @@
 
 use crate::components::tooltip::{InsideTooltip, Tooltip};
 use crate::core::{
-    ActionResult, AsyncAction, ControlState, JobToken, Metric, PendingRun, Press, Slot, link_state,
-    root_class, root_style, sleep_ms, spawn_ripple, ui_icon, ui_text, use_pending_indicator,
-    use_state_visual,
+    ActionResult, AsyncAction, ButtonVariant, ControlState, JobToken, Metric, PendingRun, Press,
+    Slot, link_state, root_class, root_style, sleep_ms, spawn_ripple, ui_icon, ui_text,
+    use_pending_indicator, use_state_visual,
 };
 use leptos::prelude::*;
 use leptos::task::spawn_local;
@@ -28,6 +28,9 @@ pub fn IconButton(
     #[prop(optional, into)] loading: Signal<bool>,
     #[prop(optional, into)] on_click: Option<Callback<()>>,
     #[prop(optional, into)] on_async_click: Option<AsyncAction>,
+    /// Fill and icon colors; danger variants also ignore clicks during the result phase.
+    #[prop(optional)]
+    variant: ButtonVariant,
     /// Navigation target; switches the button to link mode.
     #[prop(optional, into)]
     href: Option<Signal<String>>,
@@ -90,7 +93,8 @@ pub fn IconButton(
         let link = view! {
             <a
                 class=root_class("op-sb op-sb-bg op-rippled op-icon-btn", class)
-            style=root_style(root_metrics, style)
+                data-variant=variant.as_attr()
+                style=root_style(root_metrics, style)
                 aria-label=move || label.get()
                 href=move || enabled.get().then(|| href.get())
                 target=new_tab.then_some("_blank")
@@ -138,6 +142,9 @@ pub fn IconButton(
     let clickable = move || has_action && enabled.get() && current.get() != ControlState::Pending;
 
     let run = move || {
+        if variant.is_danger() && current.get_untracked().is_result() {
+            return;
+        }
         if let Some(action) = on_async_click.clone() {
             let id = job.next();
             spawn_local(async move {
@@ -167,6 +174,7 @@ pub fn IconButton(
         <button
             type="button"
             class=root_class("op-sb op-sb-bg op-rippled op-icon-btn", class)
+            data-variant=variant.as_attr()
             style=root_style(root_metrics, style)
             aria-label=move || label.get()
             data-state=move || visual.state.get()

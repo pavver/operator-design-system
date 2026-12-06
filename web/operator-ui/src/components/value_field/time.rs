@@ -1,23 +1,21 @@
 //! TimeField: a time of day with a clock dial popup.
 
-use super::clock::ClockPicker;
+use super::clock::{ClockHand, ClockPicker};
 use super::parse::{format_time, parse_time};
 use super::parsed::ParsedField;
-use super::portal_style::{field_popup_label, field_popup_style};
+use super::picker_popup::{PickerActions, PickerPopup, caret, hand_at};
 use crate::components::field::{FieldMetrics, FieldVariant};
-use crate::components::popover::{Placement, Popover, PopoverAnchor};
-use crate::components::primitives::Icon;
+use crate::components::popover::{Placement, Popover};
 use crate::core::{ControlState, Metric, Slot, root_class, root_style, ui_icon, ui_text};
 use leptos::prelude::*;
-use operator_ui_tokens::{Icon as IconData, dim, icons};
-use std::sync::Arc;
+use operator_ui_tokens::{Icon as IconData, icons};
 
 /// Time-of-day input (`07:30`, `0730`, `7:30:15`) with a [`ClockPicker`] popup; the value is
 /// seconds since midnight.
 #[component]
 pub fn TimeField(
     value: RwSignal<u32>,
-    /// Always shows seconds.
+    /// Always shows seconds; the dial gets a seconds hand.
     #[prop(optional)]
     seconds: bool,
     /// Arrow Up/Down step in seconds; wraps around midnight.
@@ -34,6 +32,8 @@ pub fn TimeField(
     no_picker: bool,
     #[prop(optional, into)] picker_label: MaybeProp<String>,
     #[prop(optional, into)] popup_label: MaybeProp<String>,
+    #[prop(optional, into)] ok_label: MaybeProp<String>,
+    #[prop(optional, into)] cancel_label: MaybeProp<String>,
     #[prop(optional)] icon: Option<IconData>,
     #[prop(optional, into)] icon_size: MaybeProp<f32>,
     #[prop(optional, into)] popup_shadow_y: MaybeProp<f32>,
@@ -92,49 +92,24 @@ pub fn TimeField(
     ));
     metrics.push(Metric::du("--op-field-clock-size", clock_size));
     let custom_style = Signal::derive(root_style(metrics, style));
-    let open = RwSignal::new(false);
-    let popup_ref = NodeRef::<leptos::html::Div>::new();
-    field_popup_label(popup_ref, popup_label);
-    Effect::new(move |_| {
-        if blocked() {
-            open.set(false);
-        }
+    let popup = PickerPopup::new(custom_style, popup_label, blocked);
+    // The dial edits a draft; OK commits it. It starts on the hand of the part the caret is in.
+    let draft = RwSignal::new(value.get_untracked());
+    let hand = RwSignal::new(ClockHand::Hours);
+    let host = popup.host;
+    let on_open = Callback::new(move |()| {
+        draft.set(value.get_untracked());
+        hand.set(caret(host).map_or(ClockHand::Hours, |(text, at)| hand_at(&text, at)));
     });
-    let host = NodeRef::<leptos::html::Div>::new();
-    let popup_style = field_popup_style(host, open, custom_style);
-    let anchor = Signal::derive(move || {
-        host.get()
-            .map(|el| {
-                el.query_selector(".op-field")
-                    .ok()
-                    .flatten()
-                    .map(|field| PopoverAnchor::of(&field))
-                    .unwrap_or_else(|| PopoverAnchor::of(&el))
-            })
-            .unwrap_or(PopoverAnchor::Point { x: 0.0, y: 0.0 })
-    });
-    let trailing: Option<ChildrenFn> = (!no_picker).then(|| {
-        let f: ChildrenFn = Arc::new(move || {
-            view! {
-                <button
-                    type="button"
-                    class="op-rippled op-field-reveal"
-                    aria-label=move || picker_label.get()
-                    aria-expanded=move || open.get().to_string()
-                    disabled=blocked
-                    on:mousedown=|ev| ev.prevent_default()
-                    on:click=move |_| open.update(|o| *o = !*o)
-                >
-                    {move || view! { <Icon icon=icon.get() size=dim::ICON_FIELD attr:style="width:var(--op-field-icon-size, var(--op-dim-icon-field));height:var(--op-field-icon-size, var(--op-dim-icon-field));"/> }}
-                </button>
+    let trailing =
+        (!no_picker).then(|| popup.button(picker_label, icon, blocked, on_open, None, ""));
+    let ok = Callback::new(move |()| {
+        let next = draft.get_untracked();
+        if next != value.get_untracked() {
+            value.set(next);
+            if let Some(cb) = on_commit {
+                cb.run(next);
             }
-            .into_any()
-        });
-        f
-    });
-    let commit = Callback::new(move |v: u32| {
-        if let Some(cb) = on_commit {
-            cb.run(v);
         }
     });
     let format = Callback::new(move |v: u32| format_time(v, seconds));
@@ -145,7 +120,7 @@ pub fn TimeField(
         u32::try_from(next.rem_euclid(day)).unwrap_or(0)
     });
     view! {
-        <div class=root_class("op-value-anchor op-time-field", class) style=move || custom_style.get() node_ref=host>
+        <div class=root_class("op-value-anchor op-time-field", class) style=move || custom_style.get() node_ref=popup.host>
         <ParsedField
             value=value
             format=format
@@ -170,16 +145,17 @@ pub fn TimeField(
             trailing=trailing
         />
         </div>
-        <Popover family="value-fields" default_transition=crate::core::GROW_FROM_ANCHOR dismiss_on_scroll=true node_ref=popup_ref open=open anchor=anchor placement=Placement::BelowStart class="op-value-popup" role="dialog" label=popup_label.get()>
-            <div style=move || popup_style.get()>
+        <Popover family="value-fields" default_transition=crate::core::GROW_FROM_ANCHOR dismiss_on_scroll=true node_ref=popup.popup_ref open=popup.open anchor=popup.anchor placement=Placement::BelowStart class="op-value-popup" role="dialog" label=popup_label.get()>
+            <div class="op-picker-popup" style=move || popup.style.get()>
                 <ClockPicker
-                    value=value
+                    value=draft
                     hour12=hour12
                     minute_step=minute_step
+                    seconds=seconds
+                    hand=hand
                     enabled=Signal::derive(move || !blocked())
-                    on_commit=commit
-                    on_done=Callback::new(move |()| open.set(false))
                 />
+                <PickerActions open=popup.open on_ok=ok ok_label=ok_label cancel_label=cancel_label enabled=Signal::derive(move || !blocked())/>
             </div>
         </Popover>
     }

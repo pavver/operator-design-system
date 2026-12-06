@@ -18,7 +18,7 @@ pub fn confirm_dialog() -> AnyView {
     let custom_open = RwSignal::new(false);
     view! {
         <Example title="Destructive and neutral" note="Confirm runs async: success closes after 500 ms, error pulses and unlocks the dialog.">
-            <ActionButton text="Delete recording…" dangerous=true on_click=opener(delete_open)/>
+            <ActionButton text="Delete recording…" variant=ButtonVariant::Danger on_click=opener(delete_open)/>
             <ActionButton text="Reboot device…" on_click=opener(reboot_open)/>
             <ConfirmDialog
                 open=delete_open

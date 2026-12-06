@@ -1,0 +1,11 @@
+date = "2026-12-06T11:00:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "With `destructive=false` the confirm button is `Primary`; with `destructive` it stays `Danger`."
+check = "Open the non-destructive example: the confirm button has the accent fill; the destructive one keeps the red tint."
+
+[uk]
+summary = "Із `destructive=false` кнопка підтвердження має варіант `Primary`; з `destructive` вона лишається `Danger`."
+check = "Відкрийте приклад без `destructive`: кнопка підтвердження має акцентну заливку; руйнівний приклад зберігає червоний відтінок."

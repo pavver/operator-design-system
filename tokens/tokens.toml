@@ -112,6 +112,8 @@ pending_lap = 2000
 spinner_lap = 900
 pending_indicator_delay = 700
 pending_indicator_fade = 200
+pending_handoff_delay = 500
+pending_handoff = 600
 segment_slide = 150
 dialog_enter = 150
 fade = 150
@@ -139,11 +141,11 @@ overscroll_release = 300
 background = "#181818"
 surface = "#1F1F1F"
 surface_alt = "#141414"
-border = "#3A3A3A"
-border_strong = "#6E6E6E"
+border = "#595959"
+border_strong = "#7B7B7B"
 divider = "#2B2B2B"
-text_primary = "#CCCCCC"
-text_secondary = "#9D9D9D"
+text_primary = "#D5D5D5"
+text_secondary = "#B7B7B7"
 text_disabled = "#5A5A5A"
 icon = "#C5C5C5"
 icon_secondary = "#9D9D9D"
@@ -153,10 +155,10 @@ accent_muted = "#4A3820"
 on_accent = "#1A1205"
 on_media = "#FFFFFF"
 overlay_scrim = "#0000008C"
-success = "#8CBF6E"
+success = "#A1CB89"
 warning = "#DCC36A"
-error = "#E8664F"
-info = "#6FB3C8"
+error = "#F3ADA0"
+info = "#83BED0"
 pending = "#6FB3C8"
 hover = "#252525"
 pressed = "#2A2A2A"
@@ -186,7 +188,7 @@ toggle_cloud = "#FFFFFF"
 toggle_cloud_back = "#D9D9D9"
 toggle_star = "#FFFFFF"
 term_background = "#141414"
-term_foreground = "#CCCCCC"
+term_foreground = "#CDCDCD"
 term_black = "#000000"
 term_red = "#CD3131"
 term_green = "#0DBC79"
@@ -205,14 +207,14 @@ term_bright_cyan = "#29B8DB"
 term_bright_white = "#E5E5E5"
 syntax_keyword = "#E8A75A"
 syntax_string = "#9DBF7A"
-syntax_number = "#C99BD8"
-syntax_comment = "#6E7681"
-syntax_type = "#6FB3C8"
+syntax_number = "#CEA4DC"
+syntax_comment = "#9197A1"
+syntax_type = "#80BCCE"
 syntax_function = "#D8C27A"
-syntax_constant = "#E08C6A"
-syntax_property = "#8CB4E0"
-syntax_meta = "#A99BC9"
-syntax_punctuation = "#9D9D9D"
+syntax_constant = "#E6A388"
+syntax_property = "#90B7E1"
+syntax_meta = "#B9ADD3"
+syntax_punctuation = "#B3B3B3"
 
 [themes.operator.light]
 background = "#F8F8F8"
@@ -292,3 +294,123 @@ syntax_constant = "#A6461F"
 syntax_property = "#0451A5"
 syntax_meta = "#6A5A8C"
 syntax_punctuation = "#616161"
+
+# Contrast rules, checked in every palette on every generator run.
+# Values are APCA lightness contrast |Lc| (https://github.com/Myndex/apca-w3); a pair below its
+# level fails the build. Colors are token names or `mix(<token> <percent>%, <token>)`, the same
+# sRGB mix as CSS `color-mix`; a translucent color is composited over its background.
+# `cargo run -p operator-tokens -- --contrast` prints every measured pair.
+[contrast.levels]
+body_text = 75       # Body and label text.
+content_text = 60    # Secondary text and text on colored fills.
+large_text = 45      # Icons, comments and other non-body glyphs.
+non_text = 30        # Focus rings, selection outlines, strong borders.
+subtle = 15          # Dividers, borders and disabled content that must stay discernible.
+
+[[contrast.rule]]
+name = "Primary text"
+level = "body_text"
+fg = ["text_primary"]
+bg = ["background", "surface", "surface_alt", "hover", "pressed", "selection"]
+
+[[contrast.rule]]
+name = "Secondary text"
+level = "content_text"
+fg = ["text_secondary"]
+bg = ["background", "surface", "surface_alt", "hover"]
+
+[[contrast.rule]]
+name = "Icons"
+level = "large_text"
+fg = ["icon", "icon_secondary"]
+bg = ["background", "surface", "surface_alt", "hover", "pressed"]
+
+[[contrast.rule]]
+name = "Text on accent"
+level = "content_text"
+fg = ["on_accent"]
+bg = ["accent", "mix(accent 88%, text_primary)", "mix(accent 76%, text_primary)", "error", "mix(error 88%, text_primary)", "mix(error 76%, text_primary)"]
+
+[[contrast.rule]]
+name = "Signal text"
+level = "content_text"
+fg = ["success", "warning", "error", "info"]
+bg = ["background", "surface"]
+
+[[contrast.rule]]
+name = "Danger tint"
+level = "content_text"
+fg = ["error"]
+bg = ["mix(error 15%, surface)"]
+
+[[contrast.rule]]
+name = "Danger tint pressed"
+level = "large_text"
+fg = ["error"]
+bg = ["mix(error 22%, surface)", "mix(error 30%, surface)"]
+
+[[contrast.rule]]
+name = "Success tint"
+level = "content_text"
+fg = ["success"]
+bg = ["mix(success 15%, surface)"]
+
+[[contrast.rule]]
+name = "Success tint pressed"
+level = "large_text"
+fg = ["success"]
+bg = ["mix(success 22%, surface)", "mix(success 30%, surface)"]
+
+[[contrast.rule]]
+name = "Warning tint"
+level = "content_text"
+fg = ["warning"]
+bg = ["mix(warning 15%, surface)"]
+
+[[contrast.rule]]
+name = "Warning tint pressed"
+level = "large_text"
+fg = ["warning"]
+bg = ["mix(warning 22%, surface)", "mix(warning 30%, surface)"]
+
+[[contrast.rule]]
+name = "Accent marks"
+level = "non_text"
+fg = ["accent", "border_strong"]
+bg = ["background", "surface"]
+
+[[contrast.rule]]
+name = "Borders"
+level = "subtle"
+fg = ["border"]
+bg = ["background", "surface"]
+
+[[contrast.rule]]
+name = "Disabled content"
+level = "subtle"
+fg = ["text_disabled", "icon_disabled"]
+bg = ["disabled_surface", "surface"]
+
+[[contrast.rule]]
+name = "Code"
+level = "content_text"
+fg = ["syntax_keyword", "syntax_string", "syntax_number", "syntax_type", "syntax_function", "syntax_constant", "syntax_property", "syntax_meta", "syntax_punctuation"]
+bg = ["surface_alt"]
+
+[[contrast.rule]]
+name = "Code comments"
+level = "large_text"
+fg = ["syntax_comment"]
+bg = ["surface_alt"]
+
+[[contrast.rule]]
+name = "Terminal text"
+level = "body_text"
+fg = ["term_foreground"]
+bg = ["term_background"]
+
+[[contrast.rule]]
+name = "Pending segment"
+level = "non_text"
+fg = ["pending"]
+bg = ["background", "surface"]

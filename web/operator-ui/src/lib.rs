@@ -208,7 +208,7 @@ pub mod prelude {
     #[cfg(feature = "number-field")]
     pub use crate::components::value_field::NumberField;
     #[cfg(feature = "time-field")]
-    pub use crate::components::value_field::{ClockPicker, TimeField};
+    pub use crate::components::value_field::{ClockHand, ClockPicker, TimeField};
     #[cfg(feature = "color-field")]
     pub use crate::components::value_field::{ColorField, ColorMode, ColorPicker};
     #[cfg(feature = "date-range-field")]
@@ -246,8 +246,9 @@ pub mod prelude {
         provide_motion_settings, resolve_transition, use_presence,
     };
     pub use crate::core::{
-        ActionResult, AsyncAction, ControlState, Metric, ScopedSlot, Slot, UiIcons, UiStrings, du,
-        root_class, root_style, sleep_ms, tu, ui_icon, ui_text, use_pending_indicator,
+        ActionResult, AsyncAction, ButtonVariant, ControlState, Metric, ScopedSlot, Slot, UiIcons,
+        UiStrings, du, root_class, root_style, sleep_ms, tu, ui_icon, ui_text,
+        use_pending_indicator,
     };
     pub use operator_ui_tokens::{dim, icons, motion};
 }

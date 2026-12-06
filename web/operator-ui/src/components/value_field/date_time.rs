@@ -1,29 +1,26 @@
 //! DateTimeField and its month Calendar.
 
 use super::calendar::Calendar;
-use super::clock::ClockPicker;
+use super::clock::{ClockHand, ClockPicker};
 use super::parse::{LocalDateTime, format_date_time, parse_date_time};
 use super::parsed::ParsedField;
-use super::portal_style::{field_popup_label, field_popup_style};
+use super::picker_popup::{PickerActions, PickerPopup, caret, hand_at};
 use crate::components::field::FieldMetrics;
 use crate::components::field::FieldVariant;
-use crate::components::popover::{Placement, Popover, PopoverAnchor};
-use crate::components::primitives::Icon;
+use crate::components::popover::{Placement, Popover};
 use crate::core::{ControlState, Metric, Slot, root_class, root_style, ui_icon, ui_text};
 use leptos::prelude::*;
-use operator_ui_tokens::dim;
 use operator_ui_tokens::{Icon as IconData, icons};
-use std::sync::Arc;
 
 /// Local date and time input (`2026-11-17 07:30`) with a calendar for the date and a clock dial
 /// for the time.
 #[component]
 pub fn DateTimeField(
     value: RwSignal<LocalDateTime>,
-    /// Always shows seconds.
+    /// Always shows seconds; the dial gets a seconds hand.
     #[prop(optional)]
     seconds: bool,
-    /// Hides the clock dial; the popup holds the calendar alone and closes when a day is picked.
+    /// Hides the clock dial; the popup holds the calendar alone.
     #[prop(optional)]
     no_clock: bool,
     /// The dial shows 12 hours with AM and PM.
@@ -53,6 +50,8 @@ pub fn DateTimeField(
     #[prop(optional, into)] style: MaybeProp<String>,
     #[prop(optional, into)] picker_label: MaybeProp<String>,
     #[prop(optional, into)] popup_label: MaybeProp<String>,
+    #[prop(optional, into)] ok_label: MaybeProp<String>,
+    #[prop(optional, into)] cancel_label: MaybeProp<String>,
     #[prop(optional)] icon: Option<IconData>,
     #[prop(optional, into)] icon_size: MaybeProp<f32>,
     #[prop(optional, into)] popup_shadow_y: MaybeProp<f32>,
@@ -111,86 +110,62 @@ pub fn DateTimeField(
     let custom_style = Signal::derive(root_style(metrics, style));
     let format = Callback::new(move |v: LocalDateTime| format_date_time(v, seconds));
     let parse = Callback::new(move |t: String| parse_date_time(&t));
-    let open = RwSignal::new(false);
-    let popup_ref = NodeRef::<leptos::html::Div>::new();
-    field_popup_label(popup_ref, popup_label);
-    Effect::new(move |_| {
-        if blocked() {
-            open.set(false);
-        }
+    let popup = PickerPopup::new(custom_style, popup_label, blocked);
+    // The calendar and the dial edit a draft; OK commits it. The dial starts on the hand of the
+    // time part the caret is in.
+    let draft = RwSignal::new(value.get_untracked());
+    let hand = RwSignal::new(ClockHand::Hours);
+    let host = popup.host;
+    let on_open = Callback::new(move |()| {
+        draft.set(value.get_untracked());
+        let at = caret(host).and_then(|(text, at)| {
+            let space = text.find(' ')?;
+            (at > space).then(|| hand_at(&text[space + 1..], at - space - 1))
+        });
+        hand.set(at.unwrap_or(ClockHand::Hours));
     });
-    let host = NodeRef::<leptos::html::Div>::new();
-    let popup_style = field_popup_style(host, open, custom_style);
-    let anchor = Signal::derive(move || {
-        host.get()
-            .map(|el| {
-                el.query_selector(".op-field")
-                    .ok()
-                    .flatten()
-                    .map(|field| PopoverAnchor::of(&field))
-                    .unwrap_or_else(|| PopoverAnchor::of(&el))
-            })
-            .unwrap_or(PopoverAnchor::Point { x: 0.0, y: 0.0 })
-    });
+    let trailing = popup.button(picker_label, icon, blocked, on_open, None, "");
     let selected = Signal::derive(move || {
-        let v = value.get();
+        let v = draft.get();
         Some((v.year, v.month, v.day))
     });
     let pick = Callback::new(move |(y, m, d): (i32, u32, u32)| {
-        let current = value.get_untracked();
+        let current = draft.get_untracked();
         if let Some(next) = LocalDateTime::new(y, m, d, current.second_of_day) {
-            value.set(next);
-            if let Some(cb) = on_commit {
-                cb.run(next);
-            }
-        }
-        if no_clock {
-            open.set(false);
+            draft.set(next);
         }
     });
-    // The dial edits the time of day of the value.
-    let time = RwSignal::new(value.get_untracked().second_of_day);
+    // The dial edits the time of day of the draft.
+    let time = RwSignal::new(draft.get_untracked().second_of_day);
     Effect::new(move |_| {
-        let t = value.get().second_of_day;
+        let t = draft.get().second_of_day;
         if time.get_untracked() != t {
             time.set(t);
         }
     });
     Effect::new(move |_| {
         let t = time.get();
-        let current = value.get_untracked();
+        let current = draft.get_untracked();
         if current.second_of_day != t {
-            value.set(LocalDateTime {
+            draft.set(LocalDateTime {
                 second_of_day: t,
                 ..current
             });
         }
     });
-    let time_commit = Callback::new(move |_: u32| {
-        if let Some(cb) = on_commit {
-            cb.run(value.get_untracked());
+    let ok = Callback::new(move |()| {
+        let next = draft.get_untracked();
+        if next != value.get_untracked() {
+            value.set(next);
+            if let Some(cb) = on_commit {
+                cb.run(next);
+            }
         }
-    });
-    let trailing: ChildrenFn = Arc::new(move || {
-        view! {
-            <button
-                type="button"
-                class="op-rippled op-field-reveal"
-                aria-label=move || picker_label.get()
-                aria-expanded=move || open.get().to_string()
-                disabled=blocked
-                on:mousedown=|ev| ev.prevent_default()
-                on:click=move |_| open.update(|o| *o = !*o)
-            >
-                {move || view! { <Icon icon=icon.get() size=dim::ICON_FIELD attr:style="width:var(--op-field-icon-size, var(--op-dim-icon-field));height:var(--op-field-icon-size, var(--op-dim-icon-field));"/> }}
-            </button>
-        }
-        .into_any()
     });
     let months = StoredValue::new(month_names);
     let weekdays = StoredValue::new(weekday_names);
     view! {
-        <div class=root_class("op-value-anchor op-date-time-field", class) style=move || custom_style.get() node_ref=host>
+        <div class=root_class("op-value-anchor op-date-time-field", class) style=move || custom_style.get() node_ref=popup.host>
             <ParsedField
                 value=value
                 format=format
@@ -213,25 +188,28 @@ pub fn DateTimeField(
                 trailing=Some(trailing)
             />
         </div>
-        <Popover family="value-fields" default_transition=crate::core::GROW_FROM_ANCHOR dismiss_on_scroll=true node_ref=popup_ref open=open anchor=anchor placement=Placement::BelowStart gap=0.0 class="op-value-popup" role="dialog" label=popup_label.get()>
-            <div class="op-date-time-popup" style=move || popup_style.get()>
-            <Calendar
-                selected=selected
-                on_pick=pick
-                month_names=months.get_value().unwrap_or_default()
-                weekday_names=weekdays.get_value().unwrap_or_default()
-            />
-            {(!no_clock).then(|| view! {
-                <ClockPicker
-                    value=time
-                    hour12=hour12
-                    minute_step=minute_step
-                    enabled=Signal::derive(move || !blocked())
-                    on_commit=time_commit
-                    on_done=Callback::new(move |()| open.set(false))
-                    size=48.0
-                />
-            })}
+        <Popover family="value-fields" default_transition=crate::core::GROW_FROM_ANCHOR dismiss_on_scroll=true node_ref=popup.popup_ref open=popup.open anchor=popup.anchor placement=Placement::BelowStart gap=0.0 class="op-value-popup" role="dialog" label=popup_label.get()>
+            <div class="op-picker-popup" style=move || popup.style.get()>
+                <div class="op-date-time-popup">
+                    <Calendar
+                        selected=selected
+                        on_pick=pick
+                        month_names=months.get_value().unwrap_or_default()
+                        weekday_names=weekdays.get_value().unwrap_or_default()
+                    />
+                    {(!no_clock).then(|| view! {
+                        <ClockPicker
+                            value=time
+                            hour12=hour12
+                            minute_step=minute_step
+                            seconds=seconds
+                            hand=hand
+                            enabled=Signal::derive(move || !blocked())
+                            size=56.0
+                        />
+                    })}
+                </div>
+                <PickerActions open=popup.open on_ok=ok ok_label=ok_label cancel_label=cancel_label enabled=Signal::derive(move || !blocked())/>
             </div>
         </Popover>
     }

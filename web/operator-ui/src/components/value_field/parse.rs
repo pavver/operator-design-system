@@ -338,6 +338,20 @@ pub fn dial_minute(angle: f64, step: u32) -> u32 {
 /// A calendar day as `(year, month, day)`.
 pub type LocalDate = (i32, u32, u32);
 
+/// The month to show for `range` from the `shown` one: unchanged while it overlaps the range,
+/// otherwise the month of the range end nearest to it.
+pub fn month_toward(shown: (i32, u32), range: DateRange) -> (i32, u32) {
+    let start = (range.start.0, range.start.1);
+    let end = (range.end.0, range.end.1);
+    if shown < start {
+        start
+    } else if shown > end {
+        end
+    } else {
+        shown
+    }
+}
+
 /// The date `days` after 1970-01-01 (inverse of [`days_from_civil`]).
 pub fn civil_from_days(days: i64) -> LocalDate {
     let z = days + 719_468;

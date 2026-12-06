@@ -2,7 +2,9 @@
 
 use crate::components::action_button::ActionButton;
 use crate::components::primitives::Icon;
-use crate::core::{ActionResult, AsyncAction, Metric, Slot, root_class, root_style, ui_text};
+use crate::core::{
+    ActionResult, AsyncAction, ButtonVariant, Metric, Slot, root_class, root_style, ui_text,
+};
 use leptos::prelude::*;
 use operator_ui_tokens::dim;
 use operator_ui_tokens::{Icon as IconData, icons};
@@ -251,6 +253,7 @@ pub fn Wizard(
                                     view! {
                                         <ActionButton
                                             text=next_str.get()
+                                            variant=ButtonVariant::Primary
                                             on_click=handle_next_action.clone()
                                         />
                                     }.into_any()
@@ -258,6 +261,7 @@ pub fn Wizard(
                                     view! {
                                         <ActionButton
                                             text=finish_str.get()
+                                            variant=ButtonVariant::Primary
                                             on_click=finish_action
                                         />
                                     }.into_any()
@@ -265,6 +269,7 @@ pub fn Wizard(
                                     view! {
                                         <ActionButton
                                             text=finish_str.get()
+                                            variant=ButtonVariant::Primary
                                         />
                                     }.into_any()
                                 }

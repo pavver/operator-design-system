@@ -1,0 +1,11 @@
+date = "2026-12-05T20:10:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "The NumberField unit sits right after the value instead of at the box edge: the input is as wide as its text or placeholder, the unit follows at `unit_gap`, and the free space after it focuses the input. ParsedField gains a `suffix` prop for this."
+check = "On the value fields page: `21.5 °C` and `No limit kWh` read as one phrase; typing longer text pushes the unit right; a press in the empty part focuses the input; with steppers the unit keeps `unit_padding_x` before the buttons."
+
+[uk]
+summary = "Одиниця NumberField стоїть одразу після значення, а не біля краю поля: поле вводу завширшки зі свій текст або заповнювач, одиниця йде за ним на відстані `unit_gap`, а вільне місце після неї фокусує поле. ParsedField отримує для цього prop `suffix`."
+check = "На сторінці полів значень: `21.5 °C` і `Без обмеження kWh` читаються як одна фраза; довший текст відсуває одиницю праворуч; натискання на порожню частину фокусує поле; з кнопками кроку одиниця тримає `unit_padding_x` перед ними."

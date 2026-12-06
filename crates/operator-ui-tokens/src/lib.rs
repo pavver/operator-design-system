@@ -133,6 +133,8 @@ pub mod motion {
     pub const SPINNER_LAP_MS: u32 = 900;
     pub const PENDING_INDICATOR_DELAY_MS: u32 = 700;
     pub const PENDING_INDICATOR_FADE_MS: u32 = 200;
+    pub const PENDING_HANDOFF_DELAY_MS: u32 = 500;
+    pub const PENDING_HANDOFF_MS: u32 = 600;
     pub const SEGMENT_SLIDE_MS: u32 = 150;
     pub const DIALOG_ENTER_MS: u32 = 150;
     pub const FADE_MS: u32 = 150;
@@ -265,11 +267,11 @@ pub mod palettes {
         background: Rgba::new(24, 24, 24, 255),
         surface: Rgba::new(31, 31, 31, 255),
         surface_alt: Rgba::new(20, 20, 20, 255),
-        border: Rgba::new(58, 58, 58, 255),
-        border_strong: Rgba::new(110, 110, 110, 255),
+        border: Rgba::new(89, 89, 89, 255),
+        border_strong: Rgba::new(123, 123, 123, 255),
         divider: Rgba::new(43, 43, 43, 255),
-        text_primary: Rgba::new(204, 204, 204, 255),
-        text_secondary: Rgba::new(157, 157, 157, 255),
+        text_primary: Rgba::new(213, 213, 213, 255),
+        text_secondary: Rgba::new(183, 183, 183, 255),
         text_disabled: Rgba::new(90, 90, 90, 255),
         icon: Rgba::new(197, 197, 197, 255),
         icon_secondary: Rgba::new(157, 157, 157, 255),
@@ -279,10 +281,10 @@ pub mod palettes {
         on_accent: Rgba::new(26, 18, 5, 255),
         on_media: Rgba::new(255, 255, 255, 255),
         overlay_scrim: Rgba::new(0, 0, 0, 140),
-        success: Rgba::new(140, 191, 110, 255),
+        success: Rgba::new(161, 203, 137, 255),
         warning: Rgba::new(220, 195, 106, 255),
-        error: Rgba::new(232, 102, 79, 255),
-        info: Rgba::new(111, 179, 200, 255),
+        error: Rgba::new(243, 173, 160, 255),
+        info: Rgba::new(131, 190, 208, 255),
         pending: Rgba::new(111, 179, 200, 255),
         hover: Rgba::new(37, 37, 37, 255),
         pressed: Rgba::new(42, 42, 42, 255),
@@ -312,7 +314,7 @@ pub mod palettes {
         toggle_cloud_back: Rgba::new(217, 217, 217, 255),
         toggle_star: Rgba::new(255, 255, 255, 255),
         term_background: Rgba::new(20, 20, 20, 255),
-        term_foreground: Rgba::new(204, 204, 204, 255),
+        term_foreground: Rgba::new(205, 205, 205, 255),
         term_black: Rgba::new(0, 0, 0, 255),
         term_red: Rgba::new(205, 49, 49, 255),
         term_green: Rgba::new(13, 188, 121, 255),
@@ -331,14 +333,14 @@ pub mod palettes {
         term_bright_white: Rgba::new(229, 229, 229, 255),
         syntax_keyword: Rgba::new(232, 167, 90, 255),
         syntax_string: Rgba::new(157, 191, 122, 255),
-        syntax_number: Rgba::new(201, 155, 216, 255),
-        syntax_comment: Rgba::new(110, 118, 129, 255),
-        syntax_type: Rgba::new(111, 179, 200, 255),
+        syntax_number: Rgba::new(206, 164, 220, 255),
+        syntax_comment: Rgba::new(145, 151, 161, 255),
+        syntax_type: Rgba::new(128, 188, 206, 255),
         syntax_function: Rgba::new(216, 194, 122, 255),
-        syntax_constant: Rgba::new(224, 140, 106, 255),
-        syntax_property: Rgba::new(140, 180, 224, 255),
-        syntax_meta: Rgba::new(169, 155, 201, 255),
-        syntax_punctuation: Rgba::new(157, 157, 157, 255),
+        syntax_constant: Rgba::new(230, 163, 136, 255),
+        syntax_property: Rgba::new(144, 183, 225, 255),
+        syntax_meta: Rgba::new(185, 173, 211, 255),
+        syntax_punctuation: Rgba::new(179, 179, 179, 255),
     };
 
     pub const OPERATOR_LIGHT: Palette = Palette {
@@ -533,6 +535,11 @@ pub mod icons {
             "M479.79-288q15.21 0 25.71-10.29t10.5-25.5q0-15.21-10.29-25.71t-25.5-10.5q-15.21 0-25.71 10.29t-10.5 25.5q0 15.21 10.29 25.71t25.5 10.5ZM444-432h72v-240h-72v240Zm36.28 336Q401-96 331-126t-122.5-82.5Q156-261 126-330.96t-30-149.5Q96-560 126-629.5q30-69.5 82.5-122T330.96-834q69.96-30 149.5-30t149.04 30q69.5 30 122 82.5T834-629.28q30 69.73 30 149Q864-401 834-331t-82.5 122.5Q699-156 629.28-126q-69.73 30-149 30Zm-.28-72q130 0 221-91t91-221q0-130-91-221t-221-91q-130 0-221 91t-91 221q0 130 91 221t221 91Zm0-312Z",
         ],
     };
+    pub const EXPAND_LESS: Icon = Icon {
+        name: "expand_less",
+        view_box: "0 -960 960 960",
+        paths: &["m291-336-51-51 240-240 240 240-51 51-189-189-189 189Z"],
+    };
     pub const EXPAND_MORE: Icon = Icon {
         name: "expand_more",
         view_box: "0 -960 960 960",
@@ -678,6 +685,7 @@ pub mod icons {
         DOWNLOAD,
         EDIT,
         ERROR,
+        EXPAND_LESS,
         EXPAND_MORE,
         FILTER_LIST,
         FILTER_NONE,

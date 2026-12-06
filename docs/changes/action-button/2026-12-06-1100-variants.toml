@@ -1,0 +1,13 @@
+date = "2026-12-06T11:00:00Z"
+status = "draft"
+kind = "breaking"
+
+[en]
+summary = "New `variant: ButtonVariant` prop with `Standard`, `Primary`, `Ghost`, `Danger`, `DangerSolid`, `Success` and `Warning`. A variant sets the idle, hover, pressed and pending colors; results, focus, selection and disabled look the same. The running segment is the same `pending` edge in every variant; on `Primary` and `DangerSolid` the edge under it turns into a `surface` ring while pending, and the spinner takes the content color. New color variables `--op-button-primary`, `--op-button-on-solid`, `--op-button-warning`. `dangerous` is removed."
+check = "On the Variants example compare every row: Pressed, Pending, Success and Disabled per variant; hover the first button of each row and run its action. Check `Ghost` has no outline at rest. Switch to the light theme and check text contrast on `Primary` and `DangerSolid`."
+migration = "Replace `dangerous=true` with `variant=ButtonVariant::Danger`. CSS that targeted `.op-btn.op-danger` now targets `.op-btn[data-variant=\"danger\"]`."
+
+[uk]
+summary = "Новий prop `variant: ButtonVariant` зі значеннями `Standard`, `Primary`, `Ghost`, `Danger`, `DangerSolid`, `Success` і `Warning`. Варіант задає кольори спокою, наведення, натискання й очікування; результати, фокус, вибір і вимкнений стан однакові. Рухомий сегмент — однаковий край `pending` у всіх варіантах; на `Primary` і `DangerSolid` край під ним під час очікування стає кільцем `surface`, а спінер має колір вмісту. Нові змінні кольорів `--op-button-primary`, `--op-button-on-solid`, `--op-button-warning`. `dangerous` вилучено."
+check = "У прикладі «Варіанти» порівняйте всі рядки: Pressed, Pending, Success і Disabled для кожного варіанта; наведіть на першу кнопку рядка й запустіть її дію. Перевірте, що `Ghost` у спокої не має контуру. Перемкніть світлу тему й перевірте контраст тексту на `Primary` і `DangerSolid`."
+migration = "Замініть `dangerous=true` на `variant=ButtonVariant::Danger`. CSS, що звертався до `.op-btn.op-danger`, тепер звертається до `.op-btn[data-variant=\"danger\"]`."

@@ -68,6 +68,8 @@
   --op-motion-spinner-lap: 900ms;
   --op-motion-pending-indicator-delay: 700ms;
   --op-motion-pending-indicator-fade: 200ms;
+  --op-motion-pending-handoff-delay: 500ms;
+  --op-motion-pending-handoff: 600ms;
   --op-motion-segment-slide: 150ms;
   --op-motion-dialog-enter: 150ms;
   --op-motion-fade: 150ms;
@@ -91,11 +93,11 @@
   --op-background: #181818;
   --op-surface: #1F1F1F;
   --op-surface-alt: #141414;
-  --op-border: #3A3A3A;
-  --op-border-strong: #6E6E6E;
+  --op-border: #595959;
+  --op-border-strong: #7B7B7B;
   --op-divider: #2B2B2B;
-  --op-text-primary: #CCCCCC;
-  --op-text-secondary: #9D9D9D;
+  --op-text-primary: #D5D5D5;
+  --op-text-secondary: #B7B7B7;
   --op-text-disabled: #5A5A5A;
   --op-icon: #C5C5C5;
   --op-icon-secondary: #9D9D9D;
@@ -105,10 +107,10 @@
   --op-on-accent: #1A1205;
   --op-on-media: #FFFFFF;
   --op-overlay-scrim: #0000008C;
-  --op-success: #8CBF6E;
+  --op-success: #A1CB89;
   --op-warning: #DCC36A;
-  --op-error: #E8664F;
-  --op-info: #6FB3C8;
+  --op-error: #F3ADA0;
+  --op-info: #83BED0;
   --op-pending: #6FB3C8;
   --op-hover: #252525;
   --op-pressed: #2A2A2A;
@@ -138,7 +140,7 @@
   --op-toggle-cloud-back: #D9D9D9;
   --op-toggle-star: #FFFFFF;
   --op-term-background: #141414;
-  --op-term-foreground: #CCCCCC;
+  --op-term-foreground: #CDCDCD;
   --op-term-black: #000000;
   --op-term-red: #CD3131;
   --op-term-green: #0DBC79;
@@ -157,14 +159,14 @@
   --op-term-bright-white: #E5E5E5;
   --op-syntax-keyword: #E8A75A;
   --op-syntax-string: #9DBF7A;
-  --op-syntax-number: #C99BD8;
-  --op-syntax-comment: #6E7681;
-  --op-syntax-type: #6FB3C8;
+  --op-syntax-number: #CEA4DC;
+  --op-syntax-comment: #9197A1;
+  --op-syntax-type: #80BCCE;
   --op-syntax-function: #D8C27A;
-  --op-syntax-constant: #E08C6A;
-  --op-syntax-property: #8CB4E0;
-  --op-syntax-meta: #A99BC9;
-  --op-syntax-punctuation: #9D9D9D;
+  --op-syntax-constant: #E6A388;
+  --op-syntax-property: #90B7E1;
+  --op-syntax-meta: #B9ADD3;
+  --op-syntax-punctuation: #B3B3B3;
 }
 
 [data-op-theme="operator"][data-op-mode="light"] {

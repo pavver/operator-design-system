@@ -11,7 +11,7 @@
 * TimeField: час доби (`07:30`) із циферблатом.
 * ClockPicker: лише циферблат: перетягніть стрілку на годину, потім на хвилину.
 * DateTimeField: локальні дата й час (`2026-11-17 07:30`) із календарем і циферблатом.
-* DateRangeField: діапазон днів на кшталт `12 лип – 5 лис 2026` зі швидким вибором і двома пов'язаними місяцями.
+* DateRangeField: діапазон днів на кшталт `12 лип – 5 лис 2026` зі швидким вибором і календарем місяця.
 * ColorField: колір як `#rrggbb` (або `#rrggbbaa` із прозорістю) зі спливним ColorPicker.
 * ColorPicker: лише редактор кольору для панелей і діалогів: режими спектра, RGB, HSL і колірної температури, прозорість, код кольору та зразки.
 
@@ -21,18 +21,20 @@
 | :--- | :--- |
 | Поле | Як у [TextField](text-field.md): `row_standard` (`10 DU`), внутрішній відступ `pad_card`, табличні цифри. |
 | Кнопки кроку | `steppers` у NumberField додає кнопки − і + завширшки `slot_size` після одиниці з піктограмами `icon_field`; кнопка на своїй межі вимикається. |
-| Одиниця | Після значення, `text_secondary`, на відстані `pad_tight` від тексту. |
+| Одиниця | Одразу після значення (поле вводу завширшки зі свій текст або заповнювач), `text_secondary`, на відстані `unit_gap` (`pad_tight`) від тексту; вільне місце після неї фокусує поле. Перед кнопками кроку лишається щонайменше `unit_padding_x`. |
 | Кнопка вибору | Завширшки `10 DU`, на всю висоту, `arrow_drop_down`; ColorField додає зразок кольору `icon_field` (`5 DU`) перед стрілкою. |
 | Календар | Спливний шар із заголовком `row_compact` (попередній, місяць і рік, наступний), рядком днів тижня `row_dense` і квадратними комірками днів `row_compact`; тижні починаються з понеділка. |
-| ColorPicker | Завширшки `80 DU`, внутрішній відступ `pad_content`, між рядками `gutter`; рядок вкладок режимів заввишки `row_compact` із підкресленням `0.5 DU` у кольорі `accent` на вибраній. |
-| Вікно діапазону дат | Стовпчик `36 DU` швидких діапазонів `row_compact` зі смужкою `0.5 DU` у кольорі `accent` на відповідному й роздільником, далі два календарі поруч і підказка; на вузькому екрані календарі переносяться один під одний. |
-| DurationPicker | Внутрішній відступ `pad_content`; колонки `16 DU` з проміжком `gutter`, кожна — кнопка збільшення `row_compact`, число `row_control` розміром `type_section_title_size`, підпис і кнопка зменшення `row_compact`; пікери зі знаком починаються перемикачем знака `row_standard`. |
-| Вікно дати й часу | Календар, далі ClockPicker `48 DU` за роздільником; на вузькому екрані вони переносяться один під одний. |
+| ColorPicker | Завширшки `80 DU`, внутрішній відступ `pad_content`, між рядками `gutter`; рядок вкладок режимів однакової ширини заввишки `row_compact` із підкресленням `0.5 DU` у кольорі `accent` на вибраній. |
+| Вікно діапазону дат | Стовпчик `36 DU` швидких діапазонів `row_compact` зі смужкою `0.5 DU` у кольорі `accent` на відповідному й роздільником, далі один календар і підказка; на вузькому екрані календар переноситься під швидкі діапазони. |
+| DurationPicker | Внутрішній відступ `pad_content`; колонки `18 DU` з проміжком `gutter`, кожна — кнопка збільшення `row_compact` (`expand_less`), показ як у ClockPicker (блок `surface_alt` із числом `row_control` розміром 1,6 × `type_app_title_size` над назвою одиниці в `caption`, `text_secondary`; поки число редагується, блок — `accent` на тлі `accent` 14% з підкресленням `0.5 DU` у `accent`) і кнопка зменшення `row_compact` (`expand_more`). Пікери зі знаком починаються колонкою знака завширшки `row_control` тієї ж висоти з контуром `border`: підпис і кнопки `+` та `−`, що ділять решту; активна — `accent` на тлі `accent` 14%. |
+| Вікно дати й часу | Календар, далі ClockPicker `56 DU` за роздільником; на вузькому екрані вони переносяться один під одний. |
 | Сітки місяців і років | Три стовпці й чотири рядки на місці сітки днів, із тим самим заповненням `accent` для вибраного місяця чи року та контуром для поточного. |
 | Дні діапазону | Кінці заповнені `accent`; дні між ними підфарбовані `accent` на 22%. |
-| ClockPicker | Внутрішній відступ `pad_content`; показ із двох кнопок `row_avatar` розміром `type_screen_title_size` з підкресленням `0.5 DU` у кольорі `accent` на активній стрілці та необов'язковою парою AM/PM; круглий циферблат `64 DU` у `surface_alt` із числами `row_compact`, стрілкою `0.5 DU` у кольорі `accent` і круглим кінчиком `row_compact`. |
+| ClockPicker | Внутрішній відступ `pad_content`; показ із двох кнопок `18 DU` (трьох із `seconds`, між ними `:`) у `surface_alt`, кожна — число розміром 1,6 × `type_app_title_size` над назвою стрілки в `caption`; активна — `accent` на тлі `accent` 14% з підкресленням `0.5 DU` у `accent`; необов'язкова пара AM/PM. Круглий циферблат `64 DU` у `surface_alt` з контуром `border`, 60 поділками хвилин по ободу (кожна п'ята довша, `text_secondary`), числами `row_compact` (зовнішнє коло вагою 600 на 74% радіуса, внутрішнє — `type_body_small_size` у `text_secondary` на 48%), стрілкою `0.5 DU` у `accent` і круглим кінчиком `row_compact`. |
 | Площина спектра | Заввишки `40 DU`, насиченість по горизонталі, яскравість угору; квадратний маркер `icon_small` (`4 DU`) зі світлим кільцем `0.5 DU` і темним контуром `0.25 DU`. |
-| Рядок каналу | Підпис, смуга `row_dense` із маркером `pad_small`, що виступає на `gap_micro`, і числове поле `14 DU` заввишки `row_compact`; смуга прозорості має шахове тло. |
+| Рядок каналу | Колонка підпису завширшки з найдовший підпис каналу пікера (тож смуги однакові в кожному рядку, режимі й мові), смуга `row_dense` із маркером `pad_small`, що виступає на `gap_micro`, і числове поле `14 DU` заввишки `row_compact`; смуга прозорості має шахове тло. |
+| Дії пікера | Під кожним спливним вікном поля: кнопки OK (`Primary`) і «Скасувати» (`Standard`) — [ActionButton](action-button.md#variants) — у кінці рядка з проміжком `gap_small`, відступи `pad_tight` × `pad_content` під лінією `divider`. |
+| Порівняння кольорів | Смуга `row_compact` над кодом: ліворуч колір на момент відкриття пікера (натискання повертає його), праворуч поточний, на шаховому тлі. |
 | Код кольору | Поле `row_compact` зі зразком `icon_field` (`5 DU`), кодом, CSS-формою поточного режиму та, якщо браузер підтримує EyeDropper API, кнопкою вибору кольору з екрана `row_compact` із піктограмою `icon_small`. |
 | Зразки | Квадрати `row_compact` на всю ширину з проміжком `gap_micro`, із контуром `0.5 DU` у кольорі `accent` на вибраному. |
 
@@ -43,27 +45,28 @@
 ## Поведінка
 
 * Спливні пікери (час, дата, тривалість, колір) виростають зі свого поля й стискаються назад під час закриття (`grow`, `150 ms`, див. [Рух](../foundations/motion.md#переходи)); родина переходів — `value-fields`.
-* Прокручування сторінки чи іншого контейнера поза спливним календарем або вибором кольору закриває їх; прокручування всередині них чи в самому полі — ні.
+* Спливні вікна полів редагують чернетку значення: поле й `on_commit` бачать зміну лише після натискання OK. «Скасувати», Escape, кнопка пікера, натискання поза вікном і прокручування сторінки чи іншого контейнера поза ним закривають вікно й відкидають чернетку; прокручування всередині вікна чи в самому полі — ні. Відпускання стрілки, вибір дня чи діапазону ніколи його не закривають.
+* ClockPicker у вікні TimeField чи DateTimeField починає зі стрілки тієї частини, де стоїть курсор у момент натискання кнопки пікера (години, хвилини чи секунди); без курсора в часі — з годин.
 * Введення редагує лише текст; Enter або вихід із поля розбирає його та фіксує значення.
 * Коректний текст переформатовується в канонічну форму.
 * Некоректний текст відкочується до останнього значення, а поле пульсує станом помилки, як помилка відкочує зміну всюди.
 * Escape відновлює текст поточного значення без фіксації.
 * Кнопки − і + у NumberField діють як Arrow Down і Up та одразу фіксують значення.
 * Arrow Up і Down змінюють значення кроками: NumberField на `step` у межах `min` і `max`, DurationField на `step_ms`, TimeField на `step_s` із переходом через північ.
-* Зовнішні зміни значення відображаються, якщо поле не у фокусі.
+* Зовнішні зміни значення та текстової форми (зміна мови, що змінює одиниці чи назви місяців) відображаються, якщо поле не у фокусі.
 * Заголовок календаря відкриває сітку місяців, а повторно — сітку з дванадцяти років; вибір року повертає до його місяців, а вибір місяця — до його днів; стрілки рухають на місяць, рік або дванадцять років.
-* У DateTimeField вибраний день лишає вікно відкритим для циферблата; циферблат змінює час наживо, а відпускання хвилинної стрілки закриває вікно; з `no_clock` вікно закриває вибір дня.
+* У DateTimeField вибраний день і циферблат змінюють чернетку; OK фіксує обидва.
 * Календар зберігає час доби; вибраний день заповнений `accent`, сьогоднішній має контур `accent`.
-* Спливні шари є шарами [Popover](popover.md) і закриваються при натисканні зовні або за Escape.
+* Спливні шари є шарами [Popover](popover.md).
 * Кнопки DurationPicker і Arrow Up та Down у колонці змінюють усю тривалість на одну одиницю, тож хвилини переносяться в години; вони змінюють модуль і зберігають знак, який перемикає перемикач знака; пікери без знака зупиняються на нулі.
 * Число, введене в колонку, замінює цю одиницю; найбільша показана одиниця вміщує все, що вище, а одиниці менші за найменшу показану відкидаються.
-* DateRangeField: перше натискання на день починає діапазон, вказівник чи фокус показують його попередньо, а друге натискання завершує, фіксує й закриває вікно; дні можна вибирати в будь-якому порядку.
-* Швидкий діапазон фіксується й закриває вікно одразу; той, що дорівнює значенню, позначено.
-* Відкрите вікно показує місяць початку діапазону й наступний; їхні стрілки рухають обидва разом.
-* ClockPicker спершу задає годину: перетягування рухає стрілку й значення наживо, відпускання фіксує його та перемикає на хвилини; відпускання хвилинної стрілки фіксує значення й викликає `on_done`, що закриває спливне вікно TimeField.
+* DateRangeField: перше натискання на день починає діапазон, вказівник чи фокус показують його попередньо, а друге натискання завершує його в чернетці; дні можна вибирати в будь-якому порядку. Поки діапазон вибрано наполовину, OK вимкнено.
+* Швидкий діапазон задає чернетку; той, що дорівнює чернетці, позначено. Якщо показаний місяць поза вибраним діапазоном, календар переходить на місяць найближчого його краю.
+* Відкрите вікно показує місяць початку діапазону; стрілки гортають місяці, зокрема між першим і другим натисканням.
+* ClockPicker спершу задає годину: перетягування рухає стрілку й значення наживо, відпускання фіксує його та перемикає на хвилини; із `seconds` відпускання хвилинної стрілки перемикає на секунди. Відпускання останньої стрілки фіксує значення й викликає `on_done`. Сигнал `hand` задає початкову стрілку й стежить за активною.
 * У 24-годинному режимі зовнішнє коло містить `12` і `1`–`11`, а внутрішнє — `00` і `13`–`23`; з `hour12` циферблат показує `12` і `1`–`11`, а AM/PM перемикає половину доби.
-* Хвилини прив'язуються до `minute_step`; секунди значення зберігаються.
-* На циферблаті стрілки змінюють активну стрілку на годину або на `minute_step`, клавіші Page — на п'ять, а Enter переходить від годин до хвилин або завершує вибір.
+* Хвилини прив'язуються до `minute_step`, секунди — до однієї секунди; без `seconds` секунди значення зберігаються.
+* На циферблаті стрілки змінюють активну стрілку на годину або на `minute_step`, клавіші Page — на п'ять, а Enter переходить до наступної стрілки або завершує вибір.
 * ColorPicker оновлює значення наживо під час перетягування площини чи смуги та викликає `on_commit`, коли редагування завершено: після відпускання, Enter у числовому полі чи коді, вибору зразка або натискання клавіші на смузі.
 * На площині Arrow Left і Right змінюють насиченість, а Arrow Up і Down — яскравість; смуги змінюються стрілками, на десять кроків — із Shift або клавішами Page, а Home і End переносять на краї.
 * Сірі кольори й чорний зберігають попередні відтінок і насиченість, тож перетягування через них не скидає інші смуги.
@@ -71,6 +74,7 @@
 * Без `alpha` значення завжди непрозоре; з ним непрозорий колір лишається `#rrggbb`, а напівпрозорий стає `#rrggbbaa`.
 * Некоректний текст у числовому полі чи полі коду відновлює показане значення.
 * Кнопка вибору кольору з екрана зберігає поточну прозорість і фіксує вибраний колір; її немає, якщо браузер не підтримує EyeDropper API.
+* Попередній колір — це значення на момент появи пікера (щоразу, коли відкривається вікно ColorField); натискання на нього повертає й фіксує цей колір.
 
 ## Текстові форми
 
@@ -93,9 +97,9 @@
 | `NumberField` | `Option<f64>` | `min`, `max`, `step` (`1`), `decimals` (`3`), `unit`, `allow_empty`, `steppers`. |
 | `DurationField` | `i64` мілісекунд | `signed` (`true`), `default_unit_ms` (`1000`), `step_ms` (`1000`), `no_picker`, `picker_days`, `picker_seconds` (`true`), `picker_milliseconds`. |
 | `DurationPicker` | `i64` мілісекунд | `signed`, `days`, `seconds` (`true`), `milliseconds`, `enabled`, `on_commit`. |
-| `TimeField` | `u32` секунд від півночі | `seconds`, `step_s` (`60`), `hour12`, `minute_step` (`1`), `no_picker`. |
-| `ClockPicker` | `u32` секунд від півночі | `hour12`, `minute_step` (`1`), `enabled`, `on_commit`, `on_done`. |
-| `DateTimeField` | `LocalDateTime` | `seconds`, `no_clock`, `hour12`, `minute_step` (`1`), `month_names`, `weekday_names`. |
+| `TimeField` | `u32` секунд від півночі | `seconds` (також секундна стрілка на циферблаті), `step_s` (`60`), `hour12`, `minute_step` (`1`), `no_picker`. |
+| `ClockPicker` | `u32` секунд від півночі | `hour12`, `minute_step` (`1`), `seconds`, `hand: Option<RwSignal<ClockHand>>` (`Hours`, `Minutes`, `Seconds`), `enabled`, `on_commit`, `on_done`. |
+| `DateTimeField` | `LocalDateTime` | `seconds` (також секундна стрілка на циферблаті), `no_clock`, `hour12`, `minute_step` (`1`), `month_names`, `weekday_names`. |
 | `ColorField` | `String` `#rrggbb` або `#rrggbbaa` | `swatches`, `alpha`, `modes`, `min_kelvin` (`2000`), `max_kelvin` (`6500`), `temperature`. |
 | `ColorPicker` | `String` `#rrggbb` або `#rrggbbaa` | `swatches`, `alpha`, `modes` (`ColorMode::Spectrum`, `Rgb`, `Hsl`, `Temperature`; порожній означає всі), `min_kelvin`, `max_kelvin`, `temperature: Option<RwSignal<Option<u32>>>`, `enabled`, `on_commit`. |
 | `DateRangeField` | `Option<DateRange>` | `presets` (`DateRangePreset::defaults()`), `allow_empty`, `short_month_names`, `month_names`, `weekday_names`. |
@@ -149,6 +153,8 @@
 | `millisecond_unit` | `string signal` | ключ рядка | DurationField | Перекладний текст; див. Рядки. |
 | `picker_label` | `string signal` | ключ рядка | DateTimeField, DateRangeField, ColorField, TimeField, DurationField | Перекладний текст; див. Рядки. |
 | `popup_label` | `string signal` | ключ рядка | DateTimeField, DateRangeField, ColorField, TimeField, DurationField | Перекладний текст; див. Рядки. |
+| `ok_label` | `string signal` | ключ рядка | DateTimeField, DateRangeField, ColorField, TimeField, DurationField | Перекладний текст; див. Рядки. |
+| `cancel_label` | `string signal` | ключ рядка | DateTimeField, DateRangeField, ColorField, TimeField, DurationField | Перекладний текст; див. Рядки. |
 | `icon` | `Option<IconData>` | ключ піктограми | DateTimeField, DateRangeField, ColorField, TimeField, DurationField | Перевизначення вбудованої піктограми; див. Піктограми. |
 | `icon_size` | `number` | не встановлено | DateTimeField, DateRangeField, ColorField, TimeField, DurationField, Calendar | Перевизначення метрики; див. нижче. |
 | `popup_shadow_y` | `number` | не встановлено | DateTimeField, DateRangeField, ColorField, TimeField, DurationField | Перевизначення метрики; див. нижче. |
@@ -183,6 +189,8 @@
 | `swatches_label` | `string signal` | ключ рядка | ColorPicker | Перекладний текст; див. Рядки. |
 | `eyedropper_label` | `string signal` | ключ рядка | ColorPicker | Перекладний текст; див. Рядки. |
 | `eyedropper_icon` | `Option<IconData>` | ключ піктограми | ColorPicker | Перевизначення вбудованої піктограми; див. Піктограми. |
+| `previous_label` | `string signal` | ключ рядка | ColorPicker | Перекладний текст; див. Рядки. |
+| `current_label` | `string signal` | ключ рядка | ColorPicker | Перекладний текст; див. Рядки. |
 | `width` | `number` | не встановлено | ColorPicker | Перевизначення метрики; див. нижче. |
 | `padding` | `number` | не встановлено | ColorPicker | Перевизначення метрики; див. нижче. |
 | `gap` | `number` | не встановлено | ColorPicker | Перевизначення метрики; див. нижче. |
@@ -209,6 +217,8 @@
 | `increase_label` | `string signal` | ключ рядка | DurationPicker | Перекладний текст; див. Рядки. |
 | `decrease_label` | `string signal` | ключ рядка | DurationPicker | Перекладний текст; див. Рядки. |
 | `negative_label` | `string signal` | ключ рядка | DurationPicker | Перекладний текст; див. Рядки. |
+| `positive_label` | `string signal` | ключ рядка | DurationPicker | Перекладний текст; див. Рядки. |
+| `sign_label` | `string signal` | ключ рядка | DurationPicker | Перекладний текст; див. Рядки. |
 | `increase_icon` | `Option<IconData>` | ключ піктограми | DurationPicker | Перевизначення вбудованої піктограми; див. Піктограми. |
 | `decrease_icon` | `Option<IconData>` | ключ піктограми | DurationPicker | Перевизначення вбудованої піктограми; див. Піктограми. |
 | `padding` | `number` | не встановлено | DurationPicker | Перевизначення метрики; див. нижче. |
@@ -223,6 +233,7 @@
 | `clock_size` | `number` | не встановлено | TimeField | Перевизначення метрики; див. нижче. |
 | `hours_label` | `string signal` | ключ рядка | ClockPicker | Перекладний текст; див. Рядки. |
 | `minutes_label` | `string signal` | ключ рядка | ClockPicker | Перекладний текст; див. Рядки. |
+| `seconds_label` | `string signal` | ключ рядка | ClockPicker | Перекладний текст; див. Рядки. |
 | `am_label` | `string signal` | ключ рядка | ClockPicker | Перекладний текст; див. Рядки. |
 | `pm_label` | `string signal` | ключ рядка | ClockPicker | Перекладний текст; див. Рядки. |
 | `size` | `number` | не встановлено | ClockPicker | Перевизначення метрики; див. нижче. |
@@ -297,13 +308,13 @@
 | `font_size` | TU | `--op-field-font-size` | `type_body_size` | ColorPicker |
 | `presets_width` | DU | `--op-field-range-presets-width` | `36 DU` | DateRangeField |
 | `preset_height` | DU | `--op-field-range-preset-height` | `row_compact` | DateRangeField |
-| `column_width` | DU | `--op-field-duration-column-width` | `16 DU` | DurationPicker |
+| `column_width` | DU | `--op-field-duration-column-width` | `18 DU` | DurationPicker |
 | `button_height` | DU | `--op-field-duration-button-height` | `row_compact` | DurationPicker |
 | `number_height` | DU | `--op-field-duration-number-height` | `row_control` | DurationPicker |
 | `clock_size`, `size` | DU | `--op-field-clock-size` | `64 DU` | TimeField, ClockPicker |
 | `number_size` | DU | `--op-field-clock-number-size` | `row_compact` | ClockPicker |
 | `hand_width` | DU | `--op-field-clock-hand-width` | `border_thick` | ClockPicker |
-| `readout_font_size` | TU | `--op-field-clock-readout-font-size` | `type_screen_title_size` | ClockPicker |
+| `readout_font_size` | TU | `--op-field-clock-readout-font-size` | 1,6 × `type_app_title_size` | ClockPicker |
 | `padding`, `gap`, `font_size` | DU, DU, TU | `--op-field-popup-padding`, `--op-field-popup-gap`, `--op-field-font-size` | `pad_content`, `gutter`, `type_body_size` | ClockPicker |
 | `padding` | DU | `--op-field-calendar-padding` | `pad_tight` | Calendar |
 | `cell_size` | DU | `--op-field-calendar-cell-size` | `row_compact` | Calendar |
@@ -374,12 +385,17 @@ DurationField приймає перекладені суфікси поряд і
 | `duration-picker.increase` | `increase_label` | `Increase {unit}` |
 | `duration-picker.decrease` | `decrease_label` | `Decrease {unit}` |
 | `duration-picker.negative` | `negative_label` | `Negative` |
+| `duration-picker.positive` | `positive_label` | `Positive` |
+| `duration-picker.sign` | `sign_label` | `Sign` |
 | `time-field.placeholder` | `placeholder` | `(empty)` |
 | `time-field.label` | `aria_label` | `Time` |
 | `time-field.pick` | `picker_label` | `Pick a time` |
 | `time-field.popup` | `popup_label` | `Clock` |
 | `clock-picker.hours` | `hours_label` | `Hours` |
 | `clock-picker.minutes` | `minutes_label` | `Minutes` |
+| `clock-picker.seconds` | `seconds_label` | `Seconds` |
+| `value-fields.ok` | `ok_label` | `OK` |
+| `value-fields.cancel` | `cancel_label` | `Cancel` |
 | `clock-picker.am` | `am_label` | `AM` |
 | `clock-picker.pm` | `pm_label` | `PM` |
 | `date-range-field.placeholder` | `placeholder` | `(empty)` |
@@ -423,6 +439,8 @@ DurationField приймає перекладені суфікси поряд і
 | `color-picker.hex` | `hex_label` | `Colour code` |
 | `color-picker.swatches` | `swatches_label` | `Presets` |
 | `color-picker.eyedropper` | `eyedropper_label` | `Pick from the screen` |
+| `color-picker.previous` | `previous_label` | `Previous colour` |
+| `color-picker.current` | `current_label` | `New colour` |
 | `parsed-field.placeholder` | `placeholder` | `(empty)` |
 | `parsed-field.label` | `aria_label` | `Value` |
 | `calendar.previous` | `previous_label` | `Previous month` |
@@ -459,8 +477,8 @@ DurationField приймає перекладені суфікси поряд і
 | `number-field.increase` | `increase_icon` | `add` |
 | `number-field.decrease` | `decrease_icon` | `remove` |
 | `duration-field.expand` | `icon` | `arrow_drop_down` |
-| `duration-picker.increase` | `increase_icon` | `add` |
-| `duration-picker.decrease` | `decrease_icon` | `remove` |
+| `duration-picker.increase` | `increase_icon` | `expand_less` |
+| `duration-picker.decrease` | `decrease_icon` | `expand_more` |
 | `time-field.expand` | `icon` | `arrow_drop_down` |
 | `date-range-field.expand` | `icon` | `arrow_drop_down` |
 | `date-time-field.expand` | `icon` | `arrow_drop_down` |
@@ -479,8 +497,8 @@ DurationField приймає перекладені суфікси поряд і
 * **Кнопки кроку**: Кнопки − і + змінюють значення в межах min і max та вимикаються на межах.
 * **Вибір тривалості**: Стрілка відкриває колонку для кожної одиниці; кнопки переносять хвилини в години, а поле зі знаком додає перемикач знака.
 * **Діапазон дат**: Натисніть перший день, ведіть для попереднього перегляду, натисніть останній; або виберіть швидкий діапазон. Текст на кшталт 12 лип – 5 лис чи 2026-07-12..2026-11-05 теж працює.
-* **Циферблат**: Стрілка відкриває циферблат: перетягніть стрілку на годину, потім на хвилину. Внутрішнє коло містить 00 і 13–23.
-* **Вбудований ClockPicker**: Лише циферблат — для панелей і діалогів.
+* **Циферблат**: Стрілка відкриває циферблат на частині, де стоїть курсор: перетягніть стрілку на годину, потім на хвилину (і секунду). Внутрішнє коло містить 00 і 13–23. OK зберігає час; Скасувати, Escape або стрілка — відкидають.
+* **Вбудований ClockPicker**: Лише циферблат — для панелей і діалогів; другий має секундну стрілку.
 * **Режими вибору кольору**: Редактори спектра, RGB, HSL і температури; код оновлюється наживо під час перетягування. Прозорість додає байт альфа-каналу.
 * **Вбудований ColorPicker**: Лише редактор — для панелей і діалогів.
 * **Налаштування**.

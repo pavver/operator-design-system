@@ -1,6 +1,6 @@
 //! Live examples for icon button.
 
-use crate::kit::{Cell, Example, STATES, backend};
+use crate::kit::{Cell, Example, STATES, VARIANT_STATES, VARIANTS, backend};
 use leptos::prelude::*;
 use operator_ui::prelude::*;
 
@@ -29,6 +29,15 @@ pub fn icon_button() -> AnyView {
             <IconButton icon=icons::DELETE label="Delete" on_async_click=b.action("delete item")/>
             <IconButton icon=icons::VIDEOCAM label="Camera" size=10.0 icon_size=5.0 on_async_click=b.action("open camera")/>
             <IconButton icon=icons::MORE_VERT label="More" size=6.0 icon_size=4.0 on_click=Callback::new(|()| {})/>
+        </Example>
+        <Example title="Variants" block=true note="Each variant changes the idle, hover, pressed and pending colors; results, focus, selection and disabled look the same. The first button in a row runs an action.">
+            {VARIANTS.into_iter().map(|(name, v)| view! {
+                <div class="demo-row">
+                    <Cell label=name><IconButton icon=icons::SEARCH label="Search" variant=v on_async_click=b.action(name)/></Cell>
+                    {VARIANT_STATES.into_iter().map(|(state, s)| view! { <Cell label=state><IconButton icon=icons::SEARCH label="Search" variant=v state=s/></Cell> }).collect_view()}
+                    <Cell label="Disabled"><IconButton icon=icons::SEARCH label="Search" variant=v enabled=false/></Cell>
+                </div>
+            }).collect_view()}
         </Example>
         <Example title="Static states">
             {STATES.into_iter().map(|(name, s)| view! { <Cell label=name><IconButton icon=icons::SEARCH label="Search" state=s/></Cell> }).collect_view()}

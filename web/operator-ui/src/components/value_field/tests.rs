@@ -339,3 +339,13 @@ fn durations_split_into_shown_units() {
         -(26 * 3_600_000 + 5 * 60_000 + 7_000)
     );
 }
+
+#[test]
+fn month_toward_nearest_range_end() {
+    use super::parse::{DateRange, month_toward};
+    let r = DateRange::new((2026, 11, 30), (2026, 12, 6));
+    assert_eq!(month_toward((2028, 3), r), (2026, 12));
+    assert_eq!(month_toward((2020, 1), r), (2026, 11));
+    assert_eq!(month_toward((2026, 11), r), (2026, 11));
+    assert_eq!(month_toward((2026, 12), r), (2026, 12));
+}

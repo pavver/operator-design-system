@@ -88,6 +88,81 @@ pub fn use_pending_indicator(pending: impl Fn() -> bool + Send + Sync + 'static)
     Signal::derive(move || pending.get() && elapsed.get())
 }
 
+/// Phase of the pending loader ([`PendingMorph`]).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PendingPhase {
+    /// A spinner in the center of the control, in place of its content.
+    Spin,
+    /// The spinner has faded out; a segment runs inside the border and the content is back.
+    Run,
+}
+
+impl PendingPhase {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Spin => "spin",
+            Self::Run => "run",
+        }
+    }
+}
+
+/// Phase of the pending loader while `pending` holds.
+///
+/// It starts as [`PendingPhase::Spin`] and, when `hand_off` is set, turns into
+/// [`PendingPhase::Run`] after `motion.pending_handoff_delay`.
+pub fn use_pending_phase(
+    pending: impl Fn() -> bool + Send + Sync + 'static,
+    hand_off: bool,
+) -> Signal<Option<PendingPhase>> {
+    let pending = Memo::new(move |_| pending());
+    let handed = RwSignal::new(false);
+    let job = JobToken::new();
+    let delay_ms = operator_ui_tokens::motion::PENDING_HANDOFF_DELAY_MS;
+
+    Effect::new(move |_| {
+        let id = job.next();
+        handed.set(false);
+        if pending.get() && hand_off {
+            set_timeout(
+                move || {
+                    if job.is_current(id) {
+                        handed.set(true);
+                    }
+                },
+                Duration::from_millis(u64::from(delay_ms)),
+            );
+        }
+    });
+
+    Signal::derive(move || {
+        pending.get().then(|| {
+            if handed.get() {
+                PendingPhase::Run
+            } else {
+                PendingPhase::Spin
+            }
+        })
+    })
+}
+
+/// One pending loader: a spinner in the center that cross-fades into a segment running inside
+/// the control border; size, stroke and color come from `--op-morph-*` set by the control.
+#[component]
+pub fn PendingMorph(phase: Signal<Option<PendingPhase>>, label: Signal<String>) -> impl IntoView {
+    view! {
+        <svg
+            class="op-morph"
+            data-phase=move || phase.get().map(PendingPhase::as_str)
+            role=move || phase.get().is_some().then_some("progressbar")
+            aria-label=move || phase.get().is_some().then(|| label.get())
+            aria-hidden=move || phase.get().is_none().then_some("true")
+        >
+            <rect class="op-morph-spin" pathLength="100"></rect>
+            <rect class="op-morph-run" pathLength="100"></rect>
+        </svg>
+    }
+}
+
 /// Running clockwise pending segment, shown by CSS only while the parent `.op-sb` is pending.
 #[component]
 pub fn PendingRun() -> impl IntoView {

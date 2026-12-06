@@ -8,6 +8,8 @@ const TOKENS_CSS: &str = include_str!("../../style/tokens.css");
 const BASE_CSS: &str = include_str!("base.css");
 const STATE_CSS: &str = include_str!("state.css");
 const HOVER_CSS: &str = include_str!("hover.css");
+#[cfg(any(feature = "action-button", feature = "icon-button"))]
+const BUTTON_VARIANT_CSS: &str = include_str!("button_variant.css");
 const ELEVATION_CSS: &str = include_str!("elevation.css");
 #[cfg(any(feature = "code-block", feature = "console-terminal"))]
 const STYLED_TEXT_CSS: &str = include_str!("styled_text.css");
@@ -233,6 +235,8 @@ fn stylesheet() -> &'static str {
             #[cfg(feature = "wizard")]
             crate::components::wizard::CSS,
             HOVER_CSS,
+            #[cfg(any(feature = "action-button", feature = "icon-button"))]
+            BUTTON_VARIANT_CSS,
         ];
         // One cascade layer: unlayered application CSS always wins over component styles,
         // whatever the selector specificity.

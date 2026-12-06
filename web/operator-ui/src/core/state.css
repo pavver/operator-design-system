@@ -101,3 +101,52 @@
 @keyframes op-ripple { to { transform: scale(1); } }
 .op-ripple[data-out] { opacity: 0; }
 
+
+/* ------------------------------------------------------------------ */
+/* Pending loader (PendingMorph)                                       */
+/* Spin: a spinner in the center, in place of the content.             */
+/* Run: the spinner fades out while a segment inside the border and    */
+/* the content fade in, over pending_handoff.                          */
+/* ------------------------------------------------------------------ */
+.op-morph {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 3;
+  display: none;
+  --pm-w: var(--op-morph-stroke, var(--op-dim-spinner-stroke));
+  --pm-d: calc(var(--op-morph-size, var(--op-dim-icon-small)) - var(--pm-w));
+}
+.op-morph[data-phase] { display: block; }
+.op-morph rect {
+  fill: none;
+  stroke: var(--op-morph-color, var(--op-pending));
+  stroke-width: var(--pm-w);
+  transition: opacity var(--op-motion-pending-handoff) linear;
+}
+.op-morph-spin {
+  x: calc(50% - var(--pm-d) / 2);
+  y: calc(50% - var(--pm-d) / 2);
+  width: var(--pm-d);
+  height: var(--pm-d);
+  rx: calc(var(--pm-d) / 2);
+  stroke-linecap: round;
+  stroke-dasharray: 75 25;
+  animation: op-run var(--op-motion-spinner-lap) linear infinite;
+}
+.op-morph-run {
+  x: calc(var(--sb-w) + var(--pm-w) / 2);
+  y: calc(var(--sb-w) + var(--pm-w) / 2);
+  width: calc(100% - var(--sb-w) * 2 - var(--pm-w));
+  height: calc(100% - var(--sb-w) * 2 - var(--pm-w));
+  stroke-dasharray: 25 75;
+  animation: op-run var(--op-motion-pending-lap) linear infinite;
+  opacity: 0;
+}
+.op-morph[data-phase="run"] .op-morph-spin { opacity: 0; }
+.op-morph[data-phase="run"] .op-morph-run { opacity: 1; }
+/* Content that returns at the hand-off fades in with the segment. */
+.op-morph-content { display: inline-flex; animation: op-fade-in var(--op-motion-pending-handoff) linear both; }

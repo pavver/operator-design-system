@@ -112,6 +112,9 @@ fn opaque(c: Rgba) -> Rgba {
 #[component]
 fn ChannelRow(
     label: Signal<String>,
+    /// Every channel caption of the picker; the caption column is as wide as the longest, so
+    /// the bars line up across rows, modes and languages.
+    captions: Signal<Vec<String>>,
     /// Position of the value along the bar.
     fraction: Signal<f64>,
     /// CSS background of the track.
@@ -135,7 +138,14 @@ fn ChannelRow(
     let valuetext = move || format!("{}{unit}", number.get());
     view! {
         <div class="op-color-channel">
-            <span class="op-color-channel-label op-t-caption">{move || label.get()}</span>
+            <span class="op-color-channel-label op-t-caption">
+                <span>{move || label.get()}</span>
+                {move || captions
+                    .get()
+                    .into_iter()
+                    .map(|c| view! { <span class="op-color-caption-sizer" aria-hidden="true">{c}</span> })
+                    .collect_view()}
+            </span>
             <div
                 class="op-color-bar"
                 class:op-color-checker=checker
@@ -288,6 +298,10 @@ pub fn ColorPicker(
     #[prop(optional, into)]
     eyedropper_label: MaybeProp<String>,
     #[prop(optional)] eyedropper_icon: Option<IconData>,
+    /// Accessible name of the previous colour, which restores it on a press.
+    #[prop(optional, into)]
+    previous_label: MaybeProp<String>,
+    #[prop(optional, into)] current_label: MaybeProp<String>,
     #[prop(optional, into)] width: MaybeProp<f32>,
     #[prop(optional, into)] padding: MaybeProp<f32>,
     #[prop(optional, into)] gap: MaybeProp<f32>,
@@ -328,6 +342,23 @@ pub fn ColorPicker(
         "Pick from the screen",
     );
     let eyedropper_icon = ui_icon(eyedropper_icon, "color-picker.eyedropper", icons::COLORIZE);
+    let previous_label = ui_text(previous_label, "color-picker.previous", "Previous colour");
+    let current_label = ui_text(current_label, "color-picker.current", "New colour");
+    let captions = Signal::derive(move || {
+        [
+            hue_label,
+            saturation_label,
+            lightness_label,
+            red_label,
+            green_label,
+            blue_label,
+            alpha_label,
+            temperature_label,
+        ]
+        .iter()
+        .map(|l| l.get())
+        .collect::<Vec<_>>()
+    });
     let custom_style = root_style(
         vec![
             Metric::du("--op-field-color-width", width),
@@ -564,6 +595,7 @@ pub fn ColorPicker(
     let hue_row = move || {
         view! {
             <ChannelRow
+                captions=captions
                 label=hue_label
                 fraction=Signal::derive(move || hsv.get().h / 360.0)
                 track=hue_track
@@ -593,6 +625,7 @@ pub fn ColorPicker(
         };
         view! {
             <ChannelRow
+                captions=captions
                 label=label
                 fraction=Signal::derive(move || get(rgba.get()))
                 track=Signal::derive(move || {
@@ -625,6 +658,7 @@ pub fn ColorPicker(
         };
         view! {
             <ChannelRow
+                captions=captions
                 label=label
                 fraction=Signal::derive(move || get(hsl.get()))
                 track=Signal::derive(move || {
@@ -660,6 +694,7 @@ pub fn ColorPicker(
         ));
         view! {
             <ChannelRow
+                captions=captions
                 label=temperature_label
                 fraction=Signal::derive(move || (kelvin.get() - min_k) / span_k)
                 track=k_track
@@ -684,6 +719,7 @@ pub fn ColorPicker(
     let alpha_row = move || {
         view! {
             <ChannelRow
+                captions=captions
                 label=alpha_label
                 fraction=Signal::derive(move || a.get())
                 track=Signal::derive(move || {
@@ -761,12 +797,31 @@ pub fn ColorPicker(
         .map(|c| (c.hex(alpha), c))
         .collect();
     let has_swatches = !swatches.is_empty();
+    // The colour when the picker opened, shown next to the current one; a press restores it.
+    let previous = StoredValue::new(rgba.get_untracked());
     view! {
         <div class=root_class("op-color-picker", class) style=custom_style>
             {header.run()}
             {tabs}
             <div class="op-color-editor">{editor}</div>
             {alpha.then(alpha_row)}
+            <div class="op-color-compare op-color-checker">
+                <button
+                    type="button"
+                    class="op-rippled op-color-previous"
+                    aria-label=move || previous_label.get()
+                    title=move || previous_label.get()
+                    disabled=move || !enabled.get()
+                    style:background-color=move || previous.get_value().css_rgb(true)
+                    on:click=move |_| set_rgba(previous.get_value(), true)
+                ></button>
+                <span
+                    class="op-color-current"
+                    role="img"
+                    aria-label=move || current_label.get()
+                    style:background-color=move || rgba.get().css_rgb(true)
+                ></span>
+            </div>
             <div class="op-color-code">
                 <span class="op-color-sample op-color-checker">
                     <span style:background-color=move || rgba.get().css_rgb(true)></span>

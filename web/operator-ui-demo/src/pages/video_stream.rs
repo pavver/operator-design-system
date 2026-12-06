@@ -60,7 +60,7 @@ pub fn video_stream() -> AnyView {
                 />
                 <ActionButton
                     text="Set Error"
-                    dangerous=true
+                    variant=ButtonVariant::Danger
                     on_click=instant(move || state_override.set(VideoStreamState::Error("RTSP connection dropped by peer".to_string())))
                 />
             </div>

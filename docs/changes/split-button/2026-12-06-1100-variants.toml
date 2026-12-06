@@ -1,0 +1,11 @@
+date = "2026-12-06T11:00:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "New `variant: ButtonVariant` prop that colors the main button and the toggle. `Primary`, `DangerSolid` and `Ghost` separate the toggle with a `border`-wide line."
+check = "On the Variants example check each SplitButton, the separator line on `Primary`, `Danger solid` and `Ghost`, and that the stack items keep the standard look."
+
+[uk]
+summary = "Новий prop `variant: ButtonVariant`, що фарбує основну кнопку й перемикач. `Primary`, `DangerSolid` і `Ghost` відділяють перемикач лінією завтовшки `border`."
+check = "У прикладі «Варіанти» перевірте кожну SplitButton, лінію-розділювач на `Primary`, `Danger solid` і `Ghost` і те, що пункти стосу мають звичайний вигляд."

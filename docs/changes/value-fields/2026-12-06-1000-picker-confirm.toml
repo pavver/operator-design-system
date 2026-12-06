@@ -1,0 +1,11 @@
+date = "2026-12-06T10:00:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "Field popups (TimeField, DateTimeField, DurationField, DateRangeField, ColorField) edit a draft and end with a `Primary` OK and a `Standard` Cancel ActionButton (the value fields now depend on `action-button`): only OK changes the value and runs `on_commit`; Cancel, Escape, the picker button, a press outside and scrolling outside drop the draft. Releasing the minute hand or picking a day or a range no longer closes the popup, so a wrong pick can be corrected. New props `ok_label`, `cancel_label` and strings `value-fields.ok`, `value-fields.cancel`."
+check = "Open the Alarm dial, set a time: the popup stays open and the field keeps the old time; press OK: the field changes. Open it again, move the hand and press outside: the popup closes and the field is unchanged. Open it again, move the hand and press Escape: the field is unchanged. Pick a quick range in Trip: the popup stays open until OK."
+
+[uk]
+summary = "Спливні вікна полів (TimeField, DateTimeField, DurationField, DateRangeField, ColorField) редагують чернетку й закінчуються кнопками ActionButton OK (`Primary`) і «Скасувати» (`Standard`) (поля значень тепер залежать від `action-button`): лише OK змінює значення й викликає `on_commit`; «Скасувати», Escape, кнопка пікера, натискання поза вікном і прокручування поза ним відкидають чернетку. Відпускання хвилинної стрілки, вибір дня чи діапазону більше не закривають вікно, тож хибний вибір можна виправити. Нові props `ok_label`, `cancel_label` і рядки `value-fields.ok`, `value-fields.cancel`."
+check = "Відкрийте циферблат Будильника, встановіть час: вікно лишається відкритим, а поле — зі старим часом; натисніть OK: поле змінюється. Відкрийте знову, посуньте стрілку й натисніть поза вікном: вікно закривається, поле без змін. Відкрийте знову, посуньте стрілку й натисніть Escape: поле без змін. Виберіть швидкий діапазон у Подорожі: вікно відкрите до OK."

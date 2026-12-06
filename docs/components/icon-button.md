@@ -28,6 +28,8 @@ Square button that shows only an icon and supports synchronous and async clicks.
 | `Error` | `error` at 15% | `close` in `error` |
 | `Disabled` | `disabled_surface` | `icon_disabled` |
 
+`variant` takes the same values and colors as the [ActionButton variants](action-button.md#variants), with the icon in the content color.
+
 ## Behavior
 
 * Inside a [ButtonGroup](button-group.md), the button also follows the group's `enabled` and, with `exclusive`, is disabled while another button of the group runs.
@@ -36,6 +38,7 @@ Square button that shows only an icon and supports synchronous and async clicks.
 * The result icon is shown for `500 ms`, then the original icon returns in the result color for `300 ms`.
 * The result then fades out over `500 ms`.
 * `loading = true` forces `Pending` from outside, for example while a parent loads data.
+* `Danger` and `DangerSolid` buttons ignore clicks during their result phase.
 
 ## Link Mode
 
@@ -67,6 +70,7 @@ Use it when the press opens a page or an external resource rather than running a
 | `loading` | bool | `false` | Forces `Pending`. |
 | `on_click` | callback | none | Synchronous action. |
 | `on_async_click` | async `() -> ActionResult` | none | Async action; takes precedence over `on_click`. |
+| `variant` | `ButtonVariant` | `Standard` | Fill and icon colors. |
 | `href` | string | none | Navigation target; enables link mode. |
 | `new_tab` | bool | `false` | Opens the link in a new tab (link mode only). |
 | `gap` | reactive DU | unset | Overrides `--op-button-gap`; see Customization. |
@@ -113,6 +117,9 @@ The existing numeric size props keep their names and DU meaning and now also acc
 | `--op-button-ripple` | `var(--op-ripple)` |
 | `--op-button-selection` | `var(--op-selection)` |
 | `--op-button-success` | `var(--op-success)` |
+| `--op-button-primary` | `var(--op-accent)` |
+| `--op-button-on-solid` | `var(--op-on-accent)` |
+| `--op-button-warning` | `var(--op-warning)` |
 | `--op-button-background` | `var(--op-surface)` |
 | Slot | Place |
 | :--- | :--- |
@@ -144,5 +151,6 @@ The demo page shows these examples:
 
 * **Customization**: Metric props and slots customize this instance; its translated string follows the language selector.
 * **Interactive**.
+* **Variants**: Each variant changes the idle, hover, pressed and pending colors; results, focus, selection and disabled look the same. The first button in a row runs an action.
 * **Static states**.
 * **Link mode**: With href the button renders a real link styled as an icon button.

@@ -1,0 +1,11 @@
+date = "2026-12-06T11:00:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "New `variant: ButtonVariant` prop with the ActionButton variants; the icon takes the content color. `Danger` and `DangerSolid` ignore clicks during the result phase. New color variables `--op-button-primary`, `--op-button-on-solid`, `--op-button-warning`."
+check = "On the Variants example check every row in Pressed, Pending, Success and Disabled, hover the first button and run its action."
+
+[uk]
+summary = "Новий prop `variant: ButtonVariant` з варіантами ActionButton; піктограма має колір вмісту. `Danger` і `DangerSolid` ігнорують кліки у фазі результату. Нові змінні кольорів `--op-button-primary`, `--op-button-on-solid`, `--op-button-warning`."
+check = "У прикладі «Варіанти» перевірте кожен рядок у станах Pressed, Pending, Success і Disabled, наведіть на першу кнопку й запустіть її дію."

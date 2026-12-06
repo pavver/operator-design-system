@@ -23,6 +23,7 @@ Replaces static text with an editing popover on demand, offering save and cancel
 * Clicking the trigger opens an anchored popover dialog containing a [TextField](text-field.md).
 * The input is automatically focused upon opening.
 * Submitting the form or clicking save runs validation and triggers the async save action.
+* Save is a `Primary` [ActionButton](action-button.md#variants); Cancel is `Standard`.
 * On success, the value updates and the popover closes.
 * On error, the error message displays and the draft value remains.
 * Pressing Escape or clicking outside cancels changes and closes the popover.

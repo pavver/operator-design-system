@@ -2,8 +2,8 @@
 
 use crate::components::action_button::ActionButton;
 use crate::core::{
-    ActionResult, AsyncAction, ControlState, JobToken, Metric, PendingRun, Slot, root_class,
-    root_style, sleep_ms, ui_text, use_state_visual,
+    ActionResult, AsyncAction, ButtonVariant, ControlState, JobToken, Metric, PendingRun, Slot,
+    root_class, root_style, sleep_ms, ui_text, use_state_visual,
 };
 use leptos::context::Provider;
 use leptos::prelude::*;
@@ -221,6 +221,7 @@ pub fn Form(
                             view! {
                                 <ActionButton
                                     text=submit
+                                    variant=ButtonVariant::Primary
                                     state=submit_state
                                     enabled=Signal::derive(move || enabled.get() && !pending.get())
                                     on_click=submit_action.clone()

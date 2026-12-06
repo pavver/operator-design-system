@@ -5,8 +5,8 @@ use crate::components::{
     text_field::TextField,
 };
 use crate::core::{
-    ActionResult, AsyncAction, ControlState, JobToken, Metric, Slot, root_class, root_style,
-    sleep_ms, ui_text,
+    ActionResult, AsyncAction, ButtonVariant, ControlState, JobToken, Metric, Slot, root_class,
+    root_style, sleep_ms, ui_text,
 };
 use leptos::prelude::*;
 use leptos::task::spawn_local;
@@ -147,7 +147,7 @@ pub fn PopupEdit(
                     <form on:submit=move |ev| {ev.prevent_default();if available.get_untracked() {spawn_local(async move {save.get_value().call(()).await;});}}>
                         <TextField value=draft label=label error=Signal::derive(move || error.get()) enabled=available state=Signal::derive(move || Some(local.get()))/>
                         <div class="op-popup-edit-actions">
-                            <ActionButton text=save_label enabled=available on_click=save.get_value()/>
+                            <ActionButton text=save_label variant=ButtonVariant::Primary enabled=available on_click=save.get_value()/>
                             <ActionButton text=cancel_label enabled=available on_click=move |()| async move {cancel();ActionResult::Success}/>
                         </div>
                     </form>

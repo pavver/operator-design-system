@@ -1,4 +1,4 @@
-//! ClockPicker: a clock dial for picking hours, then minutes, by dragging the hand.
+//! ClockPicker: a clock dial for picking hours, then minutes (then seconds), by dragging the hand.
 
 use super::parse::{dial_angle, dial_hour, dial_minute};
 use crate::core::{Metric, Slot, root_class, root_style, ui_text};
@@ -6,15 +6,19 @@ use leptos::prelude::*;
 use wasm_bindgen::JsCast;
 
 /// Fractions of the dial radius for the outer and inner rings.
-const OUTER: f64 = 0.8;
-const INNER: f64 = 0.52;
+const OUTER: f64 = 0.74;
+const INNER: f64 = 0.48;
 
 /// Which hand the dial sets.
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum Hand {
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum ClockHand {
+    #[default]
     Hours,
     Minutes,
+    Seconds,
 }
+
+type Hand = ClockHand;
 
 /// The pointer offset from the dial centre as fractions of its radius.
 fn offset(ev: &web_sys::PointerEvent) -> Option<(f64, f64)> {
@@ -40,10 +44,11 @@ fn place(angle: f64, radius: f64) -> (String, String) {
     )
 }
 
-/// Clock dial for a time of day: pick the hour, then the minute.
+/// Clock dial for a time of day: pick the hour, then the minute, then (with `seconds`) the second.
 ///
-/// The value is seconds since midnight; seconds are kept. In 24-hour mode the inner ring holds
-/// `00` and `13`–`23`; with `hour12` the dial shows `12` and `1`–`11` with an AM/PM switch.
+/// The value is seconds since midnight; without `seconds` the seconds are kept as they are. In
+/// 24-hour mode the inner ring holds `00` and `13`–`23`; with `hour12` the dial shows `12` and
+/// `1`–`11` with an AM/PM switch.
 #[component]
 pub fn ClockPicker(
     value: RwSignal<u32>,
@@ -53,15 +58,23 @@ pub fn ClockPicker(
     /// Minutes snap to this step on the dial.
     #[prop(default = 1)]
     minute_step: u32,
+    /// Adds a seconds part and hand after the minutes.
+    #[prop(optional)]
+    seconds: bool,
+    /// The hand the dial sets; give a signal to choose where it starts or to follow it.
+    #[prop(optional)]
+    hand: Option<RwSignal<ClockHand>>,
     #[prop(default = true.into(), into)] enabled: Signal<bool>,
     /// Runs when a hand is released, a key changes the time or AM/PM switches.
     #[prop(optional)]
     on_commit: Option<Callback<u32>>,
-    /// Runs when the minute hand is released or Enter is pressed on the minutes.
+    /// Runs when the last hand (minutes, or seconds with `seconds`) is released or Enter is
+    /// pressed on it.
     #[prop(optional)]
     on_done: Option<Callback<()>>,
     #[prop(optional, into)] hours_label: MaybeProp<String>,
     #[prop(optional, into)] minutes_label: MaybeProp<String>,
+    #[prop(optional, into)] seconds_label: MaybeProp<String>,
     #[prop(optional, into)] am_label: MaybeProp<String>,
     #[prop(optional, into)] pm_label: MaybeProp<String>,
     #[prop(optional, into)] size: MaybeProp<f32>,
@@ -78,6 +91,7 @@ pub fn ClockPicker(
 ) -> impl IntoView {
     let hours_label = ui_text(hours_label, "clock-picker.hours", "Hours");
     let minutes_label = ui_text(minutes_label, "clock-picker.minutes", "Minutes");
+    let seconds_label = ui_text(seconds_label, "clock-picker.seconds", "Seconds");
     let am_label = ui_text(am_label, "clock-picker.am", "AM");
     let pm_label = ui_text(pm_label, "clock-picker.pm", "PM");
     let custom_style = root_style(
@@ -93,17 +107,21 @@ pub fn ClockPicker(
         style,
     );
     let minute_step = minute_step.clamp(1, 30);
-    let hand = RwSignal::new(Hand::Hours);
+    let hand = hand.unwrap_or_else(|| RwSignal::new(Hand::Hours));
+    if !seconds && hand.get_untracked() == Hand::Seconds {
+        hand.set(Hand::Minutes);
+    }
     let dragging = RwSignal::new(false);
     let hour = move || value.get() / 3600 % 24;
     let minute = move || value.get() / 60 % 60;
+    let second = move || value.get() % 60;
     let pm = move || hour() >= 12;
 
-    let set = move |h: u32, m: u32, commit: bool| {
+    let set_hms = move |h: u32, m: u32, s: u32, commit: bool| {
         if !enabled.get_untracked() {
             return;
         }
-        let next = (h % 24) * 3600 + (m % 60) * 60 + value.get_untracked() % 60;
+        let next = (h % 24) * 3600 + (m % 60) * 60 + s % 60;
         if next != value.get_untracked() {
             value.set(next);
         }
@@ -111,6 +129,7 @@ pub fn ClockPicker(
             cb.run(next);
         }
     };
+    let set = move |h: u32, m: u32, commit: bool| set_hms(h, m, value.get_untracked() % 60, commit);
     let pick = move |(dx, dy): (f64, f64), commit: bool| {
         let angle = dial_angle(dx, dy);
         let now = value.get_untracked();
@@ -121,13 +140,16 @@ pub fn ClockPicker(
                 set(dial_hour(angle, inner, hour12, h >= 12), m, commit);
             }
             Hand::Minutes => set(h, dial_minute(angle, minute_step), commit),
+            Hand::Seconds => set_hms(h, m, dial_minute(angle, 1), commit),
         }
     };
-    let release = move || {
-        if hand.get_untracked() == Hand::Hours {
-            hand.set(Hand::Minutes);
-        } else if let Some(done) = on_done {
-            done.run(());
+    let release = move || match hand.get_untracked() {
+        Hand::Hours => hand.set(Hand::Minutes),
+        Hand::Minutes if seconds => hand.set(Hand::Seconds),
+        Hand::Minutes | Hand::Seconds => {
+            if let Some(done) = on_done {
+                done.run(());
+            }
         }
     };
 
@@ -135,6 +157,7 @@ pub fn ClockPicker(
     let hand_angle = move || match hand.get() {
         Hand::Hours => f64::from(hour() % 12) * 30.0,
         Hand::Minutes => f64::from(minute()) * 6.0,
+        Hand::Seconds => f64::from(second()) * 6.0,
     };
     let hand_radius = move || {
         let h = hour();
@@ -164,8 +187,12 @@ pub fn ClockPicker(
                     }
                 }
             }
-            Hand::Minutes => {
-                let m = minute();
+            Hand::Minutes | Hand::Seconds => {
+                let m = if hand.get() == Hand::Seconds {
+                    second()
+                } else {
+                    minute()
+                };
                 for i in 0..12_u32 {
                     out.push((
                         format!("{:02}", i * 5),
@@ -181,6 +208,7 @@ pub fn ClockPicker(
     let valuetext = move || match hand.get() {
         Hand::Hours => format!("{} {:02}", hours_label.get(), hour()),
         Hand::Minutes => format!("{} {:02}", minutes_label.get(), minute()),
+        Hand::Seconds => format!("{} {:02}", seconds_label.get(), second()),
     };
     let shown_hour = move || {
         let h = hour();
@@ -195,7 +223,11 @@ pub fn ClockPicker(
         if !enabled.get_untracked() {
             return;
         }
-        let (h, m) = (hour_untracked(value), value.get_untracked() / 60 % 60);
+        let (h, m, s) = (
+            hour_untracked(value),
+            value.get_untracked() / 60 % 60,
+            value.get_untracked() % 60,
+        );
         let delta: i64 = match ev.key().as_str() {
             "ArrowUp" | "ArrowRight" => 1,
             "ArrowDown" | "ArrowLeft" => -1,
@@ -218,6 +250,10 @@ pub fn ClockPicker(
                 let next = (i64::from(m) + delta * i64::from(minute_step)).rem_euclid(60);
                 set(h, u32::try_from(next).unwrap_or(0), true);
             }
+            Hand::Seconds => {
+                let next = (i64::from(s) + delta).rem_euclid(60);
+                set_hms(h, m, u32::try_from(next).unwrap_or(0), true);
+            }
         }
     };
 
@@ -232,7 +268,8 @@ pub fn ClockPicker(
                     aria-pressed=move || (hand.get() == Hand::Hours).to_string()
                     on:click=move |_| hand.set(Hand::Hours)
                 >
-                    {shown_hour}
+                    <span class="op-clock-part-value">{shown_hour}</span>
+                    <span class="op-clock-part-label" aria-hidden="true">{move || hours_label.get()}</span>
                 </button>
                 <span class="op-clock-colon" aria-hidden="true">":"</span>
                 <button
@@ -242,8 +279,22 @@ pub fn ClockPicker(
                     aria-pressed=move || (hand.get() == Hand::Minutes).to_string()
                     on:click=move |_| hand.set(Hand::Minutes)
                 >
-                    {move || format!("{:02}", minute())}
+                    <span class="op-clock-part-value">{move || format!("{:02}", minute())}</span>
+                    <span class="op-clock-part-label" aria-hidden="true">{move || minutes_label.get()}</span>
                 </button>
+                {seconds.then(|| view! {
+                    <span class="op-clock-colon" aria-hidden="true">":"</span>
+                    <button
+                        type="button"
+                        class="op-rippled op-clock-part"
+                        aria-label=move || seconds_label.get()
+                        aria-pressed=move || (hand.get() == Hand::Seconds).to_string()
+                        on:click=move |_| hand.set(Hand::Seconds)
+                    >
+                        <span class="op-clock-part-value">{move || format!("{:02}", second())}</span>
+                        <span class="op-clock-part-label" aria-hidden="true">{move || seconds_label.get()}</span>
+                    </button>
+                })}
                 {hour12.then(|| view! {
                     <div class="op-clock-meridiem" role="group">
                         <button
@@ -271,10 +322,10 @@ pub fn ClockPicker(
                 class="op-clock-dial"
                 role="slider"
                 tabindex=move || if enabled.get() { "0" } else { "-1" }
-                aria-label=move || match hand.get() { Hand::Hours => hours_label.get(), Hand::Minutes => minutes_label.get() }
+                aria-label=move || match hand.get() { Hand::Hours => hours_label.get(), Hand::Minutes => minutes_label.get(), Hand::Seconds => seconds_label.get() }
                 aria-valuemin="0"
                 aria-valuemax=move || if hand.get() == Hand::Hours { "23" } else { "59" }
-                aria-valuenow=move || if hand.get() == Hand::Hours { hour() } else { minute() }
+                aria-valuenow=move || match hand.get() { Hand::Hours => hour(), Hand::Minutes => minute(), Hand::Seconds => second() }
                 aria-valuetext=valuetext
                 aria-disabled=move || (!enabled.get()).then_some("true")
                 data-dragging=move || dragging.get().then_some("")

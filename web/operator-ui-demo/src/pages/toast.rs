@@ -77,7 +77,7 @@ pub fn toast() -> AnyView {
             })/>
         </Example>
         <Example title="With an action">
-            <ActionButton text="Delete recording" dangerous=true on_click=instant(move || undo.run(()))/>
+            <ActionButton text="Delete recording" variant=ButtonVariant::Danger on_click=instant(move || undo.run(()))/>
         </Example>
         <Example title="Reporting an async result" note="The control shows its own result; the toast carries the error message the control cannot show.">
             <ActionButton text="Push preset" on_click=failing/>

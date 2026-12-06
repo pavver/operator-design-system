@@ -1,7 +1,7 @@
 //! Live examples for split button.
 use crate::i18n::l;
-use crate::kit::Example;
 use crate::kit::backend;
+use crate::kit::{Cell, Example, VARIANTS};
 use leptos::prelude::*;
 use operator_ui::prelude::*;
 
@@ -16,6 +16,11 @@ pub fn split_button() -> AnyView {
     view! {
         <Example title="Interactive" block=true>
             <SplitButton text="Save" actions=save_actions() on_click=b.action("save")/>
+        </Example>
+        <Example title="Variants" block=true note="The variant colors both the main action and the toggle.">
+            <div class="demo-row">
+                {VARIANTS.into_iter().map(|(name, v)| view! { <Cell label=name><SplitButton text="Save" variant=v actions=save_actions() on_click=b.action(name)/></Cell> }).collect_view()}
+            </div>
         </Example>
         <Example title="Custom toggle icon" block=true>
             <SplitButton text="Share" toggle_icon=icons::MORE_VERT side=LayerSide::Above align=LayerAlign::End actions=save_actions() on_click=b.action("share")/>

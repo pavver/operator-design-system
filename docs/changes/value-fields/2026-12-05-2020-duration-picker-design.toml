@@ -1,0 +1,11 @@
+date = "2026-12-05T20:20:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "DurationPicker columns look like the ClockPicker readout: `expand_less` and `expand_more` chevrons around a `surface_alt` box with the number at 1.6 × `type_app_title_size` over the unit name, tinted `accent` while edited; columns are `18 DU` wide. The sign is a column of its own with explicit `+` and `−` buttons instead of a single toggle. New strings `duration-picker.positive` and `duration-picker.sign`."
+check = "Open a DurationField picker: each unit is a large number over its name between two chevrons; clicking a number tints it; a signed picker shows a Sign column where the active `+` or `−` is highlighted; buttons still carry minutes into hours."
+
+[uk]
+summary = "Колонки DurationPicker виглядають як показ ClockPicker: шеврони `expand_less` і `expand_more` навколо блока `surface_alt` із числом розміром 1,6 × `type_app_title_size` над назвою одиниці, тонованого `accent` під час редагування; колонки завширшки `18 DU`. Знак — окрема колонка з явними кнопками `+` і `−` замість одного перемикача. Нові рядки `duration-picker.positive` і `duration-picker.sign`."
+check = "Відкрийте пікер DurationField: кожна одиниця — велике число над назвою між двома шевронами; клік по числу тонує його; пікер зі знаком показує колонку Знак, де активний `+` чи `−` виділено; кнопки й далі переносять хвилини в години."

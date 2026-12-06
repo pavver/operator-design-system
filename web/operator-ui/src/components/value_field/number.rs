@@ -117,11 +117,10 @@ pub fn NumberField(
     let at_min = move || matches!((value.get(), min), (Some(v), Some(m)) if v <= m);
     let at_max = move || matches!((value.get(), max), (Some(v), Some(m)) if v >= m);
     let icon_style = "width:var(--op-field-icon-size, var(--op-dim-icon-field));height:var(--op-field-icon-size, var(--op-dim-icon-field));";
-    let trailing = (unit.is_some() || steppers).then(|| -> ChildrenFn {
+    let suffix = Signal::derive(move || unit.map(|u| u.get()));
+    let trailing = steppers.then(|| -> ChildrenFn {
         std::sync::Arc::new(move || {
             view! {
-                {unit.map(|u| view! { <span class="op-value-unit">{move || u.get()}</span> })}
-                {steppers.then(|| view! {
                     <button
                         type="button"
                         class="op-rippled op-field-reveal op-number-step"
@@ -140,7 +139,6 @@ pub fn NumberField(
                     >
                         {move || view! { <Icon icon=increase_icon.get() size=dim::ICON_FIELD attr:style=icon_style/> }}
                     </button>
-                })}
             }
             .into_any()
         })
@@ -174,6 +172,7 @@ pub fn NumberField(
             state=state
             input_mode="decimal"
             on_commit=on_commit
+            suffix=suffix
             trailing=trailing
         />
     }

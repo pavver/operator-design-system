@@ -21,6 +21,7 @@ Groups fields, coordinates validation on submit or blur, focuses the first inval
 * Submitting the form validates all registered child fields in order.
 * If validation fails, submission halts and focus moves to the first invalid field.
 * If valid, the async `on_submit` action is invoked while the form enters a `Pending` state.
+* The default submit button is a `Primary` [ActionButton](action-button.md#variants) whose fill, text and outline come from the `--op-form-submit-*` variables.
 * Resetting the form clears errors and restores initial field values.
 * While pending, the entire fieldset is marked `inert` and disabled.
 

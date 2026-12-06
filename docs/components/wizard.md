@@ -25,6 +25,7 @@ Do not confuse with the numeric [Stepper](stepper.md) component, which handles `
 * The validation error clears when the step becomes valid or when the active step changes.
 * If validation succeeds or is absent, the wizard advances to the next step.
 * The final step shows a Finish button driven by an asynchronous action with Operator pending and result states.
+* Next and Finish are `Primary` [ActionButtons](action-button.md#variants); Back is `Standard`.
 * In a narrow header the steps shrink and their titles and subtitles truncate with an ellipsis; the step numbers keep their size.
 
 ## API

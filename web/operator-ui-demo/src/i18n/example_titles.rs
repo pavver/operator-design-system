@@ -65,6 +65,7 @@ pub fn ukrainian(key: &str) -> Option<&'static str> {
         "Dense, empty" => "Щільна та порожня таблиці",
         "Form dialog" => "Діалогове вікно з формою",
         "Variants" => "Варіанти",
+        "Pending content" => "Вміст під час очікування",
         "States" => "Стани",
         "Full" => "Повний вигляд",
         "Compact" => "Компактний вигляд",

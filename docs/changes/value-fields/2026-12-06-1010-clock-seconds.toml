@@ -1,0 +1,11 @@
+date = "2026-12-06T10:10:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "ClockPicker gains `seconds` (a third readout part and a seconds hand after the minutes), a `hand: Option<RwSignal<ClockHand>>` prop that chooses the starting hand, and the `seconds_label` string `clock-picker.seconds`. TimeField and DateTimeField with `seconds` show the seconds hand, and their dial opens on the part the caret is in (hours, minutes or seconds)."
+check = "In `Lap (with seconds)` put the caret on the seconds and press the arrow: the dial opens on Seconds; release the minute hand in a seconds dial: it moves on to seconds. In Alarm put the caret on the minutes: the dial opens on Minutes."
+
+[uk]
+summary = "ClockPicker отримує `seconds` (третю частину показу й секундну стрілку після хвилин), prop `hand: Option<RwSignal<ClockHand>>`, що задає початкову стрілку, і рядок `seconds_label` (`clock-picker.seconds`). TimeField і DateTimeField із `seconds` показують секундну стрілку, а їхній циферблат відкривається на частині, де стоїть курсор (години, хвилини чи секунди)."
+check = "У полі `Коло (із секундами)` поставте курсор на секунди й натисніть стрілку: циферблат відкривається на Секундах; відпустіть хвилинну стрілку на циферблаті із секундами: він переходить до секунд. У Будильнику поставте курсор на хвилини: циферблат відкривається на Хвилинах."

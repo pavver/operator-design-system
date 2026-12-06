@@ -33,7 +33,7 @@ pub use ripple::spawn_ripple;
 pub(crate) use scroll_lock::use_page_scroll_lock;
 #[cfg(any(feature = "combobox", feature = "search-field", feature = "text-area"))]
 pub(crate) use state::field_state;
-pub use state::{ControlState, Press, link_state};
+pub use state::{ButtonVariant, ControlState, Press, link_state};
 pub use theme::{OperatorTheme, Theme, ThemeRoot};
 pub use transition::*;
 pub use units::{du, tu};

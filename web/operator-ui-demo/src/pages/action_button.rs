@@ -1,6 +1,6 @@
 //! Live examples for action button.
 
-use crate::kit::{Cell, Example, STATES, backend};
+use crate::kit::{Cell, Example, STATES, VARIANT_STATES, VARIANTS, backend};
 use leptos::prelude::*;
 use operator_ui::prelude::*;
 
@@ -20,7 +20,7 @@ pub fn action_button() -> AnyView {
             <ActionButton text="Restart stream" on_click=b.action("restart stream") enabled=enabled/>
             <ActionButton text="Sync" icon=icons::REFRESH on_click=b.action("sync presets") enabled=enabled/>
             <ActionButton text="Save" icon=icons::CHECK keep_flash_icon_on_success=true on_click=b.action("save settings") enabled=enabled/>
-            <ActionButton text="Delete camera" dangerous=true on_click=b.action("delete camera") enabled=enabled/>
+            <ActionButton text="Delete camera" variant=ButtonVariant::Danger on_click=b.action("delete camera") enabled=enabled/>
             <ActionButton text="No pending border" show_pending_border=false on_click=b.action("silent request") enabled=enabled/>
             <AsyncCheckbox
                 checked=enabled
@@ -31,11 +31,27 @@ pub fn action_button() -> AnyView {
                 })
             />
         </Example>
+        <Example title="Pending content" note="The spinner turns in place of the label, then fades into a segment inside the border. pending_content replaces the label from then on: here with a text and with an icon.">
+            <ActionButton text="Upload" on_click=b.action("upload")/>
+            <ActionButton text="Upload" on_click=b.action("upload with text")
+                pending_content=|| view! { <span>{crate::i18n::l("Uploading…", "Завантаження…")}</span> }/>
+            <ActionButton text="Upload" on_click=b.action("upload with icon")
+                pending_content=|| view! { <Icon icon=icons::DOWNLOAD size=4.0/> }/>
+            <ActionButton text="Upload" variant=ButtonVariant::Primary on_click=b.action("primary upload")/>
+            <ActionButton text="Spinner only" show_pending_border=false on_click=b.action("spinner only")/>
+        </Example>
+        <Example title="Variants" block=true note="Each variant changes the idle, hover, pressed and pending colors; results, focus, selection and disabled look the same. The first button in a row runs an action.">
+            {VARIANTS.into_iter().map(|(name, v)| view! {
+                <div class="demo-row">
+                    <Cell label=name><ActionButton text="Apply" variant=v on_click=b.action(name)/></Cell>
+                    {VARIANT_STATES.into_iter().map(|(state, s)| view! { <Cell label=state><ActionButton text="Apply" variant=v state=s/></Cell> }).collect_view()}
+                    <Cell label="Disabled"><ActionButton text="Apply" variant=v enabled=false/></Cell>
+                </div>
+            }).collect_view()}
+        </Example>
         <Example title="Static states">
             {STATES.into_iter().map(|(name, s)| view! { <Cell label=name><ActionButton text="Apply" state=s/></Cell> }).collect_view()}
             <Cell label="Disabled"><ActionButton text="Apply" enabled=false/></Cell>
-            <Cell label="Danger"><ActionButton text="Delete" dangerous=true/></Cell>
-            <Cell label="Danger pressed"><ActionButton text="Delete" dangerous=true state=ControlState::Pressed/></Cell>
         </Example>
         <Example title="Long text">
             <div class="demo-narrow">

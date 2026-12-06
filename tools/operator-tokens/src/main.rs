@@ -7,6 +7,10 @@
 //!
 //! Usage: `cargo run -p operator-tokens [-- --check]` from the repository root.
 //! With `--check` the generator fails when any output is out of date instead of writing it.
+//! Every run also checks the `[contrast]` rules (APCA) and fails when a pair is below its level;
+//! `--contrast` prints every measured pair.
+
+mod contrast;
 
 use anyhow::{Context, Result, anyhow, bail};
 use std::collections::BTreeSet;
@@ -102,6 +106,7 @@ struct Tokens {
     motion: Vec<(String, i64)>,
     palettes: Vec<Palette>,
     icons: Vec<Icon>,
+    contrast: Vec<contrast::Rule>,
 }
 
 fn table<'a>(parent: &'a Table, key: &str) -> Result<&'a Table> {
@@ -251,6 +256,7 @@ fn load(root: &Path) -> Result<Tokens> {
         motion,
         palettes,
         icons: load_icons(&root.join("tokens/icons"))?,
+        contrast: contrast::load(&doc)?,
     })
 }
 
@@ -675,6 +681,11 @@ fn main() -> Result<()> {
         .ok_or_else(|| anyhow!("cannot resolve repository root"))?
         .to_path_buf();
     let tokens = load(&root)?;
+    let measures = contrast::measure(&tokens.contrast, &tokens.palettes)?;
+    if std::env::args().any(|a| a == "--contrast") {
+        print!("{}", contrast::report(&measures));
+    }
+    contrast::check(&measures)?;
 
     let outputs = [
         (root.join("web/operator-ui/style/tokens.css"), css(&tokens)?),

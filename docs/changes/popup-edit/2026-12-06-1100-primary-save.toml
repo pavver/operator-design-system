@@ -1,0 +1,11 @@
+date = "2026-12-06T11:00:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "Save is a `Primary` ActionButton."
+check = "Open the editor: Save has the accent fill, Cancel the standard look."
+
+[uk]
+summary = "Кнопка збереження — ActionButton з варіантом `Primary`."
+check = "Відкрийте редактор: кнопка збереження має акцентну заливку, скасування — звичайний вигляд."

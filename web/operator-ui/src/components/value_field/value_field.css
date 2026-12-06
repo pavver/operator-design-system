@@ -4,12 +4,32 @@
 /* ------------------------------------------------------------------ */
 .op-value-anchor { display: block; width: 100%; }
 .op-value-field .op-field-input { font-variant-numeric: tabular-nums; }
+/* A suffix (unit) follows the value: the input is as wide as its text, measured by a hidden copy. */
+.op-value-sized { display: contents; }
+.op-value-ghost { display: none; }
+.op-value-sized[data-sized] { display: inline-grid; flex: 0 1 auto; min-width: 0; height: 100%; align-items: center; }
+.op-value-sized[data-sized] > * { grid-area: 1 / 1; }
+.op-value-sized[data-sized] > .op-value-ghost {
+  display: block;
+  visibility: hidden;
+  overflow: hidden;
+  white-space: pre;
+  min-width: 1ch;
+  padding-right: var(--op-dim-border);
+  font-size: var(--op-field-font-size, var(--op-type-body-size));
+  font-variant-numeric: tabular-nums;
+}
+.op-value-sized[data-sized] > .op-field-input { width: 0; min-width: 100%; }
 .op-value-unit {
   flex: none;
-  padding: 0 var(--op-field-unit-padding-x, var(--op-dim-pad-card)) 0 var(--op-field-unit-gap, var(--op-dim-pad-tight));
+  padding-left: var(--op-field-unit-gap, var(--op-dim-pad-tight));
   color: var(--op-field-secondary-text, var(--op-text-secondary));
   font-size: var(--op-field-font-size, var(--op-type-body-size));
 }
+/* Free space after the unit; a press there focuses the input. Before trailing buttons it keeps
+   at least the unit padding. */
+.op-value-fill { flex: 1; align-self: stretch; min-width: 0; cursor: text; }
+.op-field[data-trailing] .op-value-fill { min-width: var(--op-field-unit-padding-x, var(--op-dim-pad-card)); }
 .op-value-popup {
   --op-popover-border: var(--op-field-popup-border, var(--op-accent));
   --raised-r: var(--op-field-popup-shadow-blur, var(--op-dim-raised-shadow));
@@ -114,9 +134,8 @@
   color: var(--op-field-text, var(--op-text-primary));
   font-size: var(--op-field-font-size, var(--op-type-body-size));
 }
-.op-color-tabs { display: flex; box-shadow: inset 0 calc(var(--op-dim-border) * -1) 0 var(--op-field-divider, var(--op-divider)); }
+.op-color-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; box-shadow: inset 0 calc(var(--op-dim-border) * -1) 0 var(--op-field-divider, var(--op-divider)); }
 .op-color-tab {
-  flex: 1 1 auto;
   white-space: nowrap;
   height: var(--op-field-color-tab-height, var(--op-dim-row-compact));
   padding: 0 var(--op-dim-pad-tight);
@@ -152,7 +171,11 @@
 }
 
 .op-color-channel { display: grid; grid-template-columns: minmax(0, auto) 1fr var(--op-field-color-number-width, calc(var(--op-du) * 14)); align-items: center; column-gap: var(--op-dim-gutter); }
-.op-color-channel-label { color: var(--op-field-secondary-text, var(--op-text-secondary)); white-space: nowrap; }
+.op-color-channel-label { display: grid; color: var(--op-field-secondary-text, var(--op-text-secondary)); white-space: nowrap; }
+/* Every caption of the picker stacked invisibly in one cell: the caption column is as wide as the
+   longest one, so the bars are equally long in every row, mode and language. */
+.op-color-channel-label > * { grid-area: 1 / 1; }
+.op-color-caption-sizer { visibility: hidden; height: 0; overflow: hidden; }
 .op-color-bar {
   position: relative;
   height: var(--op-field-color-bar-height, var(--op-dim-row-dense));
@@ -201,6 +224,16 @@
 .op-color-number input { text-align: end; }
 .op-color-unit { padding-inline-end: var(--op-dim-pad-tight); color: var(--op-field-secondary-text, var(--op-text-secondary)); }
 .op-color-code { gap: var(--op-dim-pad-tight); padding-inline-start: var(--op-dim-pad-tight); }
+/* Previous and current colour side by side; the previous half restores its colour. */
+.op-color-compare {
+  display: flex;
+  height: var(--op-dim-row-compact);
+  box-shadow: inset 0 0 0 var(--op-dim-border) var(--op-field-swatch-border, var(--op-border));
+}
+.op-color-previous, .op-color-current { flex: 1; border: 0; padding: 0; }
+.op-color-previous { cursor: pointer; }
+.op-color-previous:disabled { cursor: default; }
+.op-root .op-color-previous:focus-visible { outline: var(--op-dim-border-thick) solid var(--op-field-accent, var(--op-accent)); outline-offset: calc(var(--op-dim-border-thick) * -1); }
 .op-color-sample { flex: none; display: grid; width: var(--op-dim-icon-field); height: var(--op-dim-icon-field); box-shadow: inset 0 0 0 var(--op-dim-border) var(--op-field-swatch-border, var(--op-border)); }
 .op-color-hex { font-family: var(--op-font-mono, monospace); padding-inline-start: 0; }
 .op-color-readout { flex: none; padding-inline-end: var(--op-dim-pad-tight); color: var(--op-field-secondary-text, var(--op-text-secondary)); font-variant-numeric: tabular-nums; }
@@ -232,25 +265,36 @@
   color: var(--op-field-text, var(--op-text-primary));
   font-size: var(--op-field-font-size, var(--op-type-body-size));
 }
-.op-clock-readout { display: flex; align-items: center; gap: var(--op-dim-gap-micro); }
+.op-clock-readout { display: flex; align-items: flex-start; gap: var(--op-dim-gap-micro); }
+/* A readout part: the number and the hand it sets; the active one is tinted with an underline. */
 .op-clock-part {
-  min-width: calc(var(--op-du) * 14);
-  height: var(--op-dim-row-avatar);
-  padding: 0 var(--op-dim-pad-tight);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: calc(var(--op-du) * 18);
+  padding: var(--op-dim-pad-tight) var(--op-dim-pad-small);
   border: 0;
   background-color: var(--op-field-surface-alt, var(--op-surface-alt));
   color: var(--op-field-text, var(--op-text-primary));
   font: inherit;
-  font-size: var(--op-field-clock-readout-font-size, var(--op-type-screen-title-size));
-  line-height: var(--op-type-screen-title-line);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
   cursor: pointer;
   transition: background-color var(--op-motion-state-color) var(--op-ease-standard), color var(--op-motion-state-color) var(--op-ease-standard);
 }
+.op-clock-part-value {
+  font-size: var(--op-field-clock-readout-font-size, calc(var(--op-type-app-title-size) * 1.6));
+  line-height: 1.15;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.op-clock-part-label { font-size: var(--op-type-caption-size); line-height: var(--op-type-caption-line); color: var(--op-field-secondary-text, var(--op-text-secondary)); }
 .op-clock-part:hover { background-color: var(--op-field-hover, var(--op-hover)); }
-.op-clock-part[aria-pressed="true"] { color: var(--op-field-accent, var(--op-accent)); box-shadow: inset 0 calc(var(--op-dim-border-thick) * -1) 0 var(--op-field-accent, var(--op-accent)); }
-.op-clock-colon { font-size: var(--op-field-clock-readout-font-size, var(--op-type-screen-title-size)); font-weight: 700; color: var(--op-field-secondary-text, var(--op-text-secondary)); }
+.op-clock-part[aria-pressed="true"] {
+  color: var(--op-field-accent, var(--op-accent));
+  background-color: color-mix(in srgb, var(--op-field-accent, var(--op-accent)) 14%, transparent);
+  box-shadow: inset 0 calc(var(--op-dim-border-thick) * -1) 0 var(--op-field-accent, var(--op-accent));
+}
+.op-clock-part[aria-pressed="true"] .op-clock-part-label { color: inherit; }
+.op-clock-colon { padding-top: var(--op-dim-pad-tight); font-size: var(--op-field-clock-readout-font-size, calc(var(--op-type-app-title-size) * 1.6)); line-height: 1.15; font-weight: 700; color: var(--op-field-secondary-text, var(--op-text-secondary)); }
 .op-clock-meridiem { display: flex; flex-direction: column; margin-inline-start: var(--op-dim-pad-tight); }
 .op-clock-period {
   height: calc(var(--op-dim-row-avatar) / 2);
@@ -271,10 +315,27 @@
   height: var(--op-field-clock-size, calc(var(--op-du) * 64));
   border-radius: 50%;
   background-color: var(--op-field-surface-alt, var(--op-surface-alt));
+  box-shadow: inset 0 0 0 var(--op-dim-border) var(--op-field-border, var(--op-border));
   touch-action: none;
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
+}
+/* Minute ticks along the rim, every fifth one longer. */
+.op-clock-dial::before, .op-clock-dial::after {
+  content: "";
+  position: absolute;
+  inset: var(--op-dim-pad-tight);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.op-clock-dial::before {
+  background: repeating-conic-gradient(from -0.4deg, var(--op-field-border, var(--op-border)) 0 0.8deg, transparent 0.8deg 6deg);
+  mask: radial-gradient(circle closest-side, transparent calc(100% - var(--op-dim-pad-tight)), var(--op-text-primary) calc(100% - var(--op-dim-pad-tight)));
+}
+.op-clock-dial::after {
+  background: repeating-conic-gradient(from -0.6deg, var(--op-field-secondary-text, var(--op-text-secondary)) 0 1.2deg, transparent 1.2deg 30deg);
+  mask: radial-gradient(circle closest-side, transparent calc(100% - var(--op-dim-pad-small)), var(--op-text-primary) calc(100% - var(--op-dim-pad-small)));
 }
 .op-root .op-clock-dial:focus-visible { outline: var(--op-dim-border-thick) solid var(--op-field-accent, var(--op-accent)); outline-offset: var(--op-dim-border); }
 .op-clock-dial[aria-disabled] { cursor: default; opacity: 0.5; }
@@ -307,7 +368,9 @@
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
-.op-clock-number[data-inner] { color: var(--op-field-secondary-text, var(--op-text-secondary)); font-size: var(--op-type-caption-size); }
+.op-clock-hand, .op-clock-center, .op-clock-tip { z-index: 1; }
+.op-clock-number { font-weight: 600; z-index: 2; }
+.op-clock-number[data-inner] { color: var(--op-field-secondary-text, var(--op-text-secondary)); font-size: var(--op-type-body-small-size); font-weight: 400; }
 .op-clock-number[data-selected] { color: var(--op-field-on-accent, var(--op-on-accent)); }
 
 /* Calendar ranges: the days between the ends are tinted. */
@@ -341,7 +404,6 @@
 .op-range-preset[aria-selected="true"] { color: var(--op-field-accent, var(--op-accent)); box-shadow: inset var(--op-dim-border-thick) 0 0 var(--op-field-accent, var(--op-accent)); }
 .op-root .op-range-preset:focus-visible { outline: var(--op-dim-border-thick) solid var(--op-field-accent, var(--op-accent)); outline-offset: calc(var(--op-dim-border-thick) * -1); }
 .op-range-main { display: flex; flex-direction: column; }
-.op-range-months { display: flex; flex-wrap: wrap; }
 .op-range-status { padding: 0 var(--op-dim-pad-card) var(--op-dim-pad-tight); color: var(--op-field-secondary-text, var(--op-text-secondary)); }
 
 /* DateTimeField popup: the calendar and the clock dial side by side. */
@@ -350,8 +412,39 @@
 
 /* DurationPicker: one stepper column per unit. */
 .op-duration-picker { display: flex; flex-direction: column; gap: var(--op-field-popup-gap, var(--op-dim-gutter)); padding: var(--op-field-popup-padding, var(--op-dim-pad-content)); color: var(--op-field-text, var(--op-text-primary)); font-size: var(--op-field-font-size, var(--op-type-body-size)); }
-.op-duration-columns { display: flex; align-items: center; gap: var(--op-field-popup-gap, var(--op-dim-gutter)); }
-.op-duration-column { display: flex; flex-direction: column; align-items: stretch; width: var(--op-field-duration-column-width, calc(var(--op-du) * 16)); }
+.op-duration-columns { display: flex; align-items: stretch; gap: var(--op-field-popup-gap, var(--op-dim-gutter)); }
+/* Each unit is a column: an increase button, a readout of the number over the unit name (like the
+   ClockPicker readout; tinted while the number is edited) and a decrease button. */
+.op-duration-column {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: var(--op-field-duration-column-width, calc(var(--op-du) * 18));
+}
+.op-duration-readout {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding-bottom: var(--op-dim-pad-tight);
+  background-color: var(--op-field-surface-alt, var(--op-surface-alt));
+  cursor: text;
+  transition: background-color var(--op-motion-state-color) var(--op-ease-standard), color var(--op-motion-state-color) var(--op-ease-standard);
+}
+.op-duration-readout:focus-within {
+  color: var(--op-field-accent, var(--op-accent));
+  background-color: color-mix(in srgb, var(--op-field-accent, var(--op-accent)) 14%, transparent);
+  box-shadow: inset 0 calc(var(--op-dim-border-thick) * -1) 0 var(--op-field-accent, var(--op-accent));
+}
+.op-duration-unit {
+  text-align: center;
+  font-size: var(--op-type-caption-size);
+  line-height: var(--op-type-caption-line);
+  color: var(--op-field-secondary-text, var(--op-text-secondary));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.op-duration-readout:focus-within .op-duration-unit { color: inherit; }
 .op-duration-step, .op-duration-sign {
   display: grid;
   place-items: center;
@@ -362,30 +455,39 @@
   color: var(--op-field-secondary-text, var(--op-text-secondary));
   font: inherit;
   cursor: pointer;
-  transition: background-color var(--op-motion-state-color) var(--op-ease-standard);
+  transition: background-color var(--op-motion-state-color) var(--op-ease-standard), color var(--op-motion-state-color) var(--op-ease-standard);
 }
-.op-duration-step:hover, .op-duration-sign:hover { background-color: var(--op-field-hover, var(--op-hover)); }
+.op-duration-step:hover, .op-duration-sign:hover { background-color: var(--op-field-hover, var(--op-hover)); color: var(--op-field-text, var(--op-text-primary)); }
 .op-duration-step:disabled, .op-duration-sign:disabled { cursor: default; opacity: 0.5; }
-.op-duration-sign { width: var(--op-dim-row-standard); height: var(--op-field-duration-number-height, var(--op-dim-row-control)); box-shadow: inset 0 0 0 var(--op-dim-border) var(--op-field-border, var(--op-border)); font-size: var(--op-type-section-title-size); font-weight: 700; color: var(--op-field-text, var(--op-text-primary)); }
-.op-duration-sign[aria-pressed="true"] { color: var(--op-field-accent, var(--op-accent)); box-shadow: inset 0 0 0 var(--op-dim-border-thick) var(--op-field-accent, var(--op-accent)); }
+/* The sign column holds a + and a − button sharing the height of the unit columns. */
+.op-duration-sign-column { width: var(--op-dim-row-control); box-shadow: inset 0 0 0 var(--op-dim-border) var(--op-field-border, var(--op-border)); }
+.op-duration-sign { flex: 1; height: auto; font-size: var(--op-type-section-title-size); font-weight: 700; }
+.op-duration-sign[aria-pressed="true"] { color: var(--op-field-accent, var(--op-accent)); background-color: color-mix(in srgb, var(--op-field-accent, var(--op-accent)) 14%, transparent); }
 .op-duration-number {
   height: var(--op-field-duration-number-height, var(--op-dim-row-control));
   min-width: 0;
   padding: 0;
   border: 0;
   outline: none;
-  box-shadow: inset 0 0 0 var(--op-dim-border) var(--op-field-border, var(--op-border));
-  background-color: var(--op-field-background, var(--op-surface));
+  background: transparent;
   color: inherit;
   font: inherit;
-  font-size: var(--op-type-section-title-size);
+  font-size: var(--op-field-clock-readout-font-size, calc(var(--op-type-app-title-size) * 1.6));
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
-.op-duration-number:focus { box-shadow: inset 0 0 0 var(--op-dim-border-thick) var(--op-field-accent, var(--op-accent)); }
-.op-duration-unit { text-align: center; color: var(--op-field-secondary-text, var(--op-text-secondary)); }
 .op-root .op-duration-step:focus-visible, .op-root .op-duration-sign:focus-visible { outline: var(--op-dim-border-thick) solid var(--op-field-accent, var(--op-accent)); outline-offset: calc(var(--op-dim-border-thick) * -1); }
+
+/* Field picker popups: the picker, then a row of OK and Cancel ActionButtons. */
+.op-picker-popup { display: flex; flex-direction: column; }
+.op-picker-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--op-dim-gap-small);
+  padding: var(--op-dim-pad-tight) var(--op-field-popup-padding, var(--op-dim-pad-content));
+  box-shadow: inset 0 var(--op-dim-border) 0 var(--op-field-divider, var(--op-divider));
+}
 
 /* NumberField steppers. */
 .op-number-step:disabled { cursor: default; opacity: 0.4; }

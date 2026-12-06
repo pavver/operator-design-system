@@ -1,0 +1,11 @@
+date = "2026-12-06T11:00:00Z"
+status = "draft"
+kind = "fix"
+
+[en]
+summary = "Banner actions keep their own colors for any ActionButton variant other than `Standard`, not only for danger buttons."
+check = "Open the banner examples: actions without a variant still take the tone colors on hover and press."
+
+[uk]
+summary = "Дії банера зберігають власні кольори для будь-якого варіанта ActionButton, відмінного від `Standard`, а не лише для небезпечних кнопок."
+check = "Відкрийте приклади банера: дії без варіанта й далі мають кольори тону під час наведення й натискання."

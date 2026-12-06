@@ -1,0 +1,11 @@
+date = "2026-12-05T20:30:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "ClockPicker readout shows large digits with the hand name under each part and tints the active one; the dial gains an outline and minute ticks, the numbers are larger and the rings sit further from the rim; DateTimeField uses a `56 DU` dial."
+check = "Open a TimeField and a DateTimeField: the readout reads `07 Hours : 30 Minutes` with the active part tinted; ticks never overlap the numbers; in the date and time popup the dial is no longer cramped."
+
+[uk]
+summary = "Показ ClockPicker має великі цифри з назвою стрілки під кожною частиною й тонує активну; циферблат отримує контур і поділки хвилин, числа більші, а кільця далі від обода; DateTimeField використовує циферблат `56 DU`."
+check = "Відкрийте TimeField і DateTimeField: показ читається як `07 Години : 30 Хвилини` з тонованою активною частиною; поділки не перекривають числа; у вікні дати й часу циферблат більше не тісний."

@@ -85,7 +85,8 @@ impl VirtualListHandle {
         let viewport = self.viewport;
         let row = self.row_px;
         request_animation_frame(move || {
-            let Some(el) = viewport.get_untracked() else {
+            // The list may be gone by the next frame (popup closed).
+            let Some(Some(el)) = viewport.try_get_untracked() else {
                 return;
             };
             let top = f64::from(el.scroll_top());

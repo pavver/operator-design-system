@@ -11,7 +11,7 @@ Each one looks like a [TextField](text-field.md) and edits one typed value throu
 * TimeField: a time of day (`07:30`) with a clock dial.
 * ClockPicker: the clock dial alone: drag the hand to the hour, then to the minute.
 * DateTimeField: a local date and time (`2026-11-17 07:30`) with a calendar and a clock dial.
-* DateRangeField: a range of days such as `12 Jul – 5 Nov 2026` with quick ranges and two linked months.
+* DateRangeField: a range of days such as `12 Jul – 5 Nov 2026` with quick ranges and a month calendar.
 * ColorField: a colour as `#rrggbb` (or `#rrggbbaa` with opacity) with a ColorPicker popup.
 * ColorPicker: the colour editor alone, for panels and dialogs: spectrum, RGB, HSL and colour temperature modes, opacity, a colour code and swatches.
 
@@ -21,18 +21,20 @@ Each one looks like a [TextField](text-field.md) and edits one typed value throu
 | :--- | :--- |
 | Field | As [TextField](text-field.md): `row_standard` (`10 DU`), `pad_card` padding, tabular digits. |
 | Steppers | NumberField `steppers` adds − and + buttons `slot_size` wide after the unit, with `icon_field` icons; a button at its bound turns off. |
-| Unit | After the value, `text_secondary`, `pad_tight` from the text. |
+| Unit | Right after the value (the input is as wide as its text or placeholder), `text_secondary`, `unit_gap` (`pad_tight`) from the text; the free space after it focuses the input. Before stepper buttons at least `unit_padding_x` stays free. |
 | Picker button | `10 DU` wide, full height, `arrow_drop_down`; ColorField adds an `icon_field` (`5 DU`) colour preview before the arrow. |
 | Calendar | Popup with a `row_compact` header (previous, month and year, next), a weekday row of `row_dense` and `row_compact` square day cells; weeks start on Monday. |
-| ColorPicker | `80 DU` wide, `pad_content` padding, `gutter` between rows; a row of mode tabs `row_compact` high with a `0.5 DU` `accent` underline on the selected one. |
-| Date range popup | A `36 DU` column of `row_compact` quick ranges with a `0.5 DU` `accent` start stripe on the matching one and a divider, then two calendars side by side and a caption hint; the calendars wrap below each other when the screen is narrow. |
-| DurationPicker | `pad_content` padding; `16 DU` columns `gutter` apart, each a `row_compact` increase button, a `row_control` number in `type_section_title_size`, a caption and a `row_compact` decrease button; signed pickers start with a `row_standard` sign switch. |
-| Date and time popup | The calendar, then a `48 DU` ClockPicker after a divider; they wrap below each other when the screen is narrow. |
+| ColorPicker | `80 DU` wide, `pad_content` padding, `gutter` between rows; a row of equal-width mode tabs `row_compact` high with a `0.5 DU` `accent` underline on the selected one. |
+| Date range popup | A `36 DU` column of `row_compact` quick ranges with a `0.5 DU` `accent` start stripe on the matching one and a divider, then one calendar and a caption hint; the calendar wraps below the quick ranges when the screen is narrow. |
+| DurationPicker | `pad_content` padding; `18 DU` columns `gutter` apart, each a `row_compact` increase button (`expand_less`), a readout like the ClockPicker one (a `surface_alt` box with a `row_control` number at 1.6 × `type_app_title_size` over the unit name in `caption`, `text_secondary`; while the number is edited it is `accent` on a 14% `accent` tint with a `0.5 DU` `accent` underline) and a `row_compact` decrease button (`expand_more`). Signed pickers start with a `row_control` wide sign column of the same height with a `border` outline: its caption and a `+` and a `−` button sharing the rest, the active one in `accent` on a 14% `accent` tint. |
+| Date and time popup | The calendar, then a `56 DU` ClockPicker after a divider; they wrap below each other when the screen is narrow. |
 | Month and year grids | Three columns and four rows filling the day grid, with the same `accent` fill for the selected month or year and outline for the current one. |
 | Range days | The ends are filled with `accent`; the days between are tinted with `accent` at 22%. |
-| ClockPicker | `pad_content` padding; a readout of two `row_avatar` buttons in `type_screen_title_size` with a `0.5 DU` `accent` underline on the active hand, an optional AM/PM pair; a `64 DU` round dial in `surface_alt` with `row_compact` numbers, a `0.5 DU` `accent` hand and a round `row_compact` tip. |
+| ClockPicker | `pad_content` padding; a readout of two `18 DU` buttons (three with `seconds`, `:` between them) in `surface_alt`, each the number at 1.6 × `type_app_title_size` over the hand name in `caption`; the active one is `accent` on a 14% `accent` tint with a `0.5 DU` `accent` underline; an optional AM/PM pair. A `64 DU` round dial in `surface_alt` with a `border` outline, 60 minute ticks along the rim (every fifth longer, `text_secondary`), `row_compact` numbers (outer ring 600 weight at 74% of the radius, inner ring `type_body_small_size` in `text_secondary` at 48%), a `0.5 DU` `accent` hand and a round `row_compact` tip. |
 | Spectrum plane | `40 DU` high, saturation across and brightness up; an `icon_small` (`4 DU`) square marker with a `0.5 DU` light ring and a `0.25 DU` dark outline. |
-| Channel row | A caption, a `row_dense` bar with a `pad_small` marker that overhangs it by `gap_micro`, and a `14 DU` number input `row_compact` high; opacity bars show a checkerboard. |
+| Channel row | A caption column as wide as the longest channel caption of the picker (so bars are equally long in every row, mode and language), a `row_dense` bar with a `pad_small` marker that overhangs it by `gap_micro`, and a `14 DU` number input `row_compact` high; opacity bars show a checkerboard. |
+| Picker actions | Under every field popup: a `Primary` OK and a `Standard` Cancel [ActionButton](action-button.md#variants) at the end of a row, `gap_small` apart, `pad_tight` × `pad_content` padding under a `divider` line. |
+| Colour comparison | A `row_compact` strip above the code: the colour when the picker opened on the left (a press restores it) and the current colour on the right, over a checkerboard. |
 | Colour code | A `row_compact` input with an `icon_field` (`5 DU`) sample, the code, the CSS form of the current mode and, where the browser offers the EyeDropper API, a `row_compact` screen colour picker button with an `icon_small` icon. |
 | Swatches | `row_compact` squares filling the width, `gap_micro` apart, with a `0.5 DU` `accent` outline on the selected one. |
 
@@ -43,27 +45,28 @@ The ClockPicker dial, its centre, the hand tip and the selected number are round
 ## Behavior
 
 * Picker popups (time, date, duration, color) grow out of their field and shrink back when they close (`grow`, `150 ms`, see [Motion](../foundations/motion.md#transitions)); the transition family is `value-fields`.
-* Scrolling the page or another container outside the calendar or colour popup closes it; scrolling inside it, or inside its own field, does not.
+* Field popups edit a draft of the value: the field and `on_commit` see a change only when OK is pressed. Cancel, Escape, the picker button, a press outside the popup and scrolling the page or another container outside it close the popup and drop the draft; scrolling inside it, or inside its own field, does not. Releasing a hand, picking a day or a range never close it.
+* The ClockPicker in a TimeField or DateTimeField popup starts on the hand of the part the caret is in when the picker button is pressed (hours, minutes or seconds); without a caret in the time it starts on hours.
 * Typing edits only the text; Enter or leaving the field parses it and commits the value.
 * Valid text is re-formatted to the canonical form.
 * Invalid text rolls back to the last value and the field pulses the error state, as an error rolls back a change everywhere.
 * Escape restores the text of the current value without committing.
 * NumberField − and + buttons step like Arrow Down and Up and commit at once.
 * Arrow Up and Down step the value: NumberField by `step` within `min` and `max`, DurationField by `step_ms`, TimeField by `step_s` around midnight.
-* External changes of the value show up unless the field has focus.
+* External changes of the value, and of the text form (a language switch changing units or month names), show up unless the field has focus.
 * The calendar title opens a grid of months, and again a grid of twelve years; picking a year returns to its months and picking a month returns to its days; the arrows move by a month, a year or twelve years.
-* In DateTimeField a picked day keeps the popup open for the dial; the dial changes the time live, and releasing the minute hand closes the popup; with `no_clock` a picked day closes it.
+* In DateTimeField a picked day and the dial change the draft; OK commits both.
 * The calendar keeps the time of day; the selected day is filled with `accent`, today has an `accent` outline.
-* Popups are [Popover](popover.md) layers and close on a press outside or Escape.
+* Popups are [Popover](popover.md) layers.
 * DurationPicker buttons and Arrow Up and Down in a column move the whole duration by one unit, so minutes carry into hours; they change the magnitude and keep the sign, which the sign switch flips; unsigned pickers stop at zero.
 * Typing a number into a column replaces that unit; the largest shown unit holds everything above it and units below the smallest shown one are dropped.
-* DateRangeField: the first press on a day starts the range, the pointer or focus previews it, and the second press ends it, commits and closes the popup; the two days may come in any order.
-* A quick range commits and closes at once; the one equal to the value is marked.
-* Opening the popup shows the month of the range start and the next one; their arrows move both together.
-* ClockPicker sets the hour first: dragging moves the hand and the value live, releasing commits it and switches to minutes; releasing the minute hand commits and runs `on_done`, which closes the TimeField popup.
+* DateRangeField: the first press on a day starts the range, the pointer or focus previews it, and the second press ends it in the draft; the two days may come in any order. OK is off while a range is half picked.
+* A quick range sets the draft; the one equal to the draft is marked. When the shown month is outside the picked range, the calendar moves to the month of its nearest end.
+* Opening the popup shows the month of the range start; the arrows move between months, also between the first and the second press.
+* ClockPicker sets the hour first: dragging moves the hand and the value live, releasing commits it and switches to minutes; with `seconds`, releasing the minute hand switches to seconds. Releasing the last hand commits and runs `on_done`. The `hand` signal chooses the starting hand and follows the active one.
 * In 24-hour mode the outer ring holds `12` and `1`–`11` and the inner ring `00` and `13`–`23`; with `hour12` the dial shows `12` and `1`–`11` and AM/PM switches the half of the day.
-* Minutes snap to `minute_step`; seconds of the value are kept.
-* On the dial, arrows step the active hand by one hour or one `minute_step`, Page keys by five, and Enter moves from hours to minutes or finishes.
+* Minutes snap to `minute_step`; seconds snap to one second; without `seconds` the seconds of the value are kept.
+* On the dial, arrows step the active hand by one hour or one `minute_step`, Page keys by five, and Enter moves to the next hand or finishes.
 * ColorPicker updates the value live while the plane or a bar is dragged and runs `on_commit` when the edit ends: on release, Enter in a number or the code, a swatch, or a key on a bar.
 * The plane moves saturation with Arrow Left and Right and brightness with Arrow Up and Down; bars step with arrows, by ten steps with Shift or Page keys, and jump with Home and End.
 * Greys and black keep the hue and saturation they had, so dragging through them does not reset the other bars.
@@ -71,6 +74,7 @@ The ClockPicker dial, its centre, the hand tip and the selected number are round
 * Without `alpha` the value is always opaque; with it, an opaque colour stays `#rrggbb` and a translucent one becomes `#rrggbbaa`.
 * Invalid text in a number or the code input restores the shown value.
 * The screen colour picker button keeps the current opacity and commits the picked colour; it is absent where the browser lacks the EyeDropper API.
+* The previous colour is the value when the picker mounted (each time a ColorField popup opens); pressing it restores and commits that colour.
 
 ## Text forms
 
@@ -93,9 +97,9 @@ Applications that need localized forms wrap [`ParsedField`](#parsedfield) with t
 | `NumberField` | `Option<f64>` | `min`, `max`, `step` (`1`), `decimals` (`3`), `unit`, `allow_empty`, `steppers`. |
 | `DurationField` | `i64` milliseconds | `signed` (`true`), `default_unit_ms` (`1000`), `step_ms` (`1000`), `no_picker`, `picker_days`, `picker_seconds` (`true`), `picker_milliseconds`. |
 | `DurationPicker` | `i64` milliseconds | `signed`, `days`, `seconds` (`true`), `milliseconds`, `enabled`, `on_commit`. |
-| `TimeField` | `u32` seconds since midnight | `seconds`, `step_s` (`60`), `hour12`, `minute_step` (`1`), `no_picker`. |
-| `ClockPicker` | `u32` seconds since midnight | `hour12`, `minute_step` (`1`), `enabled`, `on_commit`, `on_done`. |
-| `DateTimeField` | `LocalDateTime` | `seconds`, `no_clock`, `hour12`, `minute_step` (`1`), `month_names`, `weekday_names`. |
+| `TimeField` | `u32` seconds since midnight | `seconds` (also a seconds hand on the dial), `step_s` (`60`), `hour12`, `minute_step` (`1`), `no_picker`. |
+| `ClockPicker` | `u32` seconds since midnight | `hour12`, `minute_step` (`1`), `seconds`, `hand: Option<RwSignal<ClockHand>>` (`Hours`, `Minutes`, `Seconds`), `enabled`, `on_commit`, `on_done`. |
+| `DateTimeField` | `LocalDateTime` | `seconds` (also a seconds hand on the dial), `no_clock`, `hour12`, `minute_step` (`1`), `month_names`, `weekday_names`. |
 | `ColorField` | `String` `#rrggbb` or `#rrggbbaa` | `swatches`, `alpha`, `modes`, `min_kelvin` (`2000`), `max_kelvin` (`6500`), `temperature`. |
 | `ColorPicker` | `String` `#rrggbb` or `#rrggbbaa` | `swatches`, `alpha`, `modes` (`ColorMode::Spectrum`, `Rgb`, `Hsl`, `Temperature`; empty means all), `min_kelvin`, `max_kelvin`, `temperature: Option<RwSignal<Option<u32>>>`, `enabled`, `on_commit`. |
 | `DateRangeField` | `Option<DateRange>` | `presets` (`DateRangePreset::defaults()`), `allow_empty`, `short_month_names`, `month_names`, `weekday_names`. |
@@ -149,6 +153,8 @@ Labels are visible above the box; use `aria_label` for an accessible name alone.
 | `millisecond_unit` | `string signal` | string key | DurationField | Translatable text; see Strings. |
 | `picker_label` | `string signal` | string key | DateTimeField, DateRangeField, ColorField, TimeField, DurationField | Translatable text; see Strings. |
 | `popup_label` | `string signal` | string key | DateTimeField, DateRangeField, ColorField, TimeField, DurationField | Translatable text; see Strings. |
+| `ok_label` | `string signal` | string key | DateTimeField, DateRangeField, ColorField, TimeField, DurationField | Translatable text; see Strings. |
+| `cancel_label` | `string signal` | string key | DateTimeField, DateRangeField, ColorField, TimeField, DurationField | Translatable text; see Strings. |
 | `icon` | `Option<IconData>` | icon key | DateTimeField, DateRangeField, ColorField, TimeField, DurationField | Built-in icon override; see Icons. |
 | `icon_size` | `number` | unset | DateTimeField, DateRangeField, ColorField, TimeField, DurationField, Calendar | Metric override; see below. |
 | `popup_shadow_y` | `number` | unset | DateTimeField, DateRangeField, ColorField, TimeField, DurationField | Metric override; see below. |
@@ -183,6 +189,8 @@ Labels are visible above the box; use `aria_label` for an accessible name alone.
 | `swatches_label` | `string signal` | string key | ColorPicker | Translatable text; see Strings. |
 | `eyedropper_label` | `string signal` | string key | ColorPicker | Translatable text; see Strings. |
 | `eyedropper_icon` | `Option<IconData>` | icon key | ColorPicker | Built-in icon override; see Icons. |
+| `previous_label` | `string signal` | string key | ColorPicker | Translatable text; see Strings. |
+| `current_label` | `string signal` | string key | ColorPicker | Translatable text; see Strings. |
 | `width` | `number` | unset | ColorPicker | Metric override; see below. |
 | `padding` | `number` | unset | ColorPicker | Metric override; see below. |
 | `gap` | `number` | unset | ColorPicker | Metric override; see below. |
@@ -209,6 +217,8 @@ Labels are visible above the box; use `aria_label` for an accessible name alone.
 | `increase_label` | `string signal` | string key | DurationPicker | Translatable text; see Strings. |
 | `decrease_label` | `string signal` | string key | DurationPicker | Translatable text; see Strings. |
 | `negative_label` | `string signal` | string key | DurationPicker | Translatable text; see Strings. |
+| `positive_label` | `string signal` | string key | DurationPicker | Translatable text; see Strings. |
+| `sign_label` | `string signal` | string key | DurationPicker | Translatable text; see Strings. |
 | `increase_icon` | `Option<IconData>` | icon key | DurationPicker | Built-in icon override; see Icons. |
 | `decrease_icon` | `Option<IconData>` | icon key | DurationPicker | Built-in icon override; see Icons. |
 | `padding` | `number` | unset | DurationPicker | Metric override; see below. |
@@ -223,6 +233,7 @@ Labels are visible above the box; use `aria_label` for an accessible name alone.
 | `clock_size` | `number` | unset | TimeField | Metric override; see below. |
 | `hours_label` | `string signal` | string key | ClockPicker | Translatable text; see Strings. |
 | `minutes_label` | `string signal` | string key | ClockPicker | Translatable text; see Strings. |
+| `seconds_label` | `string signal` | string key | ClockPicker | Translatable text; see Strings. |
 | `am_label` | `string signal` | string key | ClockPicker | Translatable text; see Strings. |
 | `pm_label` | `string signal` | string key | ClockPicker | Translatable text; see Strings. |
 | `size` | `number` | unset | ClockPicker | Metric override; see below. |
@@ -297,13 +308,13 @@ All text-like inputs provide the same six field slots.
 | `font_size` | TU | `--op-field-font-size` | `type_body_size` | ColorPicker |
 | `presets_width` | DU | `--op-field-range-presets-width` | `36 DU` | DateRangeField |
 | `preset_height` | DU | `--op-field-range-preset-height` | `row_compact` | DateRangeField |
-| `column_width` | DU | `--op-field-duration-column-width` | `16 DU` | DurationPicker |
+| `column_width` | DU | `--op-field-duration-column-width` | `18 DU` | DurationPicker |
 | `button_height` | DU | `--op-field-duration-button-height` | `row_compact` | DurationPicker |
 | `number_height` | DU | `--op-field-duration-number-height` | `row_control` | DurationPicker |
 | `clock_size`, `size` | DU | `--op-field-clock-size` | `64 DU` | TimeField, ClockPicker |
 | `number_size` | DU | `--op-field-clock-number-size` | `row_compact` | ClockPicker |
 | `hand_width` | DU | `--op-field-clock-hand-width` | `border_thick` | ClockPicker |
-| `readout_font_size` | TU | `--op-field-clock-readout-font-size` | `type_screen_title_size` | ClockPicker |
+| `readout_font_size` | TU | `--op-field-clock-readout-font-size` | 1.6 × `type_app_title_size` | ClockPicker |
 | `padding`, `gap`, `font_size` | DU, DU, TU | `--op-field-popup-padding`, `--op-field-popup-gap`, `--op-field-font-size` | `pad_content`, `gutter`, `type_body_size` | ClockPicker |
 | `padding` | DU | `--op-field-calendar-padding` | `pad_tight` | Calendar |
 | `cell_size` | DU | `--op-field-calendar-cell-size` | `row_compact` | Calendar |
@@ -374,12 +385,17 @@ DurationField accepts translated suffixes as well as canonical English forms.
 | `duration-picker.increase` | `increase_label` | `Increase {unit}` |
 | `duration-picker.decrease` | `decrease_label` | `Decrease {unit}` |
 | `duration-picker.negative` | `negative_label` | `Negative` |
+| `duration-picker.positive` | `positive_label` | `Positive` |
+| `duration-picker.sign` | `sign_label` | `Sign` |
 | `time-field.placeholder` | `placeholder` | `(empty)` |
 | `time-field.label` | `aria_label` | `Time` |
 | `time-field.pick` | `picker_label` | `Pick a time` |
 | `time-field.popup` | `popup_label` | `Clock` |
 | `clock-picker.hours` | `hours_label` | `Hours` |
 | `clock-picker.minutes` | `minutes_label` | `Minutes` |
+| `clock-picker.seconds` | `seconds_label` | `Seconds` |
+| `value-fields.ok` | `ok_label` | `OK` |
+| `value-fields.cancel` | `cancel_label` | `Cancel` |
 | `clock-picker.am` | `am_label` | `AM` |
 | `clock-picker.pm` | `pm_label` | `PM` |
 | `date-range-field.placeholder` | `placeholder` | `(empty)` |
@@ -423,6 +439,8 @@ DurationField accepts translated suffixes as well as canonical English forms.
 | `color-picker.hex` | `hex_label` | `Colour code` |
 | `color-picker.swatches` | `swatches_label` | `Presets` |
 | `color-picker.eyedropper` | `eyedropper_label` | `Pick from the screen` |
+| `color-picker.previous` | `previous_label` | `Previous colour` |
+| `color-picker.current` | `current_label` | `New colour` |
 | `parsed-field.placeholder` | `placeholder` | `(empty)` |
 | `parsed-field.label` | `aria_label` | `Value` |
 | `calendar.previous` | `previous_label` | `Previous month` |
@@ -459,8 +477,8 @@ DurationField accepts translated suffixes as well as canonical English forms.
 | `number-field.increase` | `increase_icon` | `add` |
 | `number-field.decrease` | `decrease_icon` | `remove` |
 | `duration-field.expand` | `icon` | `arrow_drop_down` |
-| `duration-picker.increase` | `increase_icon` | `add` |
-| `duration-picker.decrease` | `decrease_icon` | `remove` |
+| `duration-picker.increase` | `increase_icon` | `expand_less` |
+| `duration-picker.decrease` | `decrease_icon` | `expand_more` |
 | `time-field.expand` | `icon` | `arrow_drop_down` |
 | `date-range-field.expand` | `icon` | `arrow_drop_down` |
 | `date-time-field.expand` | `icon` | `arrow_drop_down` |
@@ -479,8 +497,8 @@ The demo page shows these examples:
 * **Steppers**: The − and + buttons step within min and max and turn off at the bounds.
 * **Duration picker**: The arrow opens one column per unit; the buttons carry minutes into hours, and a signed field adds a sign switch.
 * **Date range**: Press the first day, move to preview, press the last day; or pick a quick range. Text such as 12 Jul – 5 Nov or 2026-07-12..2026-11-05 works too.
-* **Clock dial**: The arrow opens a dial: drag the hand to the hour, then to the minute. The inner ring holds 00 and 13–23.
-* **Inline ClockPicker**: The dial alone, for panels and dialogs.
+* **Clock dial**: The arrow opens a dial on the part the caret is in: drag the hand to the hour, then the minute (and the second). The inner ring holds 00 and 13–23. OK keeps the time; Cancel, Escape or the arrow drop it.
+* **Inline ClockPicker**: The dial alone, for panels and dialogs; the second one has a seconds hand.
 * **Colour picker modes**: Spectrum, RGB, HSL and temperature editors; the code updates live while dragging. Opacity adds an alpha byte.
 * **Inline ColorPicker**: The editor alone, for panels and dialogs.
 * **Customization**.

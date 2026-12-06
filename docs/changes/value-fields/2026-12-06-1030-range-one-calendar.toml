@@ -1,0 +1,11 @@
+date = "2026-12-06T10:30:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "DateRangeField shows one month calendar instead of two linked ones; its arrows move between months, also between the first and the second press, so the popup is narrower. Picking a quick range moves the calendar to the month of the range end nearest to the shown month when the range is out of view."
+check = "Open the Trip picker: one calendar next to the quick ranges; press a day, move to the next month with the arrow and press another day: the range spans both months. Move to 2028 and pick Last 7 days: the calendar jumps to the current month."
+
+[uk]
+summary = "DateRangeField показує один календар місяця замість двох пов'язаних; його стрілки гортають місяці, зокрема між першим і другим натисканням, тож вікно вужче. Вибір швидкого діапазону переводить календар на місяць краю діапазону, найближчого до показаного, якщо діапазон поза видимістю."
+check = "Відкрийте пікер Подорожі: один календар поруч зі швидкими діапазонами; натисніть день, перейдіть стрілкою на наступний місяць і натисніть інший день: діапазон охоплює обидва місяці. Перейдіть на 2028 рік і виберіть Останні 7 дн.: календар переходить на поточний місяць."

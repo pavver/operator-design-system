@@ -1,0 +1,11 @@
+date = "2026-12-06T11:00:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "The confirm button is a `Primary` ActionButton, or `Danger` with `destructive`."
+check = "Open a dialog with `on_confirm` and without `destructive`: the confirm button has the accent fill."
+
+[uk]
+summary = "Кнопка підтвердження — ActionButton з варіантом `Primary`, а з `destructive` — `Danger`."
+check = "Відкрийте діалог з `on_confirm` без `destructive`: кнопка підтвердження має акцентну заливку."

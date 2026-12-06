@@ -17,10 +17,10 @@
 .op-banner-actions { display: flex; flex-wrap: wrap; gap: var(--op-banner-gap, var(--op-dim-gutter)); margin-top: var(--op-banner-body-gap, var(--op-dim-pad-tight)); }
 .op-banner-actions .op-btn { height: var(--op-banner-button-size, var(--op-dim-row-compact)); }
 /* Banner actions take the tone instead of the neutral surface; danger buttons keep their own colors. */
-.op-banner-actions .op-btn:not(.op-danger) { --sb-base: color-mix(in srgb, var(--op-banner-tone, var(--tone)) 50%, transparent); }
-.op-banner-actions .op-btn:not(.op-danger)[data-state="idle"] { --bg: transparent; --fg: var(--op-banner-tone, var(--tone)); --ic: var(--op-banner-tone, var(--tone)); }
-.op-banner-actions .op-btn:not(.op-danger)[data-state="pressed"] { --bg: color-mix(in srgb, var(--op-banner-tone, var(--tone)) 25%, transparent); --fg: var(--op-banner-tone, var(--tone)); --ic: var(--op-banner-tone, var(--tone)); }
-.op-banner-actions .op-btn:not(.op-danger)[data-state="pending"] { --bg: transparent; }
+.op-banner-actions .op-btn:not([data-variant]) { --sb-base: color-mix(in srgb, var(--op-banner-tone, var(--tone)) 50%, transparent); }
+.op-banner-actions .op-btn:not([data-variant])[data-state="idle"] { --bg: transparent; --fg: var(--op-banner-tone, var(--tone)); --ic: var(--op-banner-tone, var(--tone)); }
+.op-banner-actions .op-btn:not([data-variant])[data-state="pressed"] { --bg: color-mix(in srgb, var(--op-banner-tone, var(--tone)) 25%, transparent); --fg: var(--op-banner-tone, var(--tone)); --ic: var(--op-banner-tone, var(--tone)); }
+.op-banner-actions .op-btn:not([data-variant])[data-state="pending"] { --bg: transparent; }
 .op-banner-close { margin: calc(var(--op-banner-close-outset, var(--op-dim-pad-small)) * -1) calc(var(--op-banner-close-outset, var(--op-dim-pad-small)) * -1) 0 0; }
 
 .op-banner { background-color: var(--op-banner-background, color-mix(in srgb, var(--op-banner-tone, var(--tone)) 15%, var(--op-banner-surface, var(--op-surface)))); font-size: var(--op-banner-font-size, var(--op-type-body-size)); line-height: var(--op-banner-line-height, var(--op-type-body-line)); }

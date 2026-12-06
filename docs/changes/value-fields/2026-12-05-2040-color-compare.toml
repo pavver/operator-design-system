@@ -1,0 +1,11 @@
+date = "2026-12-05T20:40:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "ColorPicker shows the previous colour next to the current one above the code; pressing the previous half restores and commits it. New strings `color-picker.previous` and `color-picker.current`."
+check = "Open the Colour field picker, drag on the plane: the right half follows, the left keeps the opening colour; pressing the left half brings it back."
+
+[uk]
+summary = "ColorPicker показує попередній колір поруч із поточним над кодом; натискання на попередню половину повертає й фіксує його. Нові рядки `color-picker.previous` і `color-picker.current`."
+check = "Відкрийте пікер поля Колір і потягніть по площині: права половина змінюється, ліва тримає колір на момент відкриття; натискання на ліву половину повертає його."

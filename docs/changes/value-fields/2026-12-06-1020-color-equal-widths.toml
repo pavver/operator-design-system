@@ -1,0 +1,11 @@
+date = "2026-12-06T10:20:00Z"
+status = "draft"
+kind = "fix"
+
+[en]
+summary = "ColorPicker bars are equally long: the caption column is as wide as the longest channel caption of the picker in every row, mode and language, and the mode tabs share the width equally."
+check = "Open the Colour field picker: the Hue and Opacity bars start and end at the same place; switch modes and the language: the bars keep their length; all four tabs are equally wide."
+
+[uk]
+summary = "Смуги ColorPicker однакової довжини: колонка підписів завширшки з найдовший підпис каналу пікера в кожному рядку, режимі й мові, а вкладки режимів ділять ширину порівну."
+check = "Відкрийте пікер поля Колір: смуги Відтінок і Непрозорість починаються й закінчуються в одному місці; перемкніть режими й мову: довжина смуг не змінюється; усі чотири вкладки однакової ширини."

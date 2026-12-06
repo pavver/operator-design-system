@@ -1,0 +1,11 @@
+date = "2026-12-05T20:50:00Z"
+status = "draft"
+kind = "fix"
+
+[en]
+summary = "`VirtualListHandle::reveal` no longer panics when the list is removed before the next frame, for example when a dropdown closes right after opening or the page rebuilds on a language switch."
+check = "Open the language picker and pick another language: the console stays free of `already been disposed` panics."
+
+[uk]
+summary = "`VirtualListHandle::reveal` більше не панікує, коли список зникає до наступного кадру, наприклад коли випадне меню закривається одразу після відкриття або сторінка перебудовується після зміни мови."
+check = "Відкрийте вибір мови й виберіть іншу мову: у консолі немає панік `already been disposed`."

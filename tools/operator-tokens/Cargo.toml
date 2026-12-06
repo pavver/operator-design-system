@@ -8,4 +8,5 @@ publish = false
 
 [dependencies]
 anyhow = "1"
+apca-w3 = { git = "https://github.com/pavver/apca-w3", rev = "b62d3b62ade2ef76c83dc9686d067c4e941fcfd1" }
 toml = { version = "0.9", features = ["preserve_order"] }

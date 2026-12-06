@@ -48,6 +48,9 @@ pub fn ParsedField<T>(
     #[prop(optional, into)] class: MaybeProp<String>,
     #[prop(optional, into)] style: MaybeProp<String>,
 
+    /// Text right after the value, such as a unit; it follows the text instead of the box edge.
+    #[prop(optional, into)]
+    suffix: MaybeProp<String>,
     /// Views after the input inside the field (a unit, a button).
     #[prop(default = None)]
     trailing: Option<ChildrenFn>,
@@ -79,11 +82,13 @@ where
         )
     };
 
-    // External changes of the value show up unless the user is typing.
+    // External changes of the value, and of the format (a language switch), show up unless the
+    // user is typing. The text is always formatted so the effect keeps tracking what the format
+    // reads, even after a run while the field had focus.
     Effect::new(move |_| {
-        let v = value.get();
+        let formatted = format.run(value.get());
         if !focused.get_untracked() {
-            text.set(format.run(v));
+            text.set(formatted);
         }
     });
 
@@ -125,6 +130,14 @@ where
         set(step.run((base, delta)));
     };
     let has_trailing = trailing.is_some();
+    let input_ref = NodeRef::<leptos::html::Input>::new();
+    // The input is as wide as its text (or placeholder), so a suffix sits right after the value;
+    // the free space after it still focuses the input.
+    let sized = move || suffix.get().is_some();
+    let ghost = move || {
+        let t = text.get();
+        if t.is_empty() { placeholder.get() } else { t }
+    };
     let append = Slot::from(move || view! { {append.run()} {trailing.as_ref().map(|t| t())} });
 
     view! {
@@ -134,7 +147,10 @@ where
             metrics=FieldMetrics { height, padding_x, slot_size, gap, slot_gap: MaybeProp::default(), font_size }
             class=class style=style
         >
+            <span class="op-value-sized" data-sized=move || sized().then_some("")>
+            <span class="op-value-ghost" aria-hidden="true">{move || sized().then(ghost)}</span>
             <input
+                node_ref=input_ref
                 class="op-field-input"
                 type="text"
                 inputmode=input_mode
@@ -167,6 +183,20 @@ where
                     _ => {}
                 }}
             />
+            </span>
+            {move || suffix.get().map(|s| view! {
+                <span class="op-value-unit">{s}</span>
+                <span
+                    class="op-value-fill"
+                    aria-hidden="true"
+                    on:pointerdown=move |ev| {
+                        ev.prevent_default();
+                        if let Some(input) = input_ref.get() {
+                            let _ = input.focus();
+                        }
+                    }
+                ></span>
+            })}
         </Field>
     }
 }

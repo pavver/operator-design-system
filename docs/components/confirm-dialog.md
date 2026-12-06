@@ -9,7 +9,7 @@ It sets:
 
 * Width: fixed `75 DU`, or the viewport width minus margins when narrower.
 * Body: the message in `body` style and `text_secondary`.
-* Buttons: Cancel and confirm; the confirm button is dangerous when `destructive` is set.
+* Buttons: Cancel and confirm; the confirm button is `Danger` when `destructive` is set, otherwise `Primary`.
 * Role: `alertdialog`.
 
 ## Behavior

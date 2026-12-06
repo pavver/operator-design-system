@@ -1,14 +1,15 @@
 //! Asynchronous action button.
 
 use crate::core::{
-    AsyncAction, ControlState, JobToken, Metric, PendingRun, Press, Slot, link_state, root_class,
-    root_style, sleep_ms, spawn_ripple, ui_icon, ui_text, use_pending_indicator, use_state_visual,
+    AsyncAction, ButtonVariant, ControlState, JobToken, Metric, PendingMorph, PendingPhase, Press,
+    Slot, link_state, root_class, root_style, sleep_ms, spawn_ripple, ui_icon, ui_text,
+    use_pending_phase, use_state_visual,
 };
 use leptos::prelude::*;
 use leptos::task::spawn_local;
 use operator_ui_tokens::{Icon as IconData, icons, motion};
 
-use crate::core::glyph::{pending_spinner, symbol};
+use crate::core::glyph::symbol;
 
 const ICON_SIZE: &str = "var(--op-button-icon-size, var(--op-dim-icon-small))";
 
@@ -27,9 +28,9 @@ pub fn ActionButton(
     #[prop(default = true.into(), into)] enabled: Signal<bool>,
     #[prop(default = true)] show_pending_border: bool,
     #[prop(optional)] keep_flash_icon_on_success: bool,
-    /// Destructive style: red content and tinted background.
+    /// Fill and content colors; danger variants also ignore clicks during the result phase.
     #[prop(optional)]
-    dangerous: bool,
+    variant: ButtonVariant,
     #[prop(optional, into)] on_click: Option<AsyncAction>,
     /// Navigation target; switches the button to link mode.
     #[prop(optional, into)]
@@ -49,6 +50,9 @@ pub fn ActionButton(
     #[prop(optional, into)] leading: Slot,
     #[prop(optional, into)] trailing: Slot,
     #[prop(optional, into)] content: Slot,
+    /// Replaces the label while pending, once the loader has expanded to the border.
+    #[prop(optional, into)]
+    pending_content: Slot,
     #[prop(optional, into)] loading_label: MaybeProp<String>,
     #[prop(optional, into)] success_label: MaybeProp<String>,
     #[prop(optional)] success_icon: Option<IconData>,
@@ -91,7 +95,7 @@ pub fn ActionButton(
         return view! {
             <a
                 class=root_class("op-sb op-sb-bg op-rippled op-btn", class)
-                class:op-danger=dangerous
+                data-variant=variant.as_attr()
                 style=root_style(root_metrics, style)
                 href=move || enabled.get().then(|| href.get())
                 target=new_tab.then_some("_blank")
@@ -133,16 +137,12 @@ pub fn ActionButton(
             ControlState::Idle
         }
     });
-    let show_spinner = use_pending_indicator(move || current.get() == ControlState::Pending);
-    let border_state = Signal::derive(move || {
-        let s = current.get();
-        if s == ControlState::Pending && !show_pending_border {
-            ControlState::Idle
-        } else {
-            s
-        }
-    });
-    let visual = use_state_visual(border_state);
+    // The spinner hands over to the border segment unless `show_pending_border` is off.
+    let phase = use_pending_phase(
+        move || current.get() == ControlState::Pending,
+        show_pending_border,
+    );
+    let visual = use_state_visual(current);
     let clickable = move || {
         let s = current.get();
         has_action && s != ControlState::Disabled && s != ControlState::Pending
@@ -153,7 +153,7 @@ pub fn ActionButton(
             return;
         };
         let s = current.get_untracked();
-        if dangerous
+        if variant.is_danger()
             && matches!(
                 s,
                 ControlState::Pending | ControlState::Success | ControlState::Error
@@ -195,7 +195,7 @@ pub fn ActionButton(
         <button
             type="button"
             class=root_class("op-sb op-sb-bg op-rippled op-btn", class)
-            class:op-danger=dangerous
+            data-variant=variant.as_attr()
             style=root_style(root_metrics, style)
             data-state=move || visual.state.get()
             data-result=move || visual.result.get()
@@ -218,21 +218,29 @@ pub fn ActionButton(
             }
         >
             <span class="op-stack">
-                <span class="op-ghost" aria-hidden="true">{label()}</span>
+                <span class="op-ghost op-stack" aria-hidden="true">
+                    // The widest of the label and the pending content keeps the width stable.
+                    <span>{label()}</span>
+                    {pending_content.is_set().then(|| view! { <span>{pending_content.run()}</span> })}
+                </span>
                 <span class="op-btn-content">
                     {move || {
                         let s = current.get();
-                        if show_spinner.get() {
-                            pending_spinner("button", ICON_SIZE, loading_label)
-                        } else if s.is_result() && show_flash.get() {
-                            if s == ControlState::Success { symbol(success_icon, ICON_SIZE, Some(success_label)) } else { symbol(error_icon, ICON_SIZE, Some(error_label)) }
-                        } else {
-                            label().into_any()
+                        match phase.get() {
+                            Some(PendingPhase::Spin) => ().into_any(),
+                            Some(PendingPhase::Run) => {
+                                let shown = if pending_content.is_set() { pending_content.run() } else { Some(label().into_any()) };
+                                view! { <span class="op-morph-content">{shown}</span> }.into_any()
+                            }
+                            _ if s.is_result() && show_flash.get() => {
+                                if s == ControlState::Success { symbol(success_icon, ICON_SIZE, Some(success_label)) } else { symbol(error_icon, ICON_SIZE, Some(error_label)) }
+                            }
+                            _ => label().into_any(),
                         }
                     }}
                 </span>
             </span>
-            <PendingRun/>
+            <PendingMorph phase=phase label=loading_label/>
         </button>
     }
     .into_any()

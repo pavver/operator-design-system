@@ -1,0 +1,11 @@
+date = "2026-12-05T20:00:00Z"
+status = "draft"
+kind = "fix"
+
+[en]
+summary = "Field text follows a language switch: ParsedField keeps tracking what its format reads even after a change made while focused, and DateRangeField formats with the current short month names, so `1хв 30с` becomes `1m 30s` and `12 лип` becomes `12 Jul` without editing."
+check = "On the value fields page, type a duration and press Enter (or pick one), then switch the language: Delay, Offset and Trip change their units and month names at once."
+
+[uk]
+summary = "Текст полів іде за зміною мови: ParsedField і далі стежить за тим, що читає його формат, навіть після зміни у фокусі, а DateRangeField форматує поточними короткими назвами місяців, тож `1хв 30с` стає `1m 30s`, а `12 лип` — `12 Jul` без редагування."
+check = "На сторінці полів значень введіть тривалість і натисніть Enter (або виберіть її), потім змініть мову: Затримка, Зсув і Подорож одразу змінюють одиниці та назви місяців."

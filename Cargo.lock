@@ -29,6 +29,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
 
 [[package]]
+name = "apca-w3"
+version = "0.1.0"
+source = "git+https://github.com/pavver/apca-w3?rev=b62d3b62ade2ef76c83dc9686d067c4e941fcfd1#b62d3b62ade2ef76c83dc9686d067c4e941fcfd1"
+dependencies = [
+ "num-traits",
+]
+
+[[package]]
 name = "arborium"
 version = "2.18.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -137,6 +145,12 @@ dependencies = [
  "quote-use",
  "syn 3.0.10",
 ]
+
+[[package]]
+name = "autocfg"
+version = "1.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
 name = "base16"
@@ -966,6 +980,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "60993920e071b0c9b66f14e2b32740a4e27ffc82854dcd72035887f336a09a28"
 
 [[package]]
+name = "num-traits"
+version = "0.2.19"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
+dependencies = [
+ "autocfg",
+]
+
+[[package]]
 name = "oco_ref"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -980,6 +1003,7 @@ name = "operator-tokens"
 version = "0.6.0"
 dependencies = [
  "anyhow",
+ "apca-w3",
  "toml 0.9.12+spec-1.1.0",
 ]
 

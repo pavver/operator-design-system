@@ -3,7 +3,7 @@
 use super::duration_picker::DurationPicker;
 use super::parse::{format_duration, parse_duration};
 use super::parsed::ParsedField;
-use super::picker_popup::PickerPopup;
+use super::picker_popup::{PickerActions, PickerPopup};
 use crate::components::field::{FieldMetrics, FieldVariant};
 use crate::components::popover::{Placement, Popover};
 use crate::core::{ControlState, Metric, Slot, root_class, root_style, ui_icon, ui_text};
@@ -66,6 +66,8 @@ pub fn DurationField(
     picker_milliseconds: bool,
     #[prop(optional, into)] picker_label: MaybeProp<String>,
     #[prop(optional, into)] popup_label: MaybeProp<String>,
+    #[prop(optional, into)] ok_label: MaybeProp<String>,
+    #[prop(optional, into)] cancel_label: MaybeProp<String>,
     #[prop(optional)] icon: Option<IconData>,
     #[prop(optional, into)] icon_size: MaybeProp<f32>,
     #[prop(optional, into)] popup_shadow_y: MaybeProp<f32>,
@@ -116,10 +118,18 @@ pub fn DurationField(
     ));
     let custom_style = Signal::derive(root_style(metrics, style));
     let popup = PickerPopup::new(custom_style, popup_label, blocked);
-    let trailing = (!no_picker).then(|| popup.button(picker_label, icon, blocked));
-    let commit = Callback::new(move |v: i64| {
-        if let Some(cb) = on_commit {
-            cb.run(v);
+    // The picker edits a draft; OK commits it.
+    let draft = RwSignal::new(value.get_untracked());
+    let on_open = Callback::new(move |()| draft.set(value.get_untracked()));
+    let trailing =
+        (!no_picker).then(|| popup.button(picker_label, icon, blocked, on_open, None, ""));
+    let ok = Callback::new(move |()| {
+        let next = draft.get_untracked();
+        if next != value.get_untracked() {
+            value.set(next);
+            if let Some(cb) = on_commit {
+                cb.run(next);
+            }
         }
     });
     view! {
@@ -148,16 +158,16 @@ pub fn DurationField(
         />
         </div>
         <Popover family="value-fields" default_transition=crate::core::GROW_FROM_ANCHOR dismiss_on_scroll=true node_ref=popup.popup_ref open=popup.open anchor=popup.anchor placement=Placement::BelowStart class="op-value-popup" role="dialog" label=popup_label.get()>
-            <div style=move || popup.style.get()>
+            <div class="op-picker-popup" style=move || popup.style.get()>
                 <DurationPicker
-                    value=value
+                    value=draft
                     signed=signed
                     days=picker_days
                     seconds=picker_seconds
                     milliseconds=picker_milliseconds
                     enabled=Signal::derive(move || !blocked())
-                    on_commit=commit
                 />
+                <PickerActions open=popup.open on_ok=ok ok_label=ok_label cancel_label=cancel_label enabled=Signal::derive(move || !blocked())/>
             </div>
         </Popover>
     }

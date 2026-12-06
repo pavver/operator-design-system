@@ -4,9 +4,9 @@ use crate::components::action_button::ActionButton;
 use crate::components::icon_button::IconButton;
 use crate::components::scrollbar::ScrollView;
 use crate::core::{
-    ActionResult, AsyncAction, ControlState, Metric, PendingRun, PresenceOptions, Slot, Transition,
-    TransitionKind, root_class, root_style, sleep_ms, ui_icon, ui_text, use_presence,
-    use_state_visual,
+    ActionResult, AsyncAction, ButtonVariant, ControlState, Metric, PendingRun, PresenceOptions,
+    Slot, Transition, TransitionKind, root_class, root_style, sleep_ms, ui_icon, ui_text,
+    use_presence, use_state_visual,
 };
 use leptos::prelude::*;
 use leptos::task::spawn_local;
@@ -203,7 +203,12 @@ pub fn Dialog(
                     on_click=cancel
                     class="op-dialog-btn"
                 />
-                <ActionButton text=confirm_text dangerous=destructive on_click=confirm class="op-dialog-btn"/>
+                <ActionButton
+                    text=confirm_text
+                    variant=if destructive { ButtonVariant::Danger } else { ButtonVariant::Primary }
+                    on_click=confirm
+                    class="op-dialog-btn"
+                />
             }
         });
         has_footer.then(|| view! { <div class="op-dialog-actions">{extra}{buttons}</div> })

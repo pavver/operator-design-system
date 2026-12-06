@@ -3,6 +3,15 @@
 pub fn ukrainian(key: &str) -> Option<&'static str> {
     Some(match key {
         "Only one section is open at a time." => "Одночасно відкрито лише один розділ.",
+        "Each variant changes the idle, hover, pressed and pending colors; results, focus, selection and disabled look the same. The first button in a row runs an action." => {
+            "Кожен варіант змінює кольори спокою, наведення, натискання й очікування; результати, фокус, вибір і вимкнений стан однакові. Перша кнопка в рядку виконує дію."
+        }
+        "The spinner turns in place of the label, then fades into a segment inside the border. pending_content replaces the label from then on: here with a text and with an icon." => {
+            "Спінер обертається на місці підпису, а потім плавно змінюється сегментом усередині рамки. Відтоді pending_content замінює підпис: тут текстом і піктограмою."
+        }
+        "The variant colors both the main action and the toggle." => {
+            "Варіант фарбує і головну дію, і перемикач."
+        }
         "Shared metrics, header content and application expansion strings." => {
             "Спільні розміри, вміст заголовка та власні написи для розгортання."
         }
@@ -373,8 +382,8 @@ pub fn ukrainian(key: &str) -> Option<&'static str> {
         "Spectrum, RGB, HSL and temperature editors; the code updates live while dragging. Opacity adds an alpha byte." => {
             "Редактори спектра, RGB, HSL і температури; код оновлюється наживо під час перетягування. Прозорість додає байт альфа-каналу."
         }
-        "The arrow opens a dial: drag the hand to the hour, then to the minute. The inner ring holds 00 and 13–23." => {
-            "Стрілка відкриває циферблат: перетягніть стрілку на годину, потім на хвилину. Внутрішнє коло містить 00 і 13–23."
+        "The arrow opens a dial on the part the caret is in: drag the hand to the hour, then the minute (and the second). The inner ring holds 00 and 13–23. OK keeps the time; Cancel, Escape or the arrow drop it." => {
+            "Стрілка відкриває циферблат на частині, де стоїть курсор: перетягніть стрілку на годину, потім на хвилину (і секунду). Внутрішнє коло містить 00 і 13–23. OK зберігає час; Скасувати, Escape або стрілка — відкидають."
         }
         "Press the first day, move to preview, press the last day; or pick a quick range. Text such as 12 Jul – 5 Nov or 2026-07-12..2026-11-05 works too." => {
             "Натисніть перший день, ведіть для попереднього перегляду, натисніть останній; або виберіть швидкий діапазон. Текст на кшталт 12 лип – 5 лис чи 2026-07-12..2026-11-05 теж працює."
@@ -385,7 +394,9 @@ pub fn ukrainian(key: &str) -> Option<&'static str> {
         "The − and + buttons step within min and max and turn off at the bounds." => {
             "Кнопки − і + змінюють значення в межах min і max та вимикаються на межах."
         }
-        "The dial alone, for panels and dialogs." => "Лише циферблат — для панелей і діалогів.",
+        "The dial alone, for panels and dialogs; the second one has a seconds hand." => {
+            "Лише циферблат — для панелей і діалогів; другий має секундну стрілку."
+        }
         "The editor alone, for panels and dialogs." => "Лише редактор — для панелей і діалогів.",
         "The arrow opens a calendar or the swatches; text input works too." => {
             "Стрілка відкриває календар або зразки кольорів; текстове введення також працює."

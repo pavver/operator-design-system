@@ -31,6 +31,7 @@ pub fn value_fields() -> AnyView {
     let report = RwSignal::new(None::<DateRange>);
     let wake = RwSignal::new(6 * 3600 + 45 * 60_u32);
     let meeting = RwSignal::new(14 * 3600 + 30 * 60_u32);
+    let lap = RwSignal::new(10 * 3600 + 5 * 60 + 42_u32);
     let dial = RwSignal::new(21 * 3600 + 15 * 60_u32);
     let swatches: Vec<String> = [
         "#e63946", "#f4a261", "#e9c46a", "#2a9d8f", "#2ec4b6", "#457b9d", "#6d597a", "#f1faee",
@@ -42,21 +43,21 @@ pub fn value_fields() -> AnyView {
     view! {
         <Example title="Number with a unit" note="Arrow Up/Down steps; invalid or out-of-range text rolls back with the error pulse." block=true>
             <div class="demo-grid-2">
-                <NumberField label="Target" value=temp unit=Signal::stored("°C".to_string()) step=0.5 min=5.0 max=30.0/>
-                <NumberField label="Limit (optional)" value=limit unit=Signal::stored("kWh".to_string()) allow_empty=true placeholder="No limit"/>
+                <NumberField label=l("Target", "Цільова") value=temp unit=Signal::stored("°C".to_string()) step=0.5 min=5.0 max=30.0/>
+                <NumberField label=l("Limit (optional)", "Ліміт (необов'язково)") value=limit unit=Signal::stored("kWh".to_string()) allow_empty=true placeholder=l("No limit", "Без обмеження")/>
             </div>
         </Example>
         <Example title="Duration and time" note="Durations accept 1h 30m, 90s, 1:30 and a sign; times accept 07:30 or 0730." block=true>
             <div class="demo-grid-2">
-                <DurationField label="Delay" value=delay/>
-                <DurationField label="Offset" value=offset step_ms=60_000/>
-                <TimeField label="Alarm" value=alarm/>
+                <DurationField label=l("Delay", "Затримка") value=delay/>
+                <DurationField label=l("Offset", "Зсув") value=offset step_ms=60_000/>
+                <TimeField label=l("Alarm", "Будильник") value=alarm/>
             </div>
         </Example>
         <Example title="Date, time and colour" note="The arrow opens a calendar or the swatches; text input works too." block=true>
             <div class="demo-grid-2">
-                <DateTimeField label="Start" value=when/>
-                <ColorField label="Colour" value=color swatches=swatches.get_value()/>
+                <DateTimeField label=l("Start", "Початок") value=when/>
+                <ColorField label=l("Colour", "Колір") value=color swatches=swatches.get_value()/>
             </div>
         </Example>
         <Example title="Steppers" note="The − and + buttons step within min and max and turn off at the bounds." block=true>
@@ -81,16 +82,18 @@ pub fn value_fields() -> AnyView {
                 {move || format!("trip={:?} report={:?}", trip.get(), report.get())}
             </span>
         </Example>
-        <Example title="Clock dial" note="The arrow opens a dial: drag the hand to the hour, then to the minute. The inner ring holds 00 and 13–23." block=true>
+        <Example title="Clock dial" note="The arrow opens a dial on the part the caret is in: drag the hand to the hour, then the minute (and the second). The inner ring holds 00 and 13–23. OK keeps the time; Cancel, Escape or the arrow drop it." block=true>
             <div class="demo-grid-2">
                 <TimeField label=l("Wake up", "Підйом") value=wake/>
                 <TimeField label=l("Meeting (12-hour, 5-minute step)", "Зустріч (12 годин, крок 5 хвилин)") value=meeting hour12=true minute_step=5/>
+                <TimeField label=l("Lap (with seconds)", "Коло (із секундами)") value=lap seconds=true/>
             </div>
         </Example>
-        <Example title="Inline ClockPicker" note="The dial alone, for panels and dialogs." block=true>
+        <Example title="Inline ClockPicker" note="The dial alone, for panels and dialogs; the second one has a seconds hand." block=true>
             <div class="demo-stack">
                 <ClockPicker value=dial/>
-                <span class="op-t-caption demo-muted">{move || format!("{:02}:{:02}", dial.get() / 3600, dial.get() / 60 % 60)}</span>
+                <ClockPicker value=dial seconds=true/>
+                <span class="op-t-caption demo-muted">{move || format!("{:02}:{:02}:{:02}", dial.get() / 3600, dial.get() / 60 % 60, dial.get() % 60)}</span>
             </div>
         </Example>
         <Example title="Colour picker modes" note="Spectrum, RGB, HSL and temperature editors; the code updates live while dragging. Opacity adds an alpha byte." block=true>

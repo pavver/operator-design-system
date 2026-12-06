@@ -19,6 +19,8 @@ All values are in milliseconds and live in the `[motion]` table of [tokens.toml]
 | `spinner_lap` | `900` | One turn of a spinner. |
 | `pending_indicator_delay` | `700` | Pending time before a control replaces its content with the spinner. |
 | `pending_indicator_fade` | `200` | Fade-in of the pending spinner. |
+| `pending_handoff_delay` | `500` | Time the pending spinner turns in the center before it hands over to the border segment. |
+| `pending_handoff` | `600` | Cross-fade from the pending spinner to the border segment and the content. |
 | `segment_slide` | `150` | Sliding indicators and value jumps. |
 | `dialog_enter` | `150` | Dialog and toast entry and exit. |
 | `fade` | `150` | Fade of floating layers ([Popover](../components/popover.md) and the layers built on it) and of [Presence](../components/presence.md). |

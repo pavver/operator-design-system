@@ -1,0 +1,11 @@
+date = "2026-12-06T11:00:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "Next and Finish are `Primary` ActionButtons; Back stays `Standard`."
+check = "Step through the wizard: Next and Finish have the accent fill, Back the standard look."
+
+[uk]
+summary = "«Далі» та «Завершити» — ActionButton з варіантом `Primary`; «Назад» лишається `Standard`."
+check = "Пройдіть майстер: «Далі» та «Завершити» мають акцентну заливку, «Назад» — звичайний вигляд."

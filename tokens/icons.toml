@@ -37,6 +37,7 @@ check_circle = { material = "check_circle" }
 inbox = { material = "inbox" }
 content_copy = { material = "content_copy" }
 expand_more = { material = "expand_more" }
+expand_less = { material = "expand_less" }
 chevron_left = { material = "chevron_left" }
 menu = { material = "menu" }
 arrow_upward = { material = "arrow_upward" }

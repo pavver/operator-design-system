@@ -1,0 +1,11 @@
+date = "2026-12-06T12:00:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "Prototype of one pending loader in place of the running border segment and the delayed spinner: a spinner turns in the center in place of the label; after `pending_handoff_delay` (`500 ms`) it fades out over `pending_handoff` (`600 ms`) while a segment with the spinner stroke width, running inside the `border`, and the label fade in. New `pending_content` slot replaces the label from then on; the ghost label keeps the width of the wider of the two. With `show_pending_border = false` the spinner stays until the result. New motion tokens `pending_handoff_delay` and `pending_handoff`."
+check = "Set the simulated latency to 3000 ms. On Pending content, press each Upload: the spinner in the center, then its cross-fade into the border segment with the label, the text Uploading… or the icon; the button width never changes. Check Primary (the loader in the content color) and Spinner only. Set the latency to 150 ms: only the spinner, then the result."
+
+[uk]
+summary = "Прототип одного індикатора очікування замість рухомого сегмента рамки та спінера із затримкою: спінер обертається в центрі на місці підпису; через `pending_handoff_delay` (`500 ms`) він згасає протягом `pending_handoff` (`600 ms`), а сегмент товщиною як спінер, що біжить усередині `border`, і підпис проявляються. Новий слот `pending_content` відтоді замінює підпис; примарний підпис зберігає ширину ширшого з двох. Із `show_pending_border = false` спінер лишається до результату. Нові токени руху `pending_handoff_delay` і `pending_handoff`."
+check = "Встановіть затримку симуляції 3000 мс. У прикладі «Вміст під час очікування» натисніть кожну Upload: спінер у центрі, потім його плавна зміна сегментом рамки з підписом, текстом «Завантаження…» або піктограмою; ширина кнопки не змінюється. Перевірте Primary (індикатор кольору вмісту) і Spinner only. Встановіть затримку 150 мс: лише спінер, потім результат."

@@ -85,7 +85,7 @@ pub fn Home() -> impl IntoView {
                             />
                             <div class="demo-inline">
                                 <ActionButton text=t("Restart stream") icon=icons::REFRESH on_click=b.action("restart stream")/>
-                                <ActionButton text=t("Delete") dangerous=true on_click=b.action("delete camera")/>
+                                <ActionButton text=t("Delete") variant=ButtonVariant::Danger on_click=b.action("delete camera")/>
                             </div>
                             <SimBar/>
                         </div>

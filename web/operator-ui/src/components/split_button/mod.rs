@@ -5,7 +5,8 @@ use crate::components::{
     popover::{LayerAlign, LayerSide},
 };
 use crate::core::{
-    AsyncAction, ControlState, Metric, Slot, root_class, root_style, ui_icon, ui_text,
+    AsyncAction, ButtonVariant, ControlState, Metric, Slot, root_class, root_style, ui_icon,
+    ui_text,
 };
 use leptos::prelude::*;
 use operator_ui_tokens::{Icon as IconData, icons};
@@ -17,6 +18,9 @@ pub fn SplitButton(
     actions: Vec<ActionStackItem>,
     #[prop(optional, into)] on_click: Option<AsyncAction>,
     #[prop(optional, into)] text: MaybeProp<String>,
+    /// Fill and content colors of both parts.
+    #[prop(optional)]
+    variant: ButtonVariant,
     #[prop(default = true.into(), into)] enabled: Signal<bool>,
     #[prop(optional, into)] state: Signal<Option<ControlState>>,
     #[prop(optional, into)] toggle_label: MaybeProp<String>,
@@ -69,8 +73,8 @@ pub fn SplitButton(
     let action = action
         .unwrap_or_else(|| AsyncAction::new(|()| async { crate::core::ActionResult::Success }));
     view! {
-        <div node_ref=root class=root_class("op-split-button", class) style=root_style(vec![Metric::du("--op-split-button-height", height), Metric::du("--op-split-button-toggle-size", toggle_size), Metric::du("--op-split-button-icon-size", icon_size)], style)>
-            <ActionButton text=text state=state enabled=main_enabled leading=leading trailing=trailing content=content on_click=action class="op-split-button-main"/>
+        <div node_ref=root class=root_class("op-split-button", class) data-variant=variant.as_attr() style=root_style(vec![Metric::du("--op-split-button-height", height), Metric::du("--op-split-button-toggle-size", toggle_size), Metric::du("--op-split-button-icon-size", icon_size)], style)>
+            <ActionButton text=text variant=variant state=state enabled=main_enabled leading=leading trailing=trailing content=content on_click=action class="op-split-button-main"/>
             <ActionStack actions=actions icon_only=true icon=toggle_icon.get_untracked() label=toggle_label
                 enabled=stack_enabled side=side align=align anchor_to=root busy=stack_busy class="op-split-button-toggle"/>
         </div>

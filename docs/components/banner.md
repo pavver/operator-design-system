@@ -19,7 +19,7 @@ It stays until the condition is gone or the user dismisses it.
 | Icon | `icon_xlarge` (`8 DU`), tone color, `2 DU` from the text; the first text line is centered on it. |
 | Title | Body style, bold. |
 | Actions | Under the text, `8 DU` tall [ActionButtons](action-button.md), `2 DU` apart. |
-| Action colors | Transparent background, tone-colored label and icon, outline in the tone at 50%; hover adds a 12% tone tint and a full tone outline, press 25%. Danger buttons keep their own colors. |
+| Action colors | Transparent background, tone-colored label and icon, outline in the tone at 50%; hover adds a 12% tone tint and a full tone outline, press 25%. Buttons with a [variant](action-button.md#variants) other than `Standard` keep their own colors. |
 | Close | `8 DU` square button at the top end. |
 
 The tones and their icons are the same as in [Toast](toast.md).

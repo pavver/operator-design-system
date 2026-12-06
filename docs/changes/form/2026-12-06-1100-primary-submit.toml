@@ -1,0 +1,11 @@
+date = "2026-12-06T11:00:00Z"
+status = "draft"
+kind = "refactor"
+
+[en]
+summary = "The default submit button is a `Primary` ActionButton; the `--op-form-submit-*` variables now feed its variant colors, so it also gets the accent hover and press shades and an `on_accent` spinner."
+check = "Hover and press the submit button: it darkens within the accent; submit the form: the spinner is visible on the fill."
+
+[uk]
+summary = "Типова кнопка надсилання — ActionButton з варіантом `Primary`; змінні `--op-form-submit-*` тепер задають кольори її варіанта, тож вона також отримує акцентні відтінки наведення й натискання та спінер кольору `on_accent`."
+check = "Наведіть і натисніть кнопку надсилання: вона темнішає в межах акценту; надішліть форму: спінер видно на заливці."

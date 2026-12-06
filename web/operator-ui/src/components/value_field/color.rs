@@ -3,14 +3,12 @@
 use super::color_math::parse_rgba;
 use super::color_picker::{ColorMode, ColorPicker};
 use super::parsed::ParsedField;
-use super::portal_style::{field_popup_label, field_popup_style};
+use super::picker_popup::{PickerActions, PickerPopup};
 use crate::components::field::FieldMetrics;
 use crate::components::field::FieldVariant;
-use crate::components::popover::{Placement, Popover, PopoverAnchor};
-use crate::components::primitives::Icon;
+use crate::components::popover::{Placement, Popover};
 use crate::core::{ControlState, Metric, Slot, root_class, root_style, ui_icon, ui_text};
 use leptos::prelude::*;
-use operator_ui_tokens::dim;
 use operator_ui_tokens::{Icon as IconData, icons};
 use std::sync::Arc;
 
@@ -58,6 +56,8 @@ pub fn ColorField(
     #[prop(optional, into)] style: MaybeProp<String>,
     #[prop(optional, into)] picker_label: MaybeProp<String>,
     #[prop(optional, into)] popup_label: MaybeProp<String>,
+    #[prop(optional, into)] ok_label: MaybeProp<String>,
+    #[prop(optional, into)] cancel_label: MaybeProp<String>,
     #[prop(optional)] icon: Option<IconData>,
     #[prop(optional, into)] icon_size: MaybeProp<f32>,
     #[prop(optional, into)] popup_shadow_y: MaybeProp<f32>,
@@ -115,49 +115,41 @@ pub fn ColorField(
     let custom_style = Signal::derive(root_style(metrics, style));
     let format = Callback::new(|v: String| v);
     let parse = Callback::new(move |t: String| parse_rgba(&t).map(|c| c.hex(alpha)));
-    let open = RwSignal::new(false);
-    let popup_ref = NodeRef::<leptos::html::Div>::new();
-    field_popup_label(popup_ref, popup_label);
-    Effect::new(move |_| {
-        if blocked() {
-            open.set(false);
-        }
+    let popup = PickerPopup::new(custom_style, popup_label, blocked);
+    let temperature = temperature.unwrap_or_else(|| RwSignal::new(None));
+    // The picker edits a draft of the colour and its temperature; OK commits both.
+    let draft = RwSignal::new(value.get_untracked());
+    let draft_temperature = RwSignal::new(temperature.get_untracked());
+    let on_open = Callback::new(move |()| {
+        draft.set(value.get_untracked());
+        draft_temperature.set(temperature.get_untracked());
     });
-    let host = NodeRef::<leptos::html::Div>::new();
-    let popup_style = field_popup_style(host, open, custom_style);
-    let anchor = Signal::derive(move || {
-        host.get()
-            .map(|el| {
-                el.query_selector(".op-field")
-                    .ok()
-                    .flatten()
-                    .map(|field| PopoverAnchor::of(&field))
-                    .unwrap_or_else(|| PopoverAnchor::of(&el))
-            })
-            .unwrap_or(PopoverAnchor::Point { x: 0.0, y: 0.0 })
+    let preview: ChildrenFn = Arc::new(move || {
+        view! { <span class="op-color-preview op-color-checker"><span style:background-color=move || value.get()></span></span> }
+            .into_any()
     });
-    let trailing: ChildrenFn = Arc::new(move || {
-        view! {
-            <button
-                type="button"
-                class="op-rippled op-field-reveal op-color-trigger"
-                aria-label=move || picker_label.get()
-                aria-expanded=move || open.get().to_string()
-                disabled=blocked
-                on:mousedown=|ev| ev.prevent_default()
-                on:click=move |_| open.update(|o| *o = !*o)
-            >
-                <span class="op-color-preview op-color-checker"><span style:background-color=move || value.get()></span></span>
-                {move || view! { <Icon icon=icon.get() size=dim::ICON_FIELD attr:style="width:var(--op-field-icon-size, var(--op-dim-icon-field));height:var(--op-field-icon-size, var(--op-dim-icon-field));"/> }}
-            </button>
+    let trailing = popup.button(
+        picker_label,
+        icon,
+        blocked,
+        on_open,
+        Some(preview),
+        "op-color-trigger",
+    );
+    let ok = Callback::new(move |()| {
+        temperature.set(draft_temperature.get_untracked());
+        let next = draft.get_untracked();
+        if next != value.get_untracked() {
+            value.set(next.clone());
+            if let Some(cb) = on_commit {
+                cb.run(next);
+            }
         }
-        .into_any()
     });
     let modes = StoredValue::new(modes);
     let swatches = StoredValue::new(swatches);
-    let temperature = temperature.unwrap_or_else(|| RwSignal::new(None));
     view! {
-        <div class=root_class("op-value-anchor op-color-field", class) style=move || custom_style.get() node_ref=host>
+        <div class=root_class("op-value-anchor op-color-field", class) style=move || custom_style.get() node_ref=popup.host>
             <ParsedField
                 value=value
                 format=format
@@ -180,23 +172,19 @@ pub fn ColorField(
                 trailing=Some(trailing)
             />
         </div>
-        <Popover family="value-fields" default_transition=crate::core::GROW_FROM_ANCHOR dismiss_on_scroll=true node_ref=popup_ref open=open anchor=anchor placement=Placement::BelowEnd class="op-value-popup" role="dialog" label=popup_label.get()>
-            <div style=move || popup_style.get()>
+        <Popover family="value-fields" default_transition=crate::core::GROW_FROM_ANCHOR dismiss_on_scroll=true node_ref=popup.popup_ref open=popup.open anchor=popup.anchor placement=Placement::BelowEnd class="op-value-popup" role="dialog" label=popup_label.get()>
+            <div class="op-picker-popup" style=move || popup.style.get()>
                 <ColorPicker
-                    value=value
+                    value=draft
                     alpha=alpha
                     modes=modes.get_value()
                     min_kelvin=min_kelvin
                     max_kelvin=max_kelvin
-                    temperature=temperature
+                    temperature=draft_temperature
                     swatches=swatches.get_value()
                     enabled=Signal::derive(move || !blocked())
-                    on_commit=Callback::new(move |c: String| {
-                        if let Some(cb) = on_commit {
-                            cb.run(c);
-                        }
-                    })
                 />
+                <PickerActions open=popup.open on_ok=ok ok_label=ok_label cancel_label=cancel_label enabled=Signal::derive(move || !blocked())/>
             </div>
         </Popover>
     }

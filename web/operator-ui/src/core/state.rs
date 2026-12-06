@@ -97,3 +97,45 @@ pub(crate) fn field_state(
         }
     })
 }
+
+/// Look of a button: its fill and content colors while idle or pressed.
+///
+/// Results, disabled, focus and selection look the same in every variant.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub enum ButtonVariant {
+    /// Surface fill with a border.
+    #[default]
+    Standard,
+    /// Accent fill for the main action of a group.
+    Primary,
+    /// No fill or border until hovered or pressed.
+    Ghost,
+    /// Error content on an error tint.
+    Danger,
+    /// Error fill for an irreversible action.
+    DangerSolid,
+    /// Success content on a success tint.
+    Success,
+    /// Warning content on a warning tint.
+    Warning,
+}
+
+impl ButtonVariant {
+    /// Value of the `data-variant` attribute; `None` for [`ButtonVariant::Standard`].
+    pub const fn as_attr(self) -> Option<&'static str> {
+        match self {
+            Self::Standard => None,
+            Self::Primary => Some("primary"),
+            Self::Ghost => Some("ghost"),
+            Self::Danger => Some("danger"),
+            Self::DangerSolid => Some("danger-solid"),
+            Self::Success => Some("success"),
+            Self::Warning => Some("warning"),
+        }
+    }
+
+    /// Danger variants ignore clicks during their result phase.
+    pub const fn is_danger(self) -> bool {
+        matches!(self, Self::Danger | Self::DangerSolid)
+    }
+}

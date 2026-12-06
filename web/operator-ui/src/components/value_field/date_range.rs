@@ -1,16 +1,16 @@
 //! DateRangeField: a range of days with quick presets and two linked month calendars.
 
 use super::calendar::{Calendar, MONTHS, today};
-use super::parse::{DateRange, DateRangePreset, LocalDate, format_date_range, parse_date_range};
+use super::parse::{
+    DateRange, DateRangePreset, LocalDate, format_date_range, month_toward, parse_date_range,
+};
 use super::parsed::ParsedField;
-use super::portal_style::{field_popup_label, field_popup_style};
+use super::picker_popup::{PickerActions, PickerPopup};
 use crate::components::field::{FieldMetrics, FieldVariant};
-use crate::components::popover::{Placement, Popover, PopoverAnchor};
-use crate::components::primitives::Icon;
+use crate::components::popover::{Placement, Popover};
 use crate::core::{ControlState, Metric, Slot, root_class, root_style, ui_icon, ui_text};
 use leptos::prelude::*;
-use operator_ui_tokens::{Icon as IconData, dim, icons};
-use std::sync::Arc;
+use operator_ui_tokens::{Icon as IconData, icons};
 
 const SHORT_MONTHS: &str = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec";
 
@@ -29,22 +29,14 @@ const MONTH_KEYS: [&str; 12] = [
     "calendar.december",
 ];
 
-fn next_month((y, m): (i32, u32), delta: i32) -> (i32, u32) {
-    let index = y * 12 + i32::try_from(m).unwrap_or(1) - 1 + delta;
-    (
-        index.div_euclid(12),
-        u32::try_from(index.rem_euclid(12)).unwrap_or(0) + 1,
-    )
-}
-
-/// Input for a range of days (`12 Jul – 5 Nov 2026`) with quick presets and two calendars.
+/// Input for a range of days (`12 Jul – 5 Nov 2026`) with quick presets and a month calendar.
 ///
 /// The first press on a day starts the range, the pointer previews it, and the second press
-/// ends it; the order of the two days does not matter.
+/// ends it in a draft that OK commits; the order of the two days does not matter.
 #[component]
 pub fn DateRangeField(
     value: RwSignal<Option<DateRange>>,
-    /// Quick ranges beside the calendars; `None` uses [`DateRangePreset::defaults`], an empty
+    /// Quick ranges beside the calendar; `None` uses [`DateRangePreset::defaults`], an empty
     /// list hides the column.
     #[prop(optional)]
     presets: Option<Vec<DateRangePreset>>,
@@ -77,6 +69,8 @@ pub fn DateRangeField(
     #[prop(optional, into)] style: MaybeProp<String>,
     #[prop(optional, into)] picker_label: MaybeProp<String>,
     #[prop(optional, into)] popup_label: MaybeProp<String>,
+    #[prop(optional, into)] ok_label: MaybeProp<String>,
+    #[prop(optional, into)] cancel_label: MaybeProp<String>,
     #[prop(optional, into)] presets_label: MaybeProp<String>,
     #[prop(optional, into)] start_hint: MaybeProp<String>,
     #[prop(optional, into)] end_hint: MaybeProp<String>,
@@ -161,9 +155,14 @@ pub fn DateRangeField(
     metrics.push(Metric::du("--op-field-range-preset-height", preset_height));
     let custom_style = Signal::derive(root_style(metrics, style));
 
+    // Tracked, so the shown text follows a language switch.
     let format = Callback::new(move |v: Option<DateRange>| {
-        v.map(|r| format_date_range(r, &shorts()))
-            .unwrap_or_default()
+        let names: Vec<String> = short_months
+            .get()
+            .split(',')
+            .map(|s| s.trim().to_string())
+            .collect();
+        v.map(|r| format_date_range(r, &names)).unwrap_or_default()
     });
     let parse = Callback::new(move |t: String| {
         if t.trim().is_empty() {
@@ -177,67 +176,45 @@ pub fn DateRangeField(
         parse_date_range(&t, &lists, today().0).map(Some)
     });
 
-    let open = RwSignal::new(false);
-    let popup_ref = NodeRef::<leptos::html::Div>::new();
-    field_popup_label(popup_ref, popup_label);
-    Effect::new(move |_| {
-        if blocked() {
-            open.set(false);
-        }
-    });
-    let host = NodeRef::<leptos::html::Div>::new();
-    let popup_style = field_popup_style(host, open, custom_style);
-    let anchor = Signal::derive(move || {
-        host.get()
-            .map(|el| {
-                el.query_selector(".op-field")
-                    .ok()
-                    .flatten()
-                    .map(|field| PopoverAnchor::of(&field))
-                    .unwrap_or_else(|| PopoverAnchor::of(&el))
-            })
-            .unwrap_or(PopoverAnchor::Point { x: 0.0, y: 0.0 })
-    });
+    let popup = PickerPopup::new(custom_style, popup_label, blocked);
+    let open = popup.open;
+    // The calendars and the quick ranges edit a draft; OK commits it.
+    let draft = RwSignal::new(value.get_untracked());
 
     // The first press on a day; the pointer then previews the range until the second press.
     let first_day = RwSignal::new(None::<LocalDate>);
     let hover = RwSignal::new(None::<LocalDate>);
     let start = value.get_untracked().map_or_else(today, |r| r.start);
-    let left = RwSignal::new((start.0, start.1));
-    let right = RwSignal::new(next_month((start.0, start.1), 1));
-    Effect::new(move |_| {
-        let l = left.get();
-        if right.get_untracked() != next_month(l, 1) {
-            right.set(next_month(l, 1));
-        }
+    let shown = RwSignal::new((start.0, start.1));
+    // Opening takes the draft from the value, resets the selection and shows its months.
+    let on_open = Callback::new(move |()| {
+        draft.set(value.get_untracked());
+        first_day.set(None);
+        hover.set(None);
+        let s = value.get_untracked().map_or_else(today, |r| r.start);
+        shown.set((s.0, s.1));
     });
-    Effect::new(move |_| {
-        let r = right.get();
-        if left.get_untracked() != next_month(r, -1) {
-            left.set(next_month(r, -1));
+    // Picking a range also brings the calendar to its nearest end when it is out of view.
+    let choose = move |r: DateRange| {
+        first_day.set(None);
+        draft.set(Some(r));
+        let next = month_toward(shown.get_untracked(), r);
+        if next != shown.get_untracked() {
+            shown.set(next);
         }
-    });
-    // Opening resets the selection and shows the months of the current range.
-    Effect::new(move |_| {
-        if open.get() {
-            first_day.set(None);
-            hover.set(None);
-            let s = value.get_untracked().map_or_else(today, |r| r.start);
-            left.set((s.0, s.1));
-        }
-    });
-    let commit = move |r: DateRange| {
-        if value.get_untracked() != Some(r) {
-            value.set(Some(r));
+    };
+    let ok = Callback::new(move |()| {
+        let next = draft.get_untracked();
+        if next != value.get_untracked() {
+            value.set(next);
             if let Some(cb) = on_commit {
-                cb.run(Some(r));
+                cb.run(next);
             }
         }
-        open.set(false);
-    };
+    });
     let shown_range = Signal::derive(move || match first_day.get() {
         Some(a) => Some(DateRange::new(a, hover.get().unwrap_or(a))),
-        None => value.get(),
+        None => draft.get(),
     });
     let pick = Callback::new(move |d: LocalDate| {
         if blocked() {
@@ -245,7 +222,7 @@ pub fn DateRangeField(
         }
         match first_day.get_untracked() {
             None => first_day.set(Some(d)),
-            Some(a) => commit(DateRange::new(a, d)),
+            Some(a) => choose(DateRange::new(a, d)),
         }
     });
     let on_hover = Callback::new(move |d: Option<LocalDate>| hover.set(d));
@@ -305,41 +282,11 @@ pub fn DateRangeField(
         }
     };
 
-    let trailing: ChildrenFn = Arc::new(move || {
-        view! {
-            <button
-                type="button"
-                class="op-rippled op-field-reveal"
-                aria-label=move || picker_label.get()
-                aria-expanded=move || open.get().to_string()
-                disabled=blocked
-                on:mousedown=|ev| ev.prevent_default()
-                on:click=move |_| open.update(|o| *o = !*o)
-            >
-                {move || view! { <Icon icon=icon.get() size=dim::ICON_FIELD attr:style="width:var(--op-field-icon-size, var(--op-dim-icon-field));height:var(--op-field-icon-size, var(--op-dim-icon-field));"/> }}
-            </button>
-        }
-        .into_any()
-    });
+    let trailing = popup.button(picker_label, icon, blocked, on_open, None, "");
     let months = StoredValue::new(month_names);
     let weekdays = StoredValue::new(weekday_names);
-    let calendar = move |shown: RwSignal<(i32, u32)>, first: bool| {
-        view! {
-            <Calendar
-                selected=Signal::stored(None)
-                range=shown_range
-                on_pick=pick
-                on_hover=on_hover
-                month=shown
-                hide_previous=!first
-                hide_next=first
-                month_names=months.get_value().unwrap_or_default()
-                weekday_names=weekdays.get_value().unwrap_or_default()
-            />
-        }
-    };
     view! {
-        <div class=root_class("op-value-anchor op-date-range-field", class) style=move || custom_style.get() node_ref=host>
+        <div class=root_class("op-value-anchor op-date-range-field", class) style=move || custom_style.get() node_ref=popup.host>
             <ParsedField
                 value=value
                 format=format
@@ -362,8 +309,9 @@ pub fn DateRangeField(
                 trailing=Some(trailing)
             />
         </div>
-        <Popover family="value-fields" default_transition=crate::core::GROW_FROM_ANCHOR dismiss_on_scroll=true node_ref=popup_ref open=open anchor=anchor placement=Placement::BelowStart gap=0.0 class="op-value-popup" role="dialog" label=popup_label.get()>
-            <div class="op-range-popup" style=move || popup_style.get()>
+        <Popover family="value-fields" default_transition=crate::core::GROW_FROM_ANCHOR dismiss_on_scroll=true node_ref=popup.popup_ref open=open anchor=popup.anchor placement=Placement::BelowStart gap=0.0 class="op-value-popup" role="dialog" label=popup_label.get()>
+            <div class="op-picker-popup" style=move || popup.style.get()>
+            <div class="op-range-popup">
                 {move || {
                     let list = preset_labels.get_value();
                     (!list.is_empty()).then(|| view! {
@@ -379,9 +327,9 @@ pub fn DateRangeField(
                                             type="button"
                                             role="option"
                                             class="op-rippled op-range-preset"
-                                            aria-selected=move || (value.get() == Some(current.resolve(today()))).to_string()
+                                            aria-selected=move || (draft.get() == Some(current.resolve(today()))).to_string()
                                             disabled=blocked
-                                            on:click=move |_| commit(preset.resolve(today()))
+                                            on:click=move |_| choose(preset.resolve(today()))
                                         >
                                             {move || text.get()}
                                         </button>
@@ -392,14 +340,21 @@ pub fn DateRangeField(
                     })
                 }}
                 <div class="op-range-main">
-                    <div class="op-range-months">
-                        {calendar(left, true)}
-                        {calendar(right, false)}
-                    </div>
+                    <Calendar
+                        selected=Signal::stored(None)
+                        range=shown_range
+                        on_pick=pick
+                        on_hover=on_hover
+                        month=shown
+                        month_names=months.get_value().unwrap_or_default()
+                        weekday_names=weekdays.get_value().unwrap_or_default()
+                    />
                     <div class="op-range-status op-t-caption" aria-live="polite">
                         {move || if first_day.get().is_some() { end_hint.get() } else { start_hint.get() }}
                     </div>
                 </div>
+            </div>
+            <PickerActions open=open on_ok=ok ok_label=ok_label cancel_label=cancel_label enabled=Signal::derive(move || !blocked() && first_day.get().is_none())/>
             </div>
         </Popover>
     }

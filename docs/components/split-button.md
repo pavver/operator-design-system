@@ -25,6 +25,8 @@ Clicking the main button runs the default action, while the toggle opens an [Act
 * Each secondary action runs with its own pending, success and error feedback, and the stack closes after a success.
 * While the primary action runs, the toggle is disabled; while a secondary action runs, the main button is disabled.
 * When the control is disabled or `state` is pending or disabled, the toggle is inert.
+* `variant` colors both parts with an [ActionButton variant](action-button.md#variants).
+  `Primary`, `DangerSolid` and `Ghost` have no visible outline between the parts, so a `border`-wide line separates the toggle: the content color at 55% on a fill, `border` for `Ghost`.
 
 ## API
 
@@ -33,6 +35,7 @@ Clicking the main button runs the default action, while the toggle opens an [Act
 | `actions` | `Vec<ActionStackItem>` | required | Secondary actions in the stack. |
 | `on_click` | `AsyncAction` | none | Primary action handler. |
 | `text` | string | `split-button.text` | Label of the main button. |
+| `variant` | `ButtonVariant` | `Standard` | Colors of both parts. |
 | `enabled` | bool | `true` | Enables interaction. |
 | `state` | `ControlState` | none | Explicit state of the main button. |
 | `toggle_label` | string | `split-button.toggle` | Accessible name and tooltip of the toggle. |
@@ -93,6 +96,7 @@ The stack is a `menu` of `menuitem` actions with the [ActionStack](action-stack.
 The demo page shows these examples:
 
 * **Interactive**.
+* **Variants**: The variant colors both the main action and the toggle.
 * **Custom toggle icon**.
 * **States**.
 * **Customization**.

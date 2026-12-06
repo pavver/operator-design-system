@@ -9,7 +9,6 @@
   .op-radio:hover > .op-radio-box[data-state="idle"] { --sb-base: var(--op-border-strong); }
 
   .op-btn[data-state="idle"]:hover { --bg: var(--op-hover); }
-  .op-btn.op-danger[data-state="idle"]:hover { --bg: color-mix(in srgb, var(--op-error) 22%, transparent); }
   .op-icon-btn[data-state="idle"]:hover { --bg: var(--op-hover); }
   .op-group-tile[data-state="idle"]:not([data-checked]):hover { background-color: var(--op-hover); }
   .op-group-tile[data-state="idle"][data-checked]:hover { background-color: color-mix(in srgb, var(--op-accent) 22%, transparent); }
@@ -33,5 +32,5 @@
 
 /* Banner action hover: placed after the generic hover rules so the tone wins. */
 @media (hover: hover) {
-  .op-banner-actions .op-btn:not(.op-danger)[data-state="idle"]:hover { --bg: color-mix(in srgb, var(--tone) 12%, transparent); --sb-base: var(--tone); }
+  .op-banner-actions .op-btn:not([data-variant])[data-state="idle"]:hover { --bg: color-mix(in srgb, var(--tone) 12%, transparent); --sb-base: var(--tone); }
 }

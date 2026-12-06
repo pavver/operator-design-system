@@ -19,8 +19,6 @@
 }
 .op-btn[data-state="pressed"] { --bg: var(--op-button-pressed, var(--op-pressed)); }
 .op-btn[data-state="selected"] { --bg: var(--op-button-selection, var(--op-selection)); }
-.op-btn.op-danger { --bg: color-mix(in srgb, var(--op-button-error, var(--op-error)) 15%, transparent); --fg: var(--op-button-error, var(--op-error)); --ic: var(--op-button-error, var(--op-error)); }
-.op-btn.op-danger[data-state="pressed"] { --bg: color-mix(in srgb, var(--op-button-error, var(--op-error)) 30%, transparent); }
 .op-btn[data-state="success"] { --fg: var(--op-button-success, var(--op-success)); --ic: var(--op-button-success, var(--op-success)); }
 .op-btn[data-state="error"] { --fg: var(--op-button-error, var(--op-error)); --ic: var(--op-button-error, var(--op-error)); }
 .op-btn[data-state="disabled"] { --bg: var(--op-button-disabled-background, var(--op-disabled-surface)); --fg: var(--op-button-disabled-text, var(--op-text-disabled)); --ic: var(--op-button-disabled-icon, var(--op-icon-disabled)); }
@@ -36,7 +34,11 @@
 .op-btn[data-state="selected"], .op-btn[data-state="focused"] { --sb-base: var(--op-button-accent, var(--op-accent)); }
 .op-btn[data-result="success"] { --sb-status: var(--op-button-success, var(--op-success)); }
 .op-btn[data-result="error"] { --sb-status: var(--op-button-error, var(--op-error)); }
-.op-btn > .op-run rect { stroke: var(--op-button-pending, var(--op-pending)); }
+.op-btn > .op-morph {
+  --op-morph-color: var(--op-button-pending, var(--op-pending));
+  --op-morph-size: var(--op-button-icon-size, var(--op-dim-icon-small));
+  --op-morph-stroke: var(--op-button-spinner-stroke, var(--op-dim-spinner-stroke));
+}
 .op-btn .op-tone[data-state="success"] { color: var(--op-button-success, var(--op-success)); }
 .op-btn .op-tone[data-state="error"] { color: var(--op-button-error, var(--op-error)); }
 .op-btn .op-ripple { background: color-mix(in srgb, var(--op-button-ripple, var(--op-ripple)) var(--op-ripple-alpha), transparent); }
@@ -44,5 +46,4 @@
 @media (hover: hover) { .op-root .op-btn[data-state="idle"]:hover { --sb-base: var(--op-button-emphasis-border, var(--op-border-strong)); } }
 @media (hover: hover) {
 .op-root .op-btn[data-state="idle"]:hover { --bg: var(--op-button-hover, var(--op-hover)); }
-.op-root .op-btn.op-danger[data-state="idle"]:hover { --bg: color-mix(in srgb, var(--op-button-error, var(--op-error)) 22%, transparent); }
 }
