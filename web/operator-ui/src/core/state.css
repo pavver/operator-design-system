@@ -71,15 +71,18 @@
   display: none;
 }
 .op-sb[data-state="pending"] > .op-run { display: block; }
+/* The segment runs inside the control border with the spinner stroke width, so it stays on the
+   control fill and never merges with the page. */
 .op-run rect {
-  x: calc(var(--sb-w) / 2);
-  y: calc(var(--sb-w) / 2);
-  width: calc(100% - var(--sb-w));
-  height: calc(100% - var(--sb-w));
-  rx: var(--sb-rx, 0);
+  --run-w: var(--op-run-stroke, var(--op-dim-spinner-stroke));
+  x: calc(var(--sb-w) + var(--run-w) / 2);
+  y: calc(var(--sb-w) + var(--run-w) / 2);
+  width: calc(100% - var(--sb-w) * 2 - var(--run-w));
+  height: calc(100% - var(--sb-w) * 2 - var(--run-w));
+  rx: max(0px, calc(var(--sb-rx, 0px) - var(--sb-w) / 2 - var(--run-w) / 2));
   fill: none;
   stroke: var(--op-pending);
-  stroke-width: calc(var(--sb-w) * 1.5);
+  stroke-width: var(--run-w);
   stroke-dasharray: 25 75;
   animation: op-run var(--op-motion-pending-lap) linear infinite;
 }
@@ -103,50 +106,16 @@
 
 
 /* ------------------------------------------------------------------ */
-/* Pending loader (PendingMorph)                                       */
-/* Spin: a spinner in the center, in place of the content.             */
-/* Run: the spinner fades out while a segment inside the border and    */
-/* the content fade in, over pending_handoff.                          */
+/* Pending hand-off (see docs/foundations/states.md#pending-loader)    */
+/* Spin: the spinner stands in for the control's own element and the   */
+/* border segment is hidden. Run: the spinner fades out while the      */
+/* element and the segment fade in, over pending_handoff.              */
 /* ------------------------------------------------------------------ */
-.op-morph {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-  z-index: 3;
-  display: none;
-  --pm-w: var(--op-morph-stroke, var(--op-dim-spinner-stroke));
-  --pm-d: calc(var(--op-morph-size, var(--op-dim-icon-small)) - var(--pm-w));
-}
-.op-morph[data-phase] { display: block; }
-.op-morph rect {
-  fill: none;
-  stroke: var(--op-morph-color, var(--op-pending));
-  stroke-width: var(--pm-w);
-  transition: opacity var(--op-motion-pending-handoff) linear;
-}
-.op-morph-spin {
-  x: calc(50% - var(--pm-d) / 2);
-  y: calc(50% - var(--pm-d) / 2);
-  width: var(--pm-d);
-  height: var(--pm-d);
-  rx: calc(var(--pm-d) / 2);
-  stroke-linecap: round;
-  stroke-dasharray: 75 25;
-  animation: op-run var(--op-motion-spinner-lap) linear infinite;
-}
-.op-morph-run {
-  x: calc(var(--sb-w) + var(--pm-w) / 2);
-  y: calc(var(--sb-w) + var(--pm-w) / 2);
-  width: calc(100% - var(--sb-w) * 2 - var(--pm-w));
-  height: calc(100% - var(--sb-w) * 2 - var(--pm-w));
-  stroke-dasharray: 25 75;
-  animation: op-run var(--op-motion-pending-lap) linear infinite;
-  opacity: 0;
-}
-.op-morph[data-phase="run"] .op-morph-spin { opacity: 0; }
-.op-morph[data-phase="run"] .op-morph-run { opacity: 1; }
-/* Content that returns at the hand-off fades in with the segment. */
-.op-morph-content { display: inline-flex; animation: op-fade-in var(--op-motion-pending-handoff) linear both; }
+.op-run[data-phase="spin"] { opacity: 0; }
+.op-run[data-phase="run"] { transition: opacity var(--op-motion-pending-handoff) linear; }
+.op-pending-swap { display: inline-grid; place-items: center; }
+.op-pending-swap > * { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; }
+.op-pending-swap > .op-pending-swap-spin { opacity: 0; }
+.op-pending-swap[data-phase="spin"] > .op-pending-swap-spin { opacity: 1; }
+.op-pending-swap[data-phase="spin"] > .op-pending-swap-content { opacity: 0; }
+.op-pending-swap[data-phase="run"] > * { transition: opacity var(--op-motion-pending-handoff) linear; }

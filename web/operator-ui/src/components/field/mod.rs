@@ -4,7 +4,8 @@
 //! application can wrap its own control and look like a native field.
 
 use crate::core::{
-    ControlState, Metric, PendingRun, Slot, StateVisual, root_class, root_style, use_state_visual,
+    ControlState, Metric, PendingPhase, PendingRun, Slot, StateVisual, root_class, root_style,
+    use_state_visual,
 };
 use leptos::prelude::*;
 
@@ -101,6 +102,9 @@ pub fn Field(
     /// Draws the pending run segment on the box outline.
     #[prop(optional)]
     pending_run: bool,
+    /// Hand-off phase of a spinner shown inside the field; the segment then waits for it.
+    #[prop(optional, into)]
+    pending_phase: MaybeProp<PendingPhase>,
     /// ARIA role of the box (for example `"search"`).
     #[prop(optional)]
     role: Option<&'static str>,
@@ -158,7 +162,7 @@ pub fn Field(
                     {prepend.is_set().then(|| view! { <span class="op-field-prepend">{prepend.run()}</span> })}
                     {children()}
                     {append.is_set().then(|| view! { <span class="op-field-append">{append.run()}</span> })}
-                    {pending_run.then(|| view! { <PendingRun/> })}
+                    {pending_run.then(|| view! { <PendingRun phase=pending_phase/> })}
                 </div>
                 {after.is_set().then(|| view! { <div class="op-field-after">{after.run()}</div> })}
             </div>

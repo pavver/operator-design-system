@@ -88,12 +88,12 @@ pub fn use_pending_indicator(pending: impl Fn() -> bool + Send + Sync + 'static)
     Signal::derive(move || pending.get() && elapsed.get())
 }
 
-/// Phase of the pending loader ([`PendingMorph`]).
+/// Phase of the pending hand-off: the spinner first, then the border segment.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum PendingPhase {
     /// A spinner in the center of the control, in place of its content.
     Spin,
-    /// The spinner has faded out; a segment runs inside the border and the content is back.
+    /// The spinner has faded out; the segment runs inside the border and the content is back.
     Run,
 }
 
@@ -106,10 +106,11 @@ impl PendingPhase {
     }
 }
 
-/// Phase of the pending loader while `pending` holds.
+/// Phase of the pending hand-off while `pending` holds.
 ///
 /// It starts as [`PendingPhase::Spin`] and, when `hand_off` is set, turns into
-/// [`PendingPhase::Run`] after `motion.pending_handoff_delay`.
+/// [`PendingPhase::Run`] after `motion.pending_handoff_delay`. Without `hand_off` the spinner
+/// stays until the result.
 pub fn use_pending_phase(
     pending: impl Fn() -> bool + Send + Sync + 'static,
     hand_off: bool,
@@ -145,29 +146,14 @@ pub fn use_pending_phase(
     })
 }
 
-/// One pending loader: a spinner in the center that cross-fades into a segment running inside
-/// the control border; size, stroke and color come from `--op-morph-*` set by the control.
-#[component]
-pub fn PendingMorph(phase: Signal<Option<PendingPhase>>, label: Signal<String>) -> impl IntoView {
-    view! {
-        <svg
-            class="op-morph"
-            data-phase=move || phase.get().map(PendingPhase::as_str)
-            role=move || phase.get().is_some().then_some("progressbar")
-            aria-label=move || phase.get().is_some().then(|| label.get())
-            aria-hidden=move || phase.get().is_none().then_some("true")
-        >
-            <rect class="op-morph-spin" pathLength="100"></rect>
-            <rect class="op-morph-run" pathLength="100"></rect>
-        </svg>
-    }
-}
-
 /// Running clockwise pending segment, shown by CSS only while the parent `.op-sb` is pending.
+///
+/// With a `phase` it stays hidden while the spinner turns and fades in at the hand-off; without
+/// one it runs from the start, for controls that have no element to show a spinner in.
 #[component]
-pub fn PendingRun() -> impl IntoView {
+pub fn PendingRun(#[prop(optional, into)] phase: MaybeProp<PendingPhase>) -> impl IntoView {
     view! {
-        <svg class="op-run" aria-hidden="true">
+        <svg class="op-run" aria-hidden="true" data-phase=move || phase.get().map(PendingPhase::as_str)>
             <rect pathLength="100"></rect>
         </svg>
     }

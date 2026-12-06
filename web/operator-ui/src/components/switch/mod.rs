@@ -1,13 +1,13 @@
 //! Capsule switch: AsyncSwitch.
 
 use crate::core::{
-    AsyncAction, ControlState, Metric, PendingRun, Slot, ToggleControl, root_class, root_style,
-    spawn_ripple, ui_icon, ui_text, use_pending_indicator, use_state_visual,
+    AsyncAction, ControlState, Metric, PendingPhase, PendingRun, Slot, ToggleControl, root_class,
+    root_style, spawn_ripple, ui_icon, ui_text, use_pending_phase, use_state_visual,
 };
 use leptos::prelude::*;
 use operator_ui_tokens::{Icon as IconData, icons};
 
-use crate::core::glyph::{pending_spinner, symbol};
+use crate::core::glyph::{pending_spinner, pending_swap, symbol};
 
 const ICON_SIZE: &str = "var(--op-switch-icon-size, var(--op-dim-icon-xsmall))";
 const SPINNER_SIZE: &str = "var(--op-switch-spinner-size, calc(var(--op-du) * 3.5))";
@@ -56,7 +56,7 @@ pub fn AsyncSwitch(
     let current = ctrl.current;
     let press = ctrl.press;
     let visual = use_state_visual(current);
-    let show_spinner = use_pending_indicator(move || current.get() == ControlState::Pending);
+    let phase = use_pending_phase(move || current.get() == ControlState::Pending, true);
     let clickable = move || ctrl.clickable();
     let toggle = move || ctrl.toggle(on_toggle.as_ref());
 
@@ -74,7 +74,7 @@ pub fn AsyncSwitch(
             data-state=move || visual.state.get()
             data-result=move || visual.result.get()
             data-fading=move || visual.fading.get().then_some("")
-            data-spinner=move || show_spinner.get().then_some("")
+            data-spinner=move || (phase.get() == Some(PendingPhase::Spin)).then_some("")
             on:pointerdown=move |ev| {
                 if clickable() {
                     press.down();
@@ -91,18 +91,18 @@ pub fn AsyncSwitch(
             }
         >
             <span class="op-switch-thumb">
-                {move || {
-                    if show_spinner.get() {
-                        pending_spinner("switch", SPINNER_SIZE, loading_label)
-                    } else {
+                {pending_swap(
+                    phase,
+                    move || pending_spinner("switch", SPINNER_SIZE, loading_label),
+                    move || {
                         if content.is_set() { content.run().into_any() } else {
                             let icon = if value.get() { checked_icon } else { unchecked_icon };
                             symbol(icon, ICON_SIZE, None)
                         }
-                    }
-                }}
+                    },
+                )}
             </span>
-            <PendingRun/>
+            <PendingRun phase=phase/>
         </button>
     }
 }

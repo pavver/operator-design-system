@@ -1,0 +1,11 @@
+date = "2026-12-06T13:00:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "The spinner appears at once in place of the icon; after `pending_handoff_delay` (`500 ms`) it fades out over `pending_handoff` (`600 ms`) while the icon returns and the running segment, now inside the border with the spinner stroke, fades in (see docs/foundations/states.md, Pending hand-off). Replaces the delayed spinner."
+check = "Open LauncherTile, set the simulated latency to 3000 ms and trigger an async tile: the spinner first, then the cross-fade to the running segment inside the border. At 150 ms only the spinner, then the result."
+
+[uk]
+summary = "Спінер одразу з’являється на місці піктограми; через `pending_handoff_delay` (`500 ms`) він згасає протягом `pending_handoff` (`600 ms`), а піктограма повертається, і проявляється рухомий сегмент, тепер усередині рамки товщиною спінера (див. docs/foundations/states.md, «Передача очікування»). Замінює спінер із затримкою."
+check = "Відкрийте LauncherTile, встановіть затримку симуляції 3000 мс і запустіть дію: спершу спінер, потім плавна зміна рухомим сегментом усередині рамки. За 150 мс — лише спінер, потім результат."

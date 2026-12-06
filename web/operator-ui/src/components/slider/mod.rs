@@ -2,7 +2,7 @@
 
 use crate::core::{
     AsyncAction, ControlState, JobToken, Metric, PendingRun, Slot, root_class, root_style,
-    sleep_ms, ui_icon, ui_text, use_pending_indicator, use_state_visual,
+    sleep_ms, ui_icon, ui_text, use_pending_phase, use_state_visual,
 };
 use leptos::prelude::*;
 use leptos::task::spawn_local;
@@ -10,7 +10,7 @@ use operator_ui_tokens::{Icon as IconData, icons, motion};
 use std::time::Duration;
 use wasm_bindgen::JsCast;
 
-use crate::core::glyph::{pending_spinner, symbol};
+use crate::core::glyph::{pending_spinner, pending_swap, symbol};
 
 const ICON_SIZE: &str = "var(--op-slider-icon-size, var(--op-dim-icon-xsmall))";
 const SPINNER_SIZE: &str = "var(--op-slider-spinner-size, calc(var(--op-du) * 3))";
@@ -142,7 +142,7 @@ pub fn Slider(
     });
     let thumb_visual = use_state_visual(thumb_state);
     let tone = use_state_visual(current);
-    let show_spinner = use_pending_indicator(move || current.get() == ControlState::Pending);
+    let phase = use_pending_phase(move || current.get() == ControlState::Pending, true);
 
     let fraction = Signal::derive(move || {
         if max > min {
@@ -327,7 +327,7 @@ pub fn Slider(
                             })
                             .collect_view()
                     }}
-                    <PendingRun/>
+                    <PendingRun phase=phase/>
                 </div>
                 <div class="op-slider-thumb-slot" style:left=move || format!("{}%", fraction.get() * 100.0)>
                     <div
@@ -342,14 +342,15 @@ pub fn Slider(
                             data-result=move || tone.result.get()
                             data-fading=move || tone.fading.get().then_some("")
                         >
-                            {move || match current.get() {
-                                ControlState::Pending if show_spinner.get() => {
-                                    pending_spinner("slider", SPINNER_SIZE, loading_label)
-                                }
-                                ControlState::Success => symbol(success_icon, ICON_SIZE, Some(success_label)),
-                                ControlState::Error => symbol(error_icon, ICON_SIZE, Some(error_label)),
-                                _ => if thumb.is_set() { thumb.run().into_any() } else { view! { <span class="op-slider-dot"></span> }.into_any() },
-                            }}
+                            {pending_swap(
+                                phase,
+                                move || pending_spinner("slider", SPINNER_SIZE, loading_label),
+                                move || match current.get() {
+                                    ControlState::Success => symbol(success_icon, ICON_SIZE, Some(success_label)),
+                                    ControlState::Error => symbol(error_icon, ICON_SIZE, Some(error_label)),
+                                    _ => if thumb.is_set() { thumb.run().into_any() } else { view! { <span class="op-slider-dot"></span> }.into_any() },
+                                },
+                            )}
                         </span>
                     </div>
                     <Show when=move || tooltip.get()>

@@ -20,7 +20,7 @@ Do not use `LauncherTile` for inline form triggers or toolbars; use [ActionButto
 ## Behavior
 
 * Clicking the tile fires `on_click` or runs `on_async_click`.
-* While an async action runs, the tile follows [States](../foundations/states.md): the state border shows the running segment, and after the delay the [delayed spinner](../foundations/states.md#delayed-spinner) replaces the icon at the icon size; the label stays.
+* While an async action runs, the tile follows [States](../foundations/states.md): the spinner replaces the icon at the icon size and then [hands over](../foundations/states.md#pending-hand-off) to the running segment while the icon returns; the label stays.
 * The result flashes the border and replaces the icon with the success or error icon in its tone, then the tile returns to rest.
 * `loading` shows the tile as pending from outside.
 * Supports keyboard navigation via `Enter` and `Space`.

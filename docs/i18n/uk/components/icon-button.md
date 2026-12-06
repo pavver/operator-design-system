@@ -23,7 +23,7 @@
 | `Idle` | `surface` | `icon` |
 | `Pressed` | `pressed` | `icon` |
 | `Selected` | `selection` | `icon` |
-| `Pending` | `surface` | Рухомий контур; піктограма, потім [спінер із затримкою](../foundations/states.md#delayed-spinner) розміром із піктограму |
+| `Pending` | `surface` | Спінер розміром із піктограму, потім піктограма або `pending_content` з рухомим сегментом після [передачі](../foundations/states.md#pending-hand-off) |
 | `Success` | `success` на 15% | `check` у кольорі `success` |
 | `Error` | `error` на 15% | `close` у кольорі `error` |
 | `Disabled` | `disabled_surface` | `icon_disabled` |
@@ -80,6 +80,7 @@
 | `leading` | слот | немає | Перед типовим вмістом. |
 | `trailing` | слот | немає | Після типового вмісту. |
 | `content` | слот | немає | Замінює типовий текст або піктограму; зворотний зв’язок очікування та результату зберігає пріоритет. |
+| `pending_content` | slot | немає | Замінює піктограму під час очікування, від моменту [передачі](../foundations/states.md#pending-hand-off). |
 | `loading_label` | реактивний string | `icon-button.loading` | Перевизначення рядка; див. Рядки. |
 | `success_label` | реактивний string | `icon-button.success` | Перевизначення рядка; див. Рядки. |
 | `error_label` | реактивний string | `icon-button.error` | Перевизначення рядка; див. Рядки. |
@@ -126,6 +127,7 @@ ActionButton та IconButton спільно використовують змі�
 | `leading` | Перед типовим вмістом. |
 | `trailing` | Після типового вмісту. |
 | `content` | Замінює типовий текст або піктограму; зворотний зв’язок очікування та результату зберігає пріоритет. |
+| `pending_content` | Замінює піктограму під час очікування, від моменту передачі. |
 
 ### Рядки
 

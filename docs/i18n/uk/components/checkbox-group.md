@@ -33,7 +33,7 @@
 | Невибрана | `surface` | `text_primary`, 500; піктограма в `icon` | `border` | Порожній бокс із контуром `border` |
 | Вибрана | `accent` на 15% | `accent`, 700; піктограма в `accent` | `accent` із товщиною 1.5x | Бокс `accent` із галочкою `accent` |
 | Натиснута | `pressed` | — | `border_strong` | — |
-| `Pending` | — | — | Рухомий сегмент | [спінер із затримкою](../foundations/states.md#delayed-spinner) |
+| `Pending` | — | — | Рухомий сегмент після [передачі](../foundations/states.md#pending-hand-off) | спінер, потім позначка |
 | `Success` / `Error` | — | — | Пульсівний контур результату | Галочка в кольорі результату |
 
 ## Поведінка

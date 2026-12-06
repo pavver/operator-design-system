@@ -2,15 +2,15 @@
 
 use crate::components::tooltip::{InsideTooltip, Tooltip};
 use crate::core::{
-    ActionResult, AsyncAction, ButtonVariant, ControlState, JobToken, Metric, PendingRun, Press,
-    Slot, link_state, root_class, root_style, sleep_ms, spawn_ripple, ui_icon, ui_text,
-    use_pending_indicator, use_state_visual,
+    ActionResult, AsyncAction, ButtonVariant, ControlState, JobToken, Metric, PendingPhase,
+    PendingRun, Press, Slot, link_state, root_class, root_style, sleep_ms, spawn_ripple, ui_icon,
+    ui_text, use_pending_phase, use_state_visual,
 };
 use leptos::prelude::*;
 use leptos::task::spawn_local;
 use operator_ui_tokens::{Icon as IconData, icons, motion};
 
-use crate::core::glyph::{pending_spinner, symbol};
+use crate::core::glyph::{pending_spinner, pending_swap, symbol};
 
 const ICON_SIZE: &str = "var(--op-button-icon-size, var(--op-dim-icon-small))";
 
@@ -46,6 +46,9 @@ pub fn IconButton(
     #[prop(optional, into)] leading: Slot,
     #[prop(optional, into)] trailing: Slot,
     #[prop(optional, into)] content: Slot,
+    /// Replaces the icon while pending, once the spinner has handed over to the border segment.
+    #[prop(optional, into)]
+    pending_content: Slot,
     #[prop(optional, into)] loading_label: MaybeProp<String>,
     #[prop(optional, into)] success_label: MaybeProp<String>,
     #[prop(optional)] success_icon: Option<IconData>,
@@ -137,7 +140,7 @@ pub fn IconButton(
             local.get()
         }
     });
-    let show_spinner = use_pending_indicator(move || current.get() == ControlState::Pending);
+    let phase = use_pending_phase(move || current.get() == ControlState::Pending, true);
     let visual = use_state_visual(current);
     let clickable = move || has_action && enabled.get() && current.get() != ControlState::Pending;
 
@@ -197,17 +200,21 @@ pub fn IconButton(
                 }
             }
         >
-            {move || {
-                let s = current.get();
-                if show_spinner.get() {
-                    pending_spinner("button", ICON_SIZE, loading_label)
-                } else if s.is_result() && show_flash.get() {
-                    if s == ControlState::Success { symbol(success_icon, ICON_SIZE, Some(success_label)) } else { symbol(error_icon, ICON_SIZE, Some(error_label)) }
-                } else {
-                    label_content().into_any()
-                }
-            }}
-            <PendingRun/>
+            {pending_swap(
+                phase,
+                move || pending_spinner("button", ICON_SIZE, loading_label),
+                move || {
+                    let s = current.get();
+                    if phase.get() == Some(PendingPhase::Run) && pending_content.is_set() {
+                        pending_content.run().into_any()
+                    } else if s.is_result() && show_flash.get() {
+                        if s == ControlState::Success { symbol(success_icon, ICON_SIZE, Some(success_label)) } else { symbol(error_icon, ICON_SIZE, Some(error_label)) }
+                    } else {
+                        label_content().into_any()
+                    }
+                },
+            )}
+            <PendingRun phase=phase/>
         </button>
     };
     with_tooltip(button.into_any())

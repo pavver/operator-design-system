@@ -5,9 +5,10 @@ use crate::components::popover::{Placement, Popover, PopoverAnchor};
 use crate::components::primitives::{Icon, ProgressIndicator};
 mod field_list;
 pub(super) mod portal_style;
+use crate::core::glyph::pending_swap;
 use crate::core::{
     ControlState, Metric, Press, ScopedSlot, Slot, root_class, root_style, spawn_ripple, ui_icon,
-    ui_text, use_pending_indicator,
+    ui_text, use_pending_phase,
 };
 pub(crate) use field_list::{FieldList, FieldListHandle};
 use leptos::prelude::*;
@@ -101,7 +102,7 @@ pub fn DropdownMenu(
         Metric::du("--op-field-trigger-gap", trigger_gap),
     ]);
     let custom_style = Signal::derive(root_style(metrics, style));
-    let show_spinner = use_pending_indicator(move || external.get() == ControlState::Pending);
+    let phase = use_pending_phase(move || external.get() == ControlState::Pending, true);
     let clickable = move || {
         enabled.get()
             && !matches!(
@@ -138,7 +139,7 @@ pub fn DropdownMenu(
             <div class="op-dropdown-anchor" node_ref=anchor_ref>
                 <Field state=border_state label=label hint=hint error=error variant=variant
                     prepend=prepend append=append before=before after=after label_slot=label_slot hint_slot=hint_slot
-                    box_class="op-dropdown-box" pending_run=true
+                    box_class="op-dropdown-box" pending_run=true pending_phase=phase
                 >
                 <button
                     type="button"
@@ -170,22 +171,20 @@ pub fn DropdownMenu(
                     }
                 >
                     <span class="op-dropdown-value">{move || selected.get()}</span>
-                    {move || {
-                        if show_spinner.get() {
-                            view! {
-                                <span class="op-pending-indicator op-dropdown-spinner">
-                                    <ProgressIndicator size=dim::ICON_SMALL stroke=dim::SPINNER_STROKE
-                                        color="var(--op-field-pending, var(--op-pending))"
-                                        attr:aria-label=move || loading_label.get()
-                                        attr:style="width:var(--op-field-spinner-size, var(--op-dim-icon-small));height:var(--op-field-spinner-size, var(--op-dim-icon-small));"/>
-                                </span>
-                            }
-                                .into_any()
-                        } else {
-                            view! { <span class="op-dropdown-arrow"><Icon icon=icon.get() size=dim::ICON_FIELD attr:style="width:var(--op-field-icon-size, var(--op-dim-icon-field));height:var(--op-field-icon-size, var(--op-dim-icon-field));"/></span> }
-                                .into_any()
+                    {pending_swap(
+                        phase,
+                        move || view! {
+                            <span class="op-pending-indicator op-dropdown-spinner">
+                                <ProgressIndicator size=dim::ICON_SMALL stroke=dim::SPINNER_STROKE
+                                    color="var(--op-field-pending, var(--op-pending))"
+                                    attr:aria-label=move || loading_label.get()
+                                    attr:style="width:var(--op-field-spinner-size, var(--op-dim-icon-small));height:var(--op-field-spinner-size, var(--op-dim-icon-small));"/>
+                            </span>
                         }
-                    }}
+                            .into_any(),
+                        move || view! { <span class="op-dropdown-arrow"><Icon icon=icon.get() size=dim::ICON_FIELD attr:style="width:var(--op-field-icon-size, var(--op-dim-icon-field));height:var(--op-field-icon-size, var(--op-dim-icon-field));"/></span> }
+                            .into_any(),
+                    )}
                 </button>
                 </Field>
                 <Popover family="dropdown-menu" default_transition=crate::core::GROW_FROM_ANCHOR dismiss_on_scroll=true node_ref=popup_ref open=expanded anchor=anchor placement=Placement::BelowStretch class="op-dropdown-menu" role="listbox">

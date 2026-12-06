@@ -38,22 +38,27 @@ It is layered as follows, from bottom to top:
    A 2x stroke outline in the result color.
    Its alpha oscillates between `0.55` and `1.0` with a `400 ms` half period for as long as the result state lasts.
 4. **Pending segment.**
-   A segment covering 25% of the perimeter, drawn at 1.5x stroke in `pending`.
-   It runs clockwise and completes one lap in `2000 ms`.
-   The base outline stays visible underneath it.
+   A segment covering 25% of the perimeter, drawn in `pending` with the spinner stroke (`spinner_stroke`).
+   It runs clockwise inside the base outline and completes one lap in `2000 ms`.
+   The base outline stays visible around it, and the segment never touches the page outside the control.
 
-### Delayed spinner
+### Pending hand-off
 
-The running segment starts immediately and is the primary confirmation that the action was accepted.
-Controls that also show a spinner inside use the shared `PendingIndicator` (see [primitives.md](../components/primitives.md#pendingindicator)).
+A control shows one pending indicator at a time: first a spinner, then the pending segment.
 
-* The spinner appears only after `Pending` has lasted `pending_indicator_delay` (`700 ms`).
-* Until then the control keeps its regular content (label, icon, check mark, thumb).
-* Fast requests therefore show only the running segment followed by the result pulse, never two competing animations.
-* Once shown, the spinner fades in over `pending_indicator_fade` (`200 ms`), linear.
-* Leaving `Pending` removes the spinner immediately and resets the delay.
+1. On entering `Pending`, a control with its own element (label, icon, check mark, radio dot, thumb, arrow) shows the spinner in place of that element at once.
+   The border shows only the base outline.
+2. After `pending_handoff_delay` (`500 ms`) the spinner fades out over `pending_handoff` (`600 ms`), linear, while the element and the pending segment fade in.
+3. The segment runs until the result; the element stays visible.
+4. A request faster than `pending_handoff_delay` shows only the spinner, then the result pulse.
+
+* Leaving `Pending` removes the spinner and the segment at once and resets the delay.
 * Repeated `Pending` writes, such as consecutive Stepper clicks, do not restart the delay.
-* The spinner rotation (`spinner_lap`) is independent of the segment lap.
+* The spinner turns at `spinner_lap`; the segment at `pending_lap`.
+* Buttons accept `pending_content`, shown in place of their label or icon from the hand-off on.
+* A control with no element to replace (Field and the controls built on it, Knob, RangeSlider, Form, Uploader, Dialog) shows the segment at once.
+* On a filled control, such as a `Primary` button, the spinner and the segment take the content color.
+* The shared building blocks are `use_pending_phase`, `pending_swap` and `PendingRun` in `core`.
 
 ### Result exit
 

@@ -23,7 +23,7 @@ Square button that shows only an icon and supports synchronous and async clicks.
 | `Idle` | `surface` | `icon` |
 | `Pressed` | `pressed` | `icon` |
 | `Selected` | `selection` | `icon` |
-| `Pending` | `surface` | Running border; icon, then the [delayed spinner](../foundations/states.md#delayed-spinner) at the icon size |
+| `Pending` | `surface` | The spinner at the icon size, then the icon or `pending_content` with the running segment after the [hand-off](../foundations/states.md#pending-hand-off) |
 | `Success` | `success` at 15% | `check` in `success` |
 | `Error` | `error` at 15% | `close` in `error` |
 | `Disabled` | `disabled_surface` | `icon_disabled` |
@@ -80,6 +80,7 @@ Use it when the press opens a page or an external resource rather than running a
 | `leading` | slot | none | Before the default content. |
 | `trailing` | slot | none | After the default content. |
 | `content` | slot | none | Replaces the default text or icon; pending and result feedback keep priority. |
+| `pending_content` | slot | none | Replaces the icon while pending, from the [hand-off](../foundations/states.md#pending-hand-off) on. |
 | `loading_label` | reactive string | `icon-button.loading` | String override; see Strings. |
 | `success_label` | reactive string | `icon-button.success` | String override; see Strings. |
 | `error_label` | reactive string | `icon-button.error` | String override; see Strings. |
@@ -126,6 +127,7 @@ The existing numeric size props keep their names and DU meaning and now also acc
 | `leading` | Before the default content. |
 | `trailing` | After the default content. |
 | `content` | Replaces the default text or icon; pending and result feedback keep priority. |
+| `pending_content` | Replaces the icon while pending, from the hand-off on. |
 
 ### Strings
 

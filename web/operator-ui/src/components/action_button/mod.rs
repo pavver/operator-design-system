@@ -1,7 +1,7 @@
 //! Asynchronous action button.
 
 use crate::core::{
-    AsyncAction, ButtonVariant, ControlState, JobToken, Metric, PendingMorph, PendingPhase, Press,
+    AsyncAction, ButtonVariant, ControlState, JobToken, Metric, PendingPhase, PendingRun, Press,
     Slot, link_state, root_class, root_style, sleep_ms, spawn_ripple, ui_icon, ui_text,
     use_pending_phase, use_state_visual,
 };
@@ -9,7 +9,7 @@ use leptos::prelude::*;
 use leptos::task::spawn_local;
 use operator_ui_tokens::{Icon as IconData, icons, motion};
 
-use crate::core::glyph::symbol;
+use crate::core::glyph::{pending_spinner, pending_swap, symbol};
 
 const ICON_SIZE: &str = "var(--op-button-icon-size, var(--op-dim-icon-small))";
 
@@ -224,23 +224,23 @@ pub fn ActionButton(
                     {pending_content.is_set().then(|| view! { <span>{pending_content.run()}</span> })}
                 </span>
                 <span class="op-btn-content">
-                    {move || {
-                        let s = current.get();
-                        match phase.get() {
-                            Some(PendingPhase::Spin) => ().into_any(),
-                            Some(PendingPhase::Run) => {
-                                let shown = if pending_content.is_set() { pending_content.run() } else { Some(label().into_any()) };
-                                view! { <span class="op-morph-content">{shown}</span> }.into_any()
-                            }
-                            _ if s.is_result() && show_flash.get() => {
+                    {pending_swap(
+                        phase,
+                        move || pending_spinner("button", ICON_SIZE, loading_label),
+                        move || {
+                            let s = current.get();
+                            if phase.get() == Some(PendingPhase::Run) && pending_content.is_set() {
+                                pending_content.run().into_any()
+                            } else if s.is_result() && show_flash.get() {
                                 if s == ControlState::Success { symbol(success_icon, ICON_SIZE, Some(success_label)) } else { symbol(error_icon, ICON_SIZE, Some(error_label)) }
+                            } else {
+                                label().into_any()
                             }
-                            _ => label().into_any(),
-                        }
-                    }}
+                        },
+                    )}
                 </span>
             </span>
-            <PendingMorph phase=phase label=loading_label/>
+            <PendingRun phase=phase/>
         </button>
     }
     .into_any()

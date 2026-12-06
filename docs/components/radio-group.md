@@ -28,7 +28,7 @@ The circle is the universal sign of a single choice and separates the radio from
 | Unselected | `border` outline, no dot. |
 | Selected | `accent` at 15%, `accent` outline at 1.5x stroke, `accent` dot; the label keeps its color, as in [Checkbox](checkbox.md). |
 | Pressed | `border_strong` outline. |
-| Pending | Pending segment on the target border; the [delayed spinner](../foundations/states.md#delayed-spinner) in the target mark. |
+| Pending | The spinner in the target mark, then the dot and the pending segment on its border after the [hand-off](../foundations/states.md#pending-hand-off). |
 | Success / Error | Result pulse on the target mark for `result_hold` (`800 ms`). |
 | Disabled | Disabled colors, no interaction. |
 
@@ -36,7 +36,7 @@ The circle is the universal sign of a single choice and separates the radio from
 
 * Without an async handler the selection changes at once.
 * With an async handler the value commits only after success, like [AsyncSwitch](switch.md):
-  1. The target mark shows the pending segment and later the [delayed spinner](../foundations/states.md#delayed-spinner); the old option stays selected.
+  1. The target mark shows the spinner and then [hands over](../foundations/states.md#pending-hand-off) to the pending segment; the old option stays selected.
   2. On success the dot moves to the target, which pulses green.
   3. On error the dot stays, the target pulses red.
 * While a request is pending the whole group ignores new choices.

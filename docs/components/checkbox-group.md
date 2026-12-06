@@ -33,7 +33,7 @@ Vertical list of full-width selectable tiles; each tile saves its own selection 
 | Unselected | `surface` | `text_primary`, 500; icon in `icon` | `border` | Empty box with `border` outline |
 | Selected | `accent` at 15% | `accent`, 700; icon in `accent` | `accent` at 1.5x | `accent` box with `accent` check |
 | Pressed | `pressed` | — | `border_strong` | — |
-| `Pending` | — | — | Running segment | the [delayed spinner](../foundations/states.md#delayed-spinner) |
+| `Pending` | — | — | Running segment after the [hand-off](../foundations/states.md#pending-hand-off) | the spinner, then the mark |
 | `Success` / `Error` | — | — | Pulsing result outline | Check in the result color |
 
 ## Behavior

@@ -25,7 +25,8 @@ Small building blocks used by other components.
 * Fades in over `pending_indicator_fade` (`200 ms`).
 * Gated by `use_pending_indicator`, which turns `true` once `Pending` has lasted `pending_indicator_delay` (`700 ms`).
 * Replacing its visual changes the spinner in every control at once.
-* Behavior is defined in [states.md](../foundations/states.md#delayed-spinner).
+* Controls show it in place of their own element and [hand it off](../foundations/states.md#pending-hand-off) to the running segment through `use_pending_phase` and `pending_swap`.
+* `use_pending_indicator` remains for custom controls that need a delayed spinner of their own.
 
 ## Divider
 

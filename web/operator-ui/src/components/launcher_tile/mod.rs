@@ -1,10 +1,10 @@
 //! Square launcher tile for dashboards and application grids: LauncherTile.
 
-use crate::core::glyph::{pending_spinner, symbol};
+use crate::core::glyph::{pending_spinner, pending_swap, symbol};
 use crate::core::{
-    AsyncAction, ControlState, JobToken, Metric, PendingRun, Press, Slot, join_action_scope,
-    link_state, root_class, root_style, sleep_ms, spawn_ripple, ui_icon, ui_text,
-    use_pending_indicator, use_state_visual,
+    AsyncAction, ControlState, JobToken, Metric, PendingPhase, PendingRun, Press, Slot,
+    join_action_scope, link_state, root_class, root_style, sleep_ms, spawn_ripple, ui_icon,
+    ui_text, use_pending_phase, use_state_visual,
 };
 use leptos::prelude::*;
 use leptos::task::spawn_local;
@@ -17,7 +17,6 @@ const ICON_SIZE: &str = "var(--op-launcher-tile-icon-size, var(--op-dim-icon-xla
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Glyph {
     Icon,
-    Spinner,
     Success,
     Error,
 }
@@ -126,22 +125,28 @@ pub fn LauncherTile(
 
     let full_style = root_style(root_metrics, style);
     let glyph = RwSignal::new(Glyph::Icon);
+    let phase = RwSignal::new(None::<PendingPhase>);
     let has_icon = icon.is_some() || icon_slot.is_set();
+    // The icon area also appears without an icon while the spinner or a result needs it.
+    let show_area =
+        Memo::new(move |_| has_icon || phase.get().is_some() || glyph.get() != Glyph::Icon);
     let icon_area = move || {
-        let g = glyph.get();
-        if g == Glyph::Icon && !has_icon {
-            return None;
-        }
-        let shown = match g {
-            Glyph::Spinner => pending_spinner("launcher-tile", ICON_SIZE, loading_label),
-            Glyph::Success => symbol(success_icon, ICON_SIZE, Some(success_label)),
-            Glyph::Error => symbol(error_icon, ICON_SIZE, Some(error_label)),
-            Glyph::Icon => icon_slot
-                .run()
-                .or_else(|| icon.map(|ic| symbol(Signal::stored(ic), ICON_SIZE, None)))
-                .unwrap_or_else(|| ().into_any()),
-        };
-        Some(view! { <div class="op-launcher-tile-icon">{shown}</div> })
+        show_area.get().then(|| {
+            let icon_slot = icon_slot.clone();
+            let shown = pending_swap(
+                phase.into(),
+                move || pending_spinner("launcher-tile", ICON_SIZE, loading_label),
+                move || match glyph.get() {
+                    Glyph::Success => symbol(success_icon, ICON_SIZE, Some(success_label)),
+                    Glyph::Error => symbol(error_icon, ICON_SIZE, Some(error_label)),
+                    Glyph::Icon => icon_slot
+                        .run()
+                        .or_else(|| icon.map(|ic| symbol(Signal::stored(ic), ICON_SIZE, None)))
+                        .unwrap_or_else(|| ().into_any()),
+                },
+            );
+            view! { <div class="op-launcher-tile-icon">{shown}</div> }
+        })
     };
     let inner_view = move || {
         if content_slot.is_set() {
@@ -229,13 +234,12 @@ pub fn LauncherTile(
         });
 
         let visual = use_state_visual(current);
-        let show_spinner = use_pending_indicator(move || current.get() == ControlState::Pending);
+        let pending_phase = use_pending_phase(move || current.get() == ControlState::Pending, true);
+        Effect::new(move |_| phase.set(pending_phase.get()));
         // The spinner and the result flash replace the icon, as in the other buttons.
         Effect::new(move |_| {
             let s = current.get();
-            glyph.set(if show_spinner.get() {
-                Glyph::Spinner
-            } else if show_flash.get() && s == ControlState::Success {
+            glyph.set(if show_flash.get() && s == ControlState::Success {
                 Glyph::Success
             } else if show_flash.get() && s == ControlState::Error {
                 Glyph::Error
@@ -303,7 +307,7 @@ pub fn LauncherTile(
                 {badge_slot.is_set().then(|| view! {
                     <div class="op-launcher-tile-badge">{badge_slot.run()}</div>
                 })}
-                <PendingRun/>
+                <PendingRun phase=pending_phase/>
             </button>
         }
         .into_any()

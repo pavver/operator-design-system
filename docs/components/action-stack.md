@@ -32,7 +32,7 @@ Unlike [Menu](menu.md), whose items are commands that close the menu on selectio
   * a stack to the left or right falls back below, then above, when it fits on neither of those sides;
   * it shifts along the trigger near a screen edge;
   * when it fits nowhere, it takes the roomier of above and below and scrolls with the library [Scrollbar](scrollbar.md).
-* While open, clicking an action runs it: the action and the trigger show [Pending](../foundations/states.md) (running segment, then the delayed spinner) and the other actions are blocked.
+* While open, clicking an action runs it: the action and the trigger show [Pending](../foundations/states.md) (the spinner, then the running segment after the [hand-off](../foundations/states.md#pending-hand-off)) and the other actions are blocked.
 * While the action runs, the stack stays open: presses outside, Escape and scrolling do not close it, and it follows the trigger.
 * Success flashes on the action and then closes the layer; an error flashes and keeps it open.
 * Actions close when disabled, when clicking outside, or when the page or another container scrolls; scrolling the stack itself keeps it open.

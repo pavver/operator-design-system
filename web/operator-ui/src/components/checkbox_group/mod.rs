@@ -2,14 +2,14 @@
 
 use crate::core::{
     AsyncAction, ControlState, JobToken, Metric, PendingRun, Press, ScopedSlot, Slot, root_class,
-    root_style, sleep_ms, spawn_ripple, ui_icon, ui_text, use_pending_indicator, use_state_visual,
+    root_style, sleep_ms, spawn_ripple, ui_icon, ui_text, use_pending_phase, use_state_visual,
 };
 use leptos::prelude::*;
 use leptos::task::spawn_local;
 use operator_ui_tokens::{Icon as IconData, dim, icons, motion};
 use std::collections::HashMap;
 
-use crate::core::glyph::{pending_spinner, symbol};
+use crate::core::glyph::{pending_spinner, pending_swap, symbol};
 
 const MARK_SIZE: &str = "var(--op-checkbox-group-mark-size, var(--op-dim-icon-small))";
 const ITEM_ICON_SIZE: &str = "var(--op-checkbox-group-item-icon-size, var(--op-checkbox-group-default-icon-size, var(--op-dim-icon-small)))";
@@ -155,8 +155,7 @@ pub fn CheckboxGroup(
             });
             let visual = use_state_visual(border_state);
             let tone = use_state_visual(item_state);
-            let show_spinner =
-                use_pending_indicator(move || item_state.get() == ControlState::Pending);
+            let phase = use_pending_phase(move || item_state.get() == ControlState::Pending, true);
             let clickable = move || item_state.get() != ControlState::Pending;
             let click = move || {
                 let request = job.next();
@@ -214,18 +213,14 @@ pub fn CheckboxGroup(
                             data-result=move || tone.result.get()
                             data-fading=move || tone.fading.get().then_some("")
                         >
-                            {move || {
-                                if show_spinner.get() {
-                                    pending_spinner("checkbox-group", MARK_SIZE, loading_label)
-                                } else if is_selected.get() {
-                                    symbol(checked_icon, MARK_SIZE, None)
-                                } else {
-                                    ().into_any()
-                                }
-                            }}
+                            {pending_swap(
+                                phase,
+                                move || pending_spinner("checkbox-group", MARK_SIZE, loading_label),
+                                move || if is_selected.get() { symbol(checked_icon, MARK_SIZE, None) } else { ().into_any() },
+                            )}
                         </span>
                     </span>
-                    <PendingRun/>
+                    <PendingRun phase=phase/>
                 </button>
             }
         })

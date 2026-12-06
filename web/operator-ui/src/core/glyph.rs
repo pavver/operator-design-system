@@ -3,6 +3,7 @@
 //! Icons follow the inherited family metrics and localized accessible names.
 //! The pending spinner reads the family's own variables first
 //! (`--op-<family>-pending`, `--op-<family>-spinner-stroke`) and falls back to the shared tokens.
+use super::PendingPhase;
 use leptos::prelude::*;
 use operator_ui_tokens::Icon as IconData;
 
@@ -33,6 +34,22 @@ pub fn pending_spinner(family: &'static str, size: &'static str, label: Signal<S
                 style:width=size style:height=size>
                 <circle cx="50%" cy="50%" r=radius pathLength="100" stroke=colour stroke-width=stroke></circle>
             </svg>
+        </span>
+    }
+    .into_any()
+}
+
+/// Shows `spinner` in place of `content` while `phase` is [`PendingPhase::Spin`], then
+/// cross-fades back to `content` at the hand-off; both share one cell, so the size is stable.
+pub fn pending_swap(
+    phase: Signal<Option<PendingPhase>>,
+    spinner: impl Fn() -> AnyView + Send + Sync + 'static,
+    content: impl Fn() -> AnyView + Send + Sync + 'static,
+) -> AnyView {
+    view! {
+        <span class="op-pending-swap" data-phase=move || phase.get().map(PendingPhase::as_str)>
+            <span class="op-pending-swap-spin">{move || phase.get().is_some().then(&spinner)}</span>
+            <span class="op-pending-swap-content">{content}</span>
         </span>
     }
     .into_any()

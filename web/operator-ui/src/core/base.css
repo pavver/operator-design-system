@@ -86,7 +86,7 @@
 /* Reduced motion: collapse every animation except the running pending indicators. */
 @media (prefers-reduced-motion: reduce) {
   .op-root *, .op-root *::before, .op-root *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
-  .op-root .op-spinner, .op-root .op-run rect, .op-root .op-morph rect { animation-duration: 2s !important; animation-iteration-count: infinite !important; }
+  .op-root .op-spinner, .op-root .op-run rect { animation-duration: 2s !important; animation-iteration-count: infinite !important; }
   /* Transitions are already resolved for reduced motion (fades kept); keep their duration. */
   .op-root [data-op-tr] { animation-duration: var(--op-tr-duration) !important; }
 }

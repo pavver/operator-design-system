@@ -2,13 +2,13 @@
 
 use crate::core::{
     AsyncAction, ControlState, JobToken, Metric, PendingRun, Press, ScopedSlot, Slot, root_class,
-    root_style, sleep_ms, spawn_ripple, ui_text, use_pending_indicator, use_state_visual,
+    root_style, sleep_ms, spawn_ripple, ui_text, use_pending_phase, use_state_visual,
 };
 use leptos::prelude::*;
 use leptos::task::spawn_local;
 use operator_ui_tokens::Icon as IconData;
 
-use crate::core::glyph::{pending_spinner, symbol};
+use crate::core::glyph::{pending_spinner, pending_swap, symbol};
 
 const ICON_SIZE: &str = "var(--op-segmented-control-icon-size, var(--op-dim-icon-small))";
 
@@ -86,6 +86,7 @@ pub fn SegmentedControl(
     let count = items.len().max(1);
     let job = JobToken::new();
     let pending_index = RwSignal::new(None::<usize>);
+    let run_phase = use_pending_phase(move || pending_index.get().is_some(), true);
     let feedback = RwSignal::new(ControlState::Idle);
     let is_async = on_select.is_some();
     let on_select = StoredValue::new(on_select);
@@ -141,7 +142,7 @@ pub fn SegmentedControl(
             let press = Press::new();
             let is_selected = move || target.get() == index;
             let busy = move || pending_index.get().is_some();
-            let show_spinner = use_pending_indicator(move || pending_index.get() == Some(index));
+            let phase = use_pending_phase(move || pending_index.get() == Some(index), true);
             let tone = move || {
                 if !enabled.get() {
                     "disabled"
@@ -180,10 +181,10 @@ pub fn SegmentedControl(
                         }
                     }
                 >
-                    {move || {
-                        if show_spinner.get() {
-                            pending_spinner("segmented-control", ICON_SIZE, loading_label)
-                        } else {
+                    {pending_swap(
+                        phase,
+                        move || pending_spinner("segmented-control", ICON_SIZE, loading_label),
+                        move || {
                             let item = item.clone();
                             if let Some(slot) = option { return slot.run(item); }
                             view! {
@@ -193,8 +194,8 @@ pub fn SegmentedControl(
                                 </span>
                             }
                                 .into_any()
-                        }
-                    }}
+                        },
+                    )}
                 </button>
             }
         })
@@ -223,7 +224,7 @@ pub fn SegmentedControl(
                             data-result=move || visual.result.get()
                             data-fading=move || visual.fading.get().then_some("")
                         >
-                            <PendingRun/>
+                            <PendingRun phase=run_phase/>
                         </div>
                     </div>
                 </Show>

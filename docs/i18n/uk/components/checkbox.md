@@ -18,7 +18,7 @@
 | :--- | :--- |
 | Непозначений | `surface`, контур `border`. |
 | Позначений | `accent` із непрозорістю 15%, контур `accent` із товщиною 1.5x, позначка `accent`. |
-| `Pending` | Рухомий сегмент `pending`, позначка залишається, потім її замінює [спінер із затримкою](../foundations/states.md#delayed-spinner). |
+| `Pending` | Спінер одразу замінює позначку; під час [передачі](../foundations/states.md#pending-hand-off) позначка повертається й з’являється рухомий сегмент `pending`. |
 | `Success` | Пульсівний контур `success`; позначка, якщо показана, має колір `success`. |
 | `Error` | Пульсівний контур `error`; відновлена позначка, якщо показана, має колір `error`. |
 | `Disabled` | `disabled_surface`, `disabled_border`, позначка `icon_disabled`, підпис `text_disabled`. |

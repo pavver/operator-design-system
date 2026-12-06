@@ -2,12 +2,12 @@
 
 use crate::core::{
     AsyncAction, ControlState, Metric, PendingRun, Slot, ToggleControl, root_class, root_style,
-    spawn_ripple, ui_icon, ui_text, use_pending_indicator, use_state_visual,
+    spawn_ripple, ui_icon, ui_text, use_pending_phase, use_state_visual,
 };
 use leptos::prelude::*;
 use operator_ui_tokens::{Icon as IconData, icons};
 
-use crate::core::glyph::{pending_spinner, symbol};
+use crate::core::glyph::{pending_spinner, pending_swap, symbol};
 
 const ICON_SIZE: &str = "var(--op-checkbox-icon-size, var(--op-dim-icon-xsmall))";
 const SPINNER_SIZE: &str = "var(--op-checkbox-spinner-size, calc(var(--op-du) * 3))";
@@ -72,7 +72,7 @@ pub fn AsyncCheckbox(
     });
     let visual = use_state_visual(border_state);
     let tone = use_state_visual(current);
-    let show_spinner = use_pending_indicator(move || current.get() == ControlState::Pending);
+    let phase = use_pending_phase(move || current.get() == ControlState::Pending, true);
 
     view! {
         <button
@@ -113,17 +113,13 @@ pub fn AsyncCheckbox(
                     data-result=move || tone.result.get()
                     data-fading=move || tone.fading.get().then_some("")
                 >
-                    {move || {
-                        if show_spinner.get() {
-                            pending_spinner("checkbox", SPINNER_SIZE, loading_label)
-                        } else if value.get() {
-                            symbol(checked_icon, ICON_SIZE, None)
-                        } else {
-                            ().into_any()
-                        }
-                    }}
+                    {pending_swap(
+                        phase,
+                        move || pending_spinner("checkbox", SPINNER_SIZE, loading_label),
+                        move || if value.get() { symbol(checked_icon, ICON_SIZE, None) } else { ().into_any() },
+                    )}
                 </span>
-                <PendingRun/>
+                <PendingRun phase=phase/>
             </span>
             {if label_slot.is_set() { label_slot.run() } else { text.map(|t| view! { <span class="op-checkbox-text">{move || t.get()}</span> }.into_any()) }}
         </button>

@@ -62,7 +62,7 @@ With `keep_flash_icon_on_success`, a success keeps the check icon for the whole 
 
 ### Pending loader
 
-ActionButton prototypes one loader in place of the running border segment and the [delayed spinner](../foundations/states.md#delayed-spinner); other controls keep those until it is adopted.
+ActionButton follows the [pending hand-off](../foundations/states.md#pending-hand-off):
 
 1. On entering `Pending` the loader is a spinner of `icon_small` size and spinner stroke in the center, in place of the label.
 2. After `pending_handoff_delay` (`500 ms`) the spinner fades out over `pending_handoff` (`600 ms`), while a 25% segment with the same stroke width, running inside the `border` one lap per `pending_lap`, and the label or `pending_content` fade in.

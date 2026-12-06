@@ -53,7 +53,7 @@ Track-and-thumb slider with optional discrete steps, a value tooltip, and an asy
 | State | Track | Thumb |
 | :--- | :--- | :--- |
 | `Idle` | `border` outline. | `border` outline, `accent` dot. |
-| `Pending` | Running `pending` segment. | Static outline; dot, then the [delayed spinner](../foundations/states.md#delayed-spinner). |
+| `Pending` | Running `pending` segment from the hand-off. | Static outline; the spinner, then the dot again at the [hand-off](../foundations/states.md#pending-hand-off). |
 | `Success` | Pulsing `success` outline. | Pulsing outline, `check` icon. |
 | `Error` | Pulsing `error` outline. | Pulsing outline, `close` icon. |
 | `Disabled` | `disabled_border`. | `disabled_surface`, no interaction. |

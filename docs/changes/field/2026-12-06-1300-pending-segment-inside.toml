@@ -1,0 +1,11 @@
+date = "2026-12-06T13:00:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "The pending segment runs inside the box outline with the spinner stroke instead of on top of it. New `pending_phase` prop lets a control with a spinner in the field (DropdownMenu) hold the segment until the hand-off; fields without one show the segment at once."
+check = "Open TextField and DropdownMenu with the simulated latency at 3000 ms: the segment runs inside the outline; on DropdownMenu it appears only after the arrow spinner hands over."
+
+[uk]
+summary = "Сегмент очікування біжить усередині контуру поля товщиною спінера, а не поверх контуру. Новий параметр `pending_phase` дає змогу елементу зі спінером у полі (DropdownMenu) притримати сегмент до передачі; поля без спінера показують сегмент одразу."
+check = "Відкрийте TextField і DropdownMenu із затримкою симуляції 3000 мс: сегмент біжить усередині контуру; у DropdownMenu він з’являється лише після передачі від спінера стрілки."

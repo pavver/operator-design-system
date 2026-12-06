@@ -57,7 +57,7 @@ The async variant confirms each selection with a backend and rolls back on error
 ### Async
 
 1. Clicking an item that is not selected moves the indicator to it.
-   The indicator enters `Pending` and the target item keeps its content until the [delayed spinner](../foundations/states.md#delayed-spinner) replaces it.
+   The indicator enters `Pending`, the spinner replaces the target item content at once, and at the [hand-off](../foundations/states.md#pending-hand-off) the content returns while the indicator shows the running segment.
 2. While pending, all items ignore input.
 3. On **success** the selection is committed.
    The indicator and the selected item flash `Success` for `500 ms`, then fade back to the selected look.

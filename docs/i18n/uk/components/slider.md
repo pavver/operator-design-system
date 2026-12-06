@@ -53,7 +53,7 @@
 | Стан | Доріжка | Бігунок |
 | :--- | :--- | :--- |
 | `Idle` | Контур `border`. | Контур `border`, крапка `accent`. |
-| `Pending` | Рухомий сегмент `pending`. | Статичний контур; крапка, потім [спінер із затримкою](../foundations/states.md#delayed-spinner). |
+| `Pending` | Рухомий сегмент `pending` від передачі. | Статичний контур; спінер, потім знову крапка під час [передачі](../foundations/states.md#pending-hand-off). |
 | `Success` | Пульсівний контур `success`. | Пульсівний контур, піктограма `check`. |
 | `Error` | Пульсівний контур `error`. | Пульсівний контур, піктограма `close`. |
 | `Disabled` | `disabled_border`. | `disabled_surface`, без взаємодії. |

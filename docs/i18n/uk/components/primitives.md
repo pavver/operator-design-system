@@ -25,7 +25,8 @@
 * Плавно з'являється за `pending_indicator_fade` (`200 ms`).
 * Керується `use_pending_indicator`, який стає `true`, коли `Pending` триває вже `pending_indicator_delay` (`700 ms`).
 * Заміна його вигляду змінює спінер одразу в усіх елементах керування.
-* Поведінку визначено в [states.md](../foundations/states.md#delayed-spinner).
+* Елементи керування показують його на місці власної частини й [передають](../foundations/states.md#pending-hand-off) роль рухомому сегменту через `use_pending_phase` і `pending_swap`.
+* `use_pending_indicator` лишається для власних елементів керування, яким потрібен окремий спінер із затримкою.
 
 ## Divider
 

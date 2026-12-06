@@ -1,0 +1,11 @@
+date = "2026-12-06T13:00:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "The shared state border draws the pending segment inside the base outline with the spinner stroke (`spinner_stroke`), so it never touches the page. New core parts for the pending hand-off: `use_pending_phase`, `pending_swap` and the `phase` prop of `PendingRun`. `PendingIndicator` is now shown at once in place of a control element and handed off to the segment; `use_pending_indicator` stays for custom controls."
+check = "Open any async control (Knob, RangeSlider, Uploader, Form) with the simulated latency at 3000 ms: the segment runs inside the outline, thicker than before."
+
+[uk]
+summary = "Спільний контур стану малює сегмент очікування всередині базового контуру товщиною спінера (`spinner_stroke`), тож він ніколи не торкається сторінки. Нові частини ядра для передачі очікування: `use_pending_phase`, `pending_swap` і параметр `phase` у `PendingRun`. `PendingIndicator` тепер показується одразу на місці частини елемента й передає роль сегменту; `use_pending_indicator` лишається для власних елементів керування."
+check = "Відкрийте будь-який асинхронний елемент (Knob, RangeSlider, Uploader, Form) із затримкою симуляції 3000 мс: сегмент біжить усередині контуру й товщий, ніж раніше."

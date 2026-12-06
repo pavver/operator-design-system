@@ -64,15 +64,9 @@
 .op-split-button[data-variant] > .op-split-button-toggle .op-icon-btn {
   background-image: linear-gradient(to right, var(--v-separator, transparent) var(--op-dim-border), transparent 0);
 }
-/* The running segment is the same in every variant: `pending` on the edge. On a fill it could
-   match the fill's lightness, so while pending the edge under it turns into a `surface` ring,
-   as on a Standard button. The spinner inside takes the content color. */
-:is(.op-btn, .op-icon-btn):is([data-variant="primary"], [data-variant="danger-solid"])[data-state="pending"],
-.op-split-button:is([data-variant="primary"], [data-variant="danger-solid"]) > .op-split-button-toggle .op-icon-btn[data-state="pending"] {
-  --sb-base: var(--op-button-background, var(--op-surface));
-  --sb-base-w: calc(var(--sb-w) * 1.5);
-}
+/* On a fill the spinner and the running segment take the content color; the segment runs inside
+   the border, so it never meets the page. */
 :is(.op-btn, .op-icon-btn):is([data-variant="primary"], [data-variant="danger-solid"]) .op-spinner circle,
-.op-split-button:is([data-variant="primary"], [data-variant="danger-solid"]) > .op-split-button-toggle .op-icon-btn .op-spinner circle { stroke: var(--v-fg); }
-/* On a fill the morphing loader takes the content color; it stays inside the border, on the fill. */
-.op-btn:is([data-variant="primary"], [data-variant="danger-solid"]) > .op-morph { --op-morph-color: var(--v-fg); }
+.op-split-button:is([data-variant="primary"], [data-variant="danger-solid"]) > .op-split-button-toggle .op-icon-btn .op-spinner circle,
+:is(.op-btn, .op-icon-btn):is([data-variant="primary"], [data-variant="danger-solid"]) > .op-run rect,
+.op-split-button:is([data-variant="primary"], [data-variant="danger-solid"]) > .op-split-button-toggle .op-icon-btn > .op-run rect { stroke: var(--v-fg); }

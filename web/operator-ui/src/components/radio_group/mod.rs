@@ -3,14 +3,14 @@
 use crate::components::checkbox_group::GroupItem;
 use crate::core::{
     AsyncAction, ControlState, JobToken, Metric, PendingRun, Press, ScopedSlot, Slot, root_class,
-    root_style, sleep_ms, spawn_ripple, ui_text, use_pending_indicator, use_state_visual,
+    root_style, sleep_ms, spawn_ripple, ui_text, use_pending_phase, use_state_visual,
 };
 use leptos::prelude::*;
 use leptos::task::spawn_local;
 use operator_ui_tokens::motion;
 use wasm_bindgen::JsCast;
 
-use crate::core::glyph::pending_spinner;
+use crate::core::glyph::{pending_spinner, pending_swap};
 
 const SPINNER_SIZE: &str = "var(--op-radio-group-spinner-size, calc(var(--op-du) * 3))";
 
@@ -126,9 +126,10 @@ pub fn RadioGroup(
                 let id = id.clone();
                 Signal::derive(move || target.with(|t| t.as_deref() == Some(id.as_str())))
             };
-            let show_spinner = use_pending_indicator(move || {
-                is_target.get() && result.get() == ControlState::Pending
-            });
+            let phase = use_pending_phase(
+                move || is_target.get() && result.get() == ControlState::Pending,
+                true,
+            );
             let mark_state = Signal::derive(move || {
                 if !enabled.get() {
                     ControlState::Disabled
@@ -188,14 +189,12 @@ pub fn RadioGroup(
                         data-result=move || visual.result.get()
                         data-fading=move || visual.fading.get().then_some("")
                     >
-                        {move || {
-                            if show_spinner.get() {
-                                pending_spinner("radio-group", SPINNER_SIZE, loading_label)
-                            } else {
-                                view! { <span class="op-radio-dot"></span> }.into_any()
-                            }
-                        }}
-                        <PendingRun/>
+                        {pending_swap(
+                            phase,
+                            move || pending_spinner("radio-group", SPINNER_SIZE, loading_label),
+                            move || view! { <span class="op-radio-dot"></span> }.into_any(),
+                        )}
+                        <PendingRun phase=phase/>
                     </span>
                     <span class="op-radio-label">{option.map(|slot| slot.run(item.clone())).unwrap_or_else(|| item.name.clone().into_any())}</span>
                 </button>

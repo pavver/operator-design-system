@@ -2,13 +2,13 @@
 
 use crate::core::{
     AsyncAction, ControlState, JobToken, Metric, PendingRun, Press, Slot, root_class, root_style,
-    sleep_ms, spawn_ripple, ui_icon, ui_text, use_pending_indicator, use_state_visual,
+    sleep_ms, spawn_ripple, ui_icon, ui_text, use_pending_phase, use_state_visual,
 };
 use leptos::prelude::*;
 use leptos::task::spawn_local;
 use operator_ui_tokens::{Icon as IconData, icons, motion};
 
-use crate::core::glyph::{pending_spinner, symbol};
+use crate::core::glyph::{pending_spinner, pending_swap, symbol};
 
 const ICON_SIZE: &str = "var(--op-stepper-icon-size, var(--op-dim-icon-small))";
 const SPINNER_SIZE: &str = "var(--op-stepper-spinner-size, calc(var(--op-du) * 3))";
@@ -71,6 +71,7 @@ pub fn Stepper(
 
     let local = RwSignal::new(ControlState::Idle);
     let pending = RwSignal::new(false);
+    let run_phase = use_pending_phase(move || pending.get(), true);
     let direction = RwSignal::new(None::<bool>);
     let requested = RwSignal::new(value.get_untracked());
     let job = JobToken::new();
@@ -138,7 +139,7 @@ pub fn Stepper(
         let disabled_visual =
             move || !allowed.get() || (direction.get() == Some(!increment) && pending.get());
         let mine = move || direction.get() == Some(increment);
-        let show_spinner = use_pending_indicator(move || mine() && pending.get());
+        let phase = use_pending_phase(move || mine() && pending.get(), true);
         let (icon, label) = if increment {
             (increase_icon, increase_label)
         } else {
@@ -173,17 +174,19 @@ pub fn Stepper(
                     data-result=move || tone.result.get()
                     data-fading=move || tone.fading.get().then_some("")
                 >
-                    {move || {
-                        if show_spinner.get() {
-                            pending_spinner("stepper", SPINNER_SIZE, loading_label)
-                        } else if mine() && current.get() == ControlState::Success {
-                            symbol(success_icon, ICON_SIZE, Some(success_label))
-                        } else if mine() && current.get() == ControlState::Error {
-                            symbol(error_icon, ICON_SIZE, Some(error_label))
-                        } else {
-                            symbol(icon, ICON_SIZE, None)
-                        }
-                    }}
+                    {pending_swap(
+                        phase,
+                        move || pending_spinner("stepper", SPINNER_SIZE, loading_label),
+                        move || {
+                            if mine() && current.get() == ControlState::Success {
+                                symbol(success_icon, ICON_SIZE, Some(success_label))
+                            } else if mine() && current.get() == ControlState::Error {
+                                symbol(error_icon, ICON_SIZE, Some(error_label))
+                            } else {
+                                symbol(icon, ICON_SIZE, None)
+                            }
+                        },
+                    )}
                 </span>
             </button>
         }
@@ -202,7 +205,7 @@ pub fn Stepper(
                 {move || if content.is_set() { content.run().into_any() } else { value.get().into_any() }}
             </div>
             {button(true)}
-            <PendingRun/>
+            <PendingRun phase=run_phase/>
         </div>
     }
 }

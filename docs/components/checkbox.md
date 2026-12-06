@@ -18,7 +18,7 @@ Square checkbox with an optional label; the value changes only after the backend
 | :--- | :--- |
 | Unchecked | `surface`, `border` outline. |
 | Checked | `accent` at 15%, `accent` outline at 1.5x stroke, `accent` check. |
-| `Pending` | Running `pending` segment, check stays, then the [delayed spinner](../foundations/states.md#delayed-spinner) replaces it. |
+| `Pending` | The spinner replaces the check at once; at the [hand-off](../foundations/states.md#pending-hand-off) the check returns and the running `pending` segment appears. |
 | `Success` | Pulsing `success` outline; the check, if shown, is `success`. |
 | `Error` | Pulsing `error` outline; the restored check, if shown, is `error`. |
 | `Disabled` | `disabled_surface`, `disabled_border`, `icon_disabled` check, `text_disabled` label. |
