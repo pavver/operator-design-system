@@ -1,0 +1,11 @@
+date = "2026-12-06T19:00:00Z"
+status = "approved"
+kind = "fix"
+
+[en]
+summary = "A press no longer rebuilds the icon: the content changes only when what it shows changes. Rebuilding it on the pressed state made a press that started on the icon end on a new element, and the browser dropped the click."
+check = "Click a LauncherTile on its icon: the action runs every time."
+
+[uk]
+summary = "Натискання більше не перебудовує піктограму: вміст змінюється лише тоді, коли змінюється те, що він показує. Перебудова в стані натискання змушувала натискання, що почалося на піктограмі, завершуватися на новому елементі, і браузер не генерував клік."
+check = "Клацніть LauncherTile по піктограмі: дія запускається щоразу."

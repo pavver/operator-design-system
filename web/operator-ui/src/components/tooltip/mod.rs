@@ -7,6 +7,7 @@ use leptos::context::Provider;
 use leptos::ev;
 use leptos::prelude::*;
 use std::time::Duration;
+use wasm_bindgen::JsCast;
 
 pub(crate) const CSS: &str = include_str!("tooltip.css");
 
@@ -114,6 +115,13 @@ pub fn Tooltip(
         );
     };
 
+    // Turning the tooltip off hides it at once and cancels a pending show.
+    Effect::new(move |_| {
+        if !enabled.get() {
+            hide();
+        }
+    });
+
     // `Provider` below scopes it to this component's content; a bare `provide_context` would
     // also reach later siblings, which then keep a handle to a disposed context.
     let scoped_context = InsideTooltip;
@@ -195,7 +203,17 @@ pub fn Tooltip(
                     e.prevent_default();
                 }
             }
-            on:focusin=move |_| show()
+            // Only keyboard focus shows it: a mouse press also focuses the control, and so does a
+            // layer returning focus to its trigger on close, which would flash the tooltip.
+            on:focusin=move |e| {
+                let keyboard = e
+                    .target()
+                    .and_then(|t| t.dyn_into::<web_sys::Element>().ok())
+                    .is_some_and(|el| el.matches(":focus-visible").unwrap_or(false));
+                if keyboard {
+                    show();
+                }
+            }
             on:focusout=move |_| hide()
             on:keydown=move |e| {
                 if e.key() == "Escape" {

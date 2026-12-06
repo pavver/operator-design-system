@@ -1,0 +1,11 @@
+date = "2026-12-06T18:30:00Z"
+status = "approved"
+kind = "feature"
+
+[en]
+summary = "The toggle arrow is larger: `icon_size` defaults to `icon_large` (`6 DU`) instead of `icon_small`. `Ghost` no longer draws the separator line. The toggle tooltip stays hidden while the stack is open."
+check = "Open Variants: every toggle arrow is larger and Ghost has no line. Hover the toggle, then click it: the tooltip disappears and does not return while the stack is open."
+
+[uk]
+summary = "Стрілка перемикача більша: типовий `icon_size` — `icon_large` (`6 DU`) замість `icon_small`. `Ghost` більше не малює розділову лінію. Підказка перемикача прихована, поки стек відкритий."
+check = "Відкрийте «Варіанти»: стрілка кожного перемикача більша, а Ghost не має лінії. Наведіть курсор на перемикач і клацніть: підказка зникає й не повертається, поки стек відкритий."

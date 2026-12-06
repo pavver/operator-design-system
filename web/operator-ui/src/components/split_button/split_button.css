@@ -3,7 +3,7 @@
 /* The toggle is the icon-only trigger of an ActionStack, sized to the control. */
 .op-split-button-toggle {
   --op-action-stack-size: var(--op-split-button-height, var(--op-dim-row-standard));
-  --op-action-stack-icon-size: var(--op-split-button-icon-size, var(--op-dim-icon-small));
+  --op-action-stack-icon-size: var(--op-split-button-icon-size, var(--op-dim-icon-large));
   --op-action-stack-background: var(--op-split-button-background, var(--op-surface));
 }
 .op-split-button-toggle .op-icon-btn { width: var(--op-split-button-toggle-size, var(--op-dim-row-standard)); }

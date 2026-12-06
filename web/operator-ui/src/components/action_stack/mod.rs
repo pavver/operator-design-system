@@ -4,6 +4,7 @@ use crate::components::{
     icon_button::IconButton,
     popover::{LayerAlign, LayerSide, Placement, Popover, PopoverAnchor},
     scrollbar::ScrollView,
+    tooltip::Tooltip,
 };
 use crate::core::{
     ActionResult, AsyncAction, ControlState, Metric, Slot, Transition, TransitionPhase,
@@ -159,7 +160,8 @@ pub fn ActionStack(
     view! {
         <div node_ref=root class=root_class("op-action-stack",class) style=root_style(vec![Metric::du("--op-action-stack-size",size),Metric::du("--op-action-stack-icon-size",icon_size),Metric::du("--op-action-stack-gap",gap)],style)>
             {if icon_only {
-                view! { <IconButton icon=icon.get_untracked() label=label enabled=enabled state=trigger_state on_async_click=toggle content=content on:keydown=on_trigger_key/> }.into_any()
+                // The label tooltip stays away while the stack is open: it would cover the actions.
+                view! { <Tooltip text=label enabled=Signal::derive(move || !open.get())><IconButton icon=icon.get_untracked() label=label enabled=enabled state=trigger_state on_async_click=toggle content=content on:keydown=on_trigger_key/></Tooltip> }.into_any()
             } else {
                 view! { <ActionButton text=label icon=icon.get_untracked() enabled=enabled state=trigger_state on_click=toggle content=content leading=leading trailing=trailing on:keydown=on_trigger_key/> }.into_any()
             }}

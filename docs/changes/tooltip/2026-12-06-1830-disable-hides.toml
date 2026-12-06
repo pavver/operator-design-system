@@ -1,0 +1,11 @@
+date = "2026-12-06T18:30:00Z"
+status = "draft"
+kind = "fix"
+
+[en]
+summary = "Setting `enabled` to false hides a shown tooltip at once and cancels a pending show; before, it only blocked the next show. Focus shows the tooltip only when it is keyboard focus (`:focus-visible`): a mouse press, or a layer returning focus to its trigger on close, no longer flashes it."
+check = "Open SplitButton, hover the toggle until its tooltip shows, then click and close the stack by clicking aside: the tooltip disappears at once and does not flash on close. Tab to the toggle: the tooltip shows."
+
+[uk]
+summary = "Перемикання `enabled` на false одразу ховає показану підказку й скасовує очікуваний показ; раніше воно лише блокувало наступний показ. Фокус показує підказку лише тоді, коли це фокус із клавіатури (`:focus-visible`): натискання мишею чи повернення фокуса шаром після закриття більше не спричиняє її спалаху."
+check = "Відкрийте SplitButton, наведіть курсор на перемикач до появи підказки й клацніть: підказка одразу зникає."

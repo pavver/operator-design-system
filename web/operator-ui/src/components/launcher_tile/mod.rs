@@ -239,13 +239,17 @@ pub fn LauncherTile(
         // The spinner and the result flash replace the icon, as in the other buttons.
         Effect::new(move |_| {
             let s = current.get();
-            glyph.set(if show_flash.get() && s == ControlState::Success {
+            let next = if show_flash.get() && s == ControlState::Success {
                 Glyph::Success
             } else if show_flash.get() && s == ControlState::Error {
                 Glyph::Error
             } else {
                 Glyph::Icon
-            });
+            };
+            // Only a real change rebuilds the icon; a press must not, or the click is lost.
+            if glyph.get_untracked() != next {
+                glyph.set(next);
+            }
         });
         let has_action = on_click.is_some() || on_async_click.is_some();
         let clickable =

@@ -1,0 +1,11 @@
+date = "2026-12-06T18:30:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "With `icon_only`, the trigger tooltip stays hidden while the stack is open, so it never covers the actions."
+check = "Hover the icon-only trigger, then click it: the tooltip disappears and does not return until the stack closes."
+
+[uk]
+summary = "З `icon_only` підказка елемента відкриття прихована, поки стек відкритий, тож вона ніколи не закриває дії."
+check = "Наведіть курсор на елемент відкриття з піктогрою й клацніть: підказка зникає й не повертається, доки стек не закриється."

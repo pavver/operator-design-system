@@ -54,3 +54,13 @@ pub fn pending_swap(
     }
     .into_any()
 }
+
+/// What a button shows in place of its spinner.
+#[cfg(any(feature = "action-button", feature = "icon-button"))]
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Shown {
+    Label,
+    PendingContent,
+    Success,
+    Error,
+}

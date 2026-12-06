@@ -58,9 +58,8 @@
     --sb-base: var(--v-border-active);
   }
 }
-/* Variants without a visible outline separate the SplitButton toggle with a line. */
+/* Filled variants separate the SplitButton toggle with a line; Ghost has none. */
 .op-split-button:is([data-variant="primary"], [data-variant="danger-solid"]) { --v-separator: color-mix(in srgb, var(--v-fg) 55%, transparent); }
-.op-split-button[data-variant="ghost"] { --v-separator: var(--op-button-border, var(--op-border)); }
 .op-split-button[data-variant] > .op-split-button-toggle .op-icon-btn {
   background-image: linear-gradient(to right, var(--v-separator, transparent) var(--op-dim-border), transparent 0);
 }

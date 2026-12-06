@@ -10,7 +10,7 @@ use leptos::prelude::*;
 use leptos::task::spawn_local;
 use operator_ui_tokens::{Icon as IconData, icons, motion};
 
-use crate::core::glyph::{pending_spinner, pending_swap, symbol};
+use crate::core::glyph::{Shown, pending_spinner, pending_swap, symbol};
 
 const ICON_SIZE: &str = "var(--op-button-icon-size, var(--op-dim-icon-small))";
 
@@ -135,6 +135,23 @@ pub fn IconButton(
         }
     });
     let phase = use_pending_phase(move || current.get() == ControlState::Pending, true);
+    // What the content shows; pressing or hovering must not rebuild it, or the press would
+    // end on a new element and the browser would drop the click.
+    let has_pending_content = pending_content.is_set();
+    let shown = Memo::new(move |_| {
+        let s = current.get();
+        if phase.get() == Some(PendingPhase::Run) && has_pending_content {
+            Shown::PendingContent
+        } else if s.is_result() && show_flash.get() {
+            if s == ControlState::Success {
+                Shown::Success
+            } else {
+                Shown::Error
+            }
+        } else {
+            Shown::Label
+        }
+    });
     let visual = use_state_visual(current);
     let clickable = move || has_action && enabled.get() && current.get() != ControlState::Pending;
 
@@ -197,15 +214,11 @@ pub fn IconButton(
             {pending_swap(
                 phase,
                 move || pending_spinner("button", ICON_SIZE, loading_label),
-                move || {
-                    let s = current.get();
-                    if phase.get() == Some(PendingPhase::Run) && pending_content.is_set() {
-                        pending_content.run().into_any()
-                    } else if s.is_result() && show_flash.get() {
-                        if s == ControlState::Success { symbol(success_icon, ICON_SIZE, Some(success_label)) } else { symbol(error_icon, ICON_SIZE, Some(error_label)) }
-                    } else {
-                        label_content().into_any()
-                    }
+                move || match shown.get() {
+                    Shown::PendingContent => pending_content.run().into_any(),
+                    Shown::Success => symbol(success_icon, ICON_SIZE, Some(success_label)),
+                    Shown::Error => symbol(error_icon, ICON_SIZE, Some(error_label)),
+                    Shown::Label => label_content().into_any(),
                 },
             )}
             <PendingRun phase=phase/>

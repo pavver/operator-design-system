@@ -14,7 +14,7 @@ Clicking the main button runs the default action, while the toggle opens an [Act
 | :--- | :--- |
 | Height | `row_standard` (`10 DU`). |
 | Toggle width | `row_standard` (`10 DU`). |
-| Icon size | `icon_small` (`4 DU`). |
+| Icon size | `icon_large` (`6 DU`). |
 | Corner radius | `0 DU`. |
 
 ## Behavior
@@ -26,7 +26,8 @@ Clicking the main button runs the default action, while the toggle opens an [Act
 * While the primary action runs, the toggle is disabled; while a secondary action runs, the main button is disabled.
 * When the control is disabled or `state` is pending or disabled, the toggle is inert.
 * `variant` colors both parts with an [ActionButton variant](action-button.md#variants).
-  `Primary`, `DangerSolid` and `Ghost` have no visible outline between the parts, so a `border`-wide line separates the toggle: the content color at 55% on a fill, `border` for `Ghost`.
+  `Primary` and `DangerSolid` have no visible outline between the parts, so a `border`-wide line in the content color at 55% separates the toggle.
+  `Ghost` has no line: the parts are told apart by their hover.
 
 ## API
 
@@ -44,7 +45,7 @@ Clicking the main button runs the default action, while the toggle opens an [Act
 | `align` | `LayerAlign` | `Start` | Preferred alignment of the stack across the control. |
 | `height` | DU metric | `row_standard` | Height of the entire control. |
 | `toggle_size` | DU metric | `row_standard` | Width of the toggle button. |
-| `icon_size` | DU metric | `icon_small` (`4 DU`) | Size of the toggle icon. |
+| `icon_size` | DU metric | `icon_large` (`6 DU`) | Size of the toggle icon. |
 | `leading` | `Slot` | none | Leading slot in the main button. |
 | `trailing` | `Slot` | none | Trailing slot in the main button. |
 | `content` | `Slot` | none | Replaces main button text. |
@@ -56,7 +57,7 @@ Clicking the main button runs the default action, while the toggle opens an [Act
 | :--- | :--- | :--- | :--- |
 | `height` | DU | `--op-split-button-height` | `row_standard` (`10 DU`) |
 | `toggle_size` | DU | `--op-split-button-toggle-size` | `row_standard` (`10 DU`) |
-| `icon_size` | DU | `--op-split-button-icon-size` | `icon_small` (`4 DU`) |
+| `icon_size` | DU | `--op-split-button-icon-size` | `icon_large` (`6 DU`) |
 
 | Color variable | Default |
 | :--- | :--- |
@@ -88,7 +89,7 @@ The toggle takes the hover, focus and disabled colors of [IconButton](icon-butto
 
 ## Accessibility
 
-The toggle has `aria-haspopup="menu"`, reports `aria-expanded`, and uses `toggle_label` as its accessible name and tooltip.
+The toggle has `aria-haspopup="menu"`, reports `aria-expanded`, and uses `toggle_label` as its accessible name and tooltip; the tooltip is hidden while the stack is open.
 The stack is a `menu` of `menuitem` actions with the [ActionStack](action-stack.md) keyboard support: Arrow Down and Arrow Up on the toggle open it, the arrows, Home and End move between actions, and Escape or Tab close it.
 
 ## Live examples

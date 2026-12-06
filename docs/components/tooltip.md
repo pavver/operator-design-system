@@ -50,7 +50,7 @@ The same placement and look are used by the tooltip of [MarqueeText](marquee-tex
 | :--- | :--- | :--- | :--- |
 | `text` | string | required | Hint text. |
 | `delay_ms` | integer | `500` | Hover delay before opening. |
-| `enabled` | bool | `true` | Turns the tooltip off without removing it. |
+| `enabled` | bool | `true` | Turns the tooltip off without removing it; turning it off hides a shown tooltip at once. |
 | `children` | view | required | The anchor. |
 | `enter` | `Transition` | fade, `150 ms` | Enter transition, see [Motion](../foundations/motion.md#transitions). |
 | `exit` | `Transition` | mirrors `enter` | Exit transition. |

@@ -144,7 +144,7 @@ media = [
 
 # Component features
 editor = ["action-button", "field", "icon-button", "primitives", "text-field", "tooltip", "web-sys/Selection", "web-sys/Range", "web-sys/ClipboardEvent", "web-sys/DataTransfer", "web-sys/DomParser", "web-sys/SupportedType"]
-action-stack = ["action-button", "icon-button", "popover", "scrollbar"]
+action-stack = ["action-button", "icon-button", "popover", "scrollbar", "tooltip"]
 field = ["primitives"]
 accordion = ["primitives"]
 action-button = ["primitives"]

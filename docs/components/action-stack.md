@@ -51,7 +51,7 @@ Unlike [Menu](menu.md), whose items are commands that close the menu on selectio
 | `size` | DU metric | `row_standard` | Diameter or size of the trigger. |
 | `icon_size` | DU metric | `icon_small` (`4 DU`) | Size of the trigger icon. |
 | `gap` | DU metric | `gap_small` | Gap between stacked actions. |
-| `icon_only` | bool | `false` | Square trigger with only the icon; `label` becomes its accessible name and tooltip. |
+| `icon_only` | bool | `false` | Square trigger with only the icon; `label` becomes its accessible name and tooltip, hidden while the stack is open. |
 | `anchor_to` | `NodeRef<Div>` | the trigger | Element the stack opens from, such as a whole composite control. |
 | `busy` | bool signal | none | Set to true while an action runs, so a composite control can block its other parts. |
 | `content` | `Slot` | none | Custom content replacing trigger text. |

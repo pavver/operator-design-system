@@ -140,6 +140,11 @@ pub fn Stepper(
             move || !allowed.get() || (direction.get() == Some(!increment) && pending.get());
         let mine = move || direction.get() == Some(increment);
         let phase = use_pending_phase(move || mine() && pending.get(), true);
+        // Only a result changes the sign; a press must not rebuild it, or the click is lost.
+        let result = Memo::new(move |_| {
+            let s = current.get();
+            (mine() && matches!(s, ControlState::Success | ControlState::Error)).then_some(s)
+        });
         let (icon, label) = if increment {
             (increase_icon, increase_label)
         } else {
@@ -177,14 +182,10 @@ pub fn Stepper(
                     {pending_swap(
                         phase,
                         move || pending_spinner("stepper", SPINNER_SIZE, loading_label),
-                        move || {
-                            if mine() && current.get() == ControlState::Success {
-                                symbol(success_icon, ICON_SIZE, Some(success_label))
-                            } else if mine() && current.get() == ControlState::Error {
-                                symbol(error_icon, ICON_SIZE, Some(error_label))
-                            } else {
-                                symbol(icon, ICON_SIZE, None)
-                            }
+                        move || match result.get() {
+                            Some(ControlState::Success) => symbol(success_icon, ICON_SIZE, Some(success_label)),
+                            Some(_) => symbol(error_icon, ICON_SIZE, Some(error_label)),
+                            None => symbol(icon, ICON_SIZE, None),
                         },
                     )}
                 </span>
