@@ -55,8 +55,8 @@ Unlike [Menu](menu.md), whose items are commands that close the menu on selectio
 | `anchor_to` | `NodeRef<Div>` | the trigger | Element the stack opens from, such as a whole composite control. |
 | `busy` | bool signal | none | Set to true while an action runs, so a composite control can block its other parts. |
 | `content` | `Slot` | none | Custom content replacing trigger text. |
-| `leading` | `Slot` | none | Leading content inside trigger. |
-| `trailing` | `Slot` | none | Trailing content inside trigger. |
+| `leading` | `Slot` | none | Leading content inside the text trigger; ignored with `icon_only`. |
+| `trailing` | `Slot` | none | Trailing content inside the text trigger; ignored with `icon_only`. |
 | `class`, `style` | string | none | Root hooks. |
 
 ## Customization

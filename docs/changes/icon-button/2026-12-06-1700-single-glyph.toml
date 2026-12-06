@@ -1,0 +1,13 @@
+date = "2026-12-06T17:00:00Z"
+status = "approved"
+kind = "breaking"
+
+[en]
+summary = "Removed the `leading` and `trailing` slots and the `gap` prop: an IconButton is a square with one glyph. Use `content` to replace the icon or `pending_content` for the pending glyph; for an icon with text use ActionButton."
+check = "Open the Customization example: every button is square with one glyph; the second shows … while pending."
+migration = "Drop `leading`, `trailing` and `gap` from IconButton; put a custom glyph into `content`."
+
+[uk]
+summary = "Прибрано слоти `leading` і `trailing` та параметр `gap`: IconButton — квадрат з одним знаком. Використовуйте `content`, щоб замінити піктограму, або `pending_content` для знака під час очікування; для піктограми з текстом — ActionButton."
+check = "Відкрийте приклад «Налаштування»: кожна кнопка квадратна з одним знаком; друга показує … під час очікування."
+migration = "Приберіть `leading`, `trailing` і `gap` з IconButton; власний знак передавайте в `content`."

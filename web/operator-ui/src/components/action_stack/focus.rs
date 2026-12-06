@@ -28,7 +28,9 @@ pub(super) fn next_index(target: Target, current: Option<u32>, count: u32) -> Op
 }
 
 /// Moves focus to an enabled action of the stack layer.
-pub(super) fn focus_action(layer: NodeRef<leptos::html::Div>, target: Target) {
+/// With `opening`, the focus never scrolls the stack: its actions are still sliding in, and
+/// scrolling to a moving action would leave the list scrolled by the slide distance.
+pub(super) fn focus_action(layer: NodeRef<leptos::html::Div>, target: Target, opening: bool) {
     let Some(el) = layer.try_get_untracked().flatten() else {
         return;
     };
@@ -45,7 +47,13 @@ pub(super) fn focus_action(layer: NodeRef<leptos::html::Div>, target: Target) {
         .and_then(|i| list.item(i))
         .and_then(|node| node.dyn_into::<web_sys::HtmlElement>().ok())
     {
-        let _ = item.focus();
+        if opening {
+            let options = web_sys::FocusOptions::new();
+            options.set_prevent_scroll(true);
+            let _ = item.focus_with_options(&options);
+        } else {
+            let _ = item.focus();
+        }
     }
 }
 

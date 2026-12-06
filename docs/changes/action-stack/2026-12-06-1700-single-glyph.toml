@@ -1,0 +1,11 @@
+date = "2026-12-06T17:00:00Z"
+status = "approved"
+kind = "feature"
+
+[en]
+summary = "`leading` and `trailing` apply only to the text trigger; with `icon_only` they are ignored, since IconButton no longer has these slots."
+check = "Open ActionStack: the icon-only trigger stays square."
+
+[uk]
+summary = "`leading` і `trailing` діють лише для текстового елемента відкриття; з `icon_only` вони ігноруються, бо IconButton більше не має цих слотів."
+check = "Відкрийте ActionStack: елемент відкриття з піктограмою лишається квадратним."

@@ -168,6 +168,11 @@ where
         let on_scroll = Closure::<dyn FnMut()>::new(refresh);
         let _ = el.add_event_listener_with_callback("scroll", on_scroll.as_ref().unchecked_ref());
         let _ = el.add_event_listener_with_callback("input", on_scroll.as_ref().unchecked_ref());
+        // Entering items slide in with a transform, which counts as overflow until it ends;
+        // neither a resize nor a mutation follows, so re-measure when animations finish.
+        for event in ["animationend", "transitionend"] {
+            let _ = el.add_event_listener_with_callback(event, on_scroll.as_ref().unchecked_ref());
+        }
 
         let on_resize = Closure::<dyn FnMut()>::new(refresh);
         let resize = web_sys::ResizeObserver::new(on_resize.as_ref().unchecked_ref()).ok();
@@ -210,8 +215,10 @@ where
             let (el, on_scroll, resize, _, mutation, _) = &*keep;
             let _ = el
                 .remove_event_listener_with_callback("scroll", on_scroll.as_ref().unchecked_ref());
-            let _ =
-                el.remove_event_listener_with_callback("input", on_scroll.as_ref().unchecked_ref());
+            for event in ["input", "animationend", "transitionend"] {
+                let _ = el
+                    .remove_event_listener_with_callback(event, on_scroll.as_ref().unchecked_ref());
+            }
             if let Some(ro) = resize {
                 ro.disconnect();
             }

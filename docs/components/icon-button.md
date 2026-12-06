@@ -77,8 +77,6 @@ Use it when the press opens a page or an external resource rather than running a
 | `spinner_stroke` | reactive DU | unset | Overrides `--op-button-spinner-stroke`; see Customization. |
 | `class` | reactive string | none | Applied to the root element. |
 | `style` | reactive string | none | Applied to the root element. |
-| `leading` | slot | none | Before the default content. |
-| `trailing` | slot | none | After the default content. |
 | `content` | slot | none | Replaces the default text or icon; pending and result feedback keep priority. |
 | `pending_content` | slot | none | Replaces the icon while pending, from the [hand-off](../foundations/states.md#pending-hand-off) on. |
 | `loading_label` | reactive string | `icon-button.loading` | String override; see Strings. |
@@ -124,8 +122,6 @@ The existing numeric size props keep their names and DU meaning and now also acc
 | `--op-button-background` | `var(--op-surface)` |
 | Slot | Place |
 | :--- | :--- |
-| `leading` | Before the default content. |
-| `trailing` | After the default content. |
 | `content` | Replaces the default text or icon; pending and result feedback keep priority. |
 | `pending_content` | Replaces the icon while pending, from the hand-off on. |
 

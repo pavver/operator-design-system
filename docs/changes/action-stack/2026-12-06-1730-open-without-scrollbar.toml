@@ -1,0 +1,11 @@
+date = "2026-12-06T17:30:00Z"
+status = "approved"
+kind = "fix"
+
+[en]
+summary = "A stack opening above no longer shows a scrollbar while its actions enter. They slide up from below, and the offset past the bottom edge counted as scrollable overflow (an offset past the top edge, used when opening below, does not). The actions now sit in a wrapper that clips them (`overflow: clip`), and the first action is focused without scrolling while it still slides in."
+check = "Open Customization → Add item and Side and alignment → Above, to the right: no scrollbar appears at any moment, as with the other sides."
+
+[uk]
+summary = "Стек, що відкривається вгору, більше не показує скролбар, поки з’являються дії. Вони виїжджають знизу, і зсув за нижній край рахувався як прокручуваний вміст (зсув за верхній край, коли стек відкривається вниз, не рахується). Тепер дії лежать в обгортці, що їх обрізає (`overflow: clip`), а перша дія отримує фокус без прокрутки, поки ще з’їжджає на місце."
+check = "Відкрийте «Налаштування» → «Додати елемент» і «Бік і вирівнювання» → «Зверху, праворуч»: скролбар не з’являється в жодний момент, як і для інших боків."

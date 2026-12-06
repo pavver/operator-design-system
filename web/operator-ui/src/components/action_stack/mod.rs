@@ -135,7 +135,7 @@ pub fn ActionStack(
             _ => return,
         };
         e.prevent_default();
-        focus_action(layer, target);
+        focus_action(layer, target, false);
     };
     let on_trigger_key = move |e: leptos::ev::KeyboardEvent| {
         if open.get_untracked() || !enabled.get_untracked() || running.get_untracked().is_some() {
@@ -159,7 +159,7 @@ pub fn ActionStack(
     view! {
         <div node_ref=root class=root_class("op-action-stack",class) style=root_style(vec![Metric::du("--op-action-stack-size",size),Metric::du("--op-action-stack-icon-size",icon_size),Metric::du("--op-action-stack-gap",gap)],style)>
             {if icon_only {
-                view! { <IconButton icon=icon.get_untracked() label=label enabled=enabled state=trigger_state on_async_click=toggle content=content leading=leading trailing=trailing on:keydown=on_trigger_key/> }.into_any()
+                view! { <IconButton icon=icon.get_untracked() label=label enabled=enabled state=trigger_state on_async_click=toggle content=content on:keydown=on_trigger_key/> }.into_any()
             } else {
                 view! { <ActionButton text=label icon=icon.get_untracked() enabled=enabled state=trigger_state on_click=toggle content=content leading=leading trailing=trailing on:keydown=on_trigger_key/> }.into_any()
             }}
@@ -168,11 +168,14 @@ pub fn ActionStack(
                 dismiss_on_scroll=true
                 hold_open=Signal::derive(move || running.get().is_some())
                 on_placed=Callback::new(move |()| {
-                    focus_action(layer, focus_on_open.get_value());
+                    focus_action(layer, focus_on_open.get_value(), true);
                     focus_on_open.set_value(Target::First);
                 })>
                 <div class="op-action-stack-body" on:keydown=on_layer_key>
-                <ScrollView viewport_class="op-action-stack-actions op-scroll-contain" style=Signal::derive(root_style(vec![Metric::du("--op-action-stack-gap",gap)],None::<String>.into()))>
+                <ScrollView viewport_class="op-scroll-contain" style=Signal::derive(root_style(vec![Metric::du("--op-action-stack-gap",gap)],None::<String>.into()))>
+                    // Clips the actions sliding in, so their offset never adds scrollable overflow
+                    // (an offset past the bottom edge would show a scrollbar while they enter).
+                    <div class="op-action-stack-actions">
                     {move || {
                     let actions = actions.get_value();
                     let count = actions.len();
@@ -218,6 +221,7 @@ pub fn ActionStack(
                         }/></div> }
                     }).collect_view()
                     }}
+                    </div>
                 </ScrollView>
                 </div>
             </Popover>

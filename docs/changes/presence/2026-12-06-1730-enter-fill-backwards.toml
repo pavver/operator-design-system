@@ -1,0 +1,11 @@
+date = "2026-12-06T17:30:00Z"
+status = "draft"
+kind = "fix"
+
+[en]
+summary = "Enter transitions keep only their start frame during the delay (`animation-fill-mode: backwards`) instead of holding the end frame afterwards; the end is the natural state, and the held frame kept the slide in the scrollable overflow of scroll containers in Chromium."
+check = "Open ActionStack, Menu and Popover: items appear as before, and no list shows a scrollbar it does not need."
+
+[uk]
+summary = "Переходи появи тримають лише початковий кадр під час затримки (`animation-fill-mode: backwards`), а не утримують кінцевий після завершення; кінець — це природний стан, а утримуваний кадр у Chromium лишав зсув у прокручуваній області контейнерів."
+check = "Відкрийте ActionStack, Menu і Popover: елементи з’являються як раніше, і жоден список не показує зайвого скролбара."

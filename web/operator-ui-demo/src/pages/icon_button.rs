@@ -9,11 +9,10 @@ pub fn icon_button() -> AnyView {
     let clicks = RwSignal::new(0u32);
     view! {
         <Example title="Customization" note="Metric props and slots customize this instance; its translated string follows the language selector.">
-            <IconButton icon=icons::SETTINGS label=crate::i18n::t("Actions") size=12.0 icon_size=5.0 gap=1.0
-                trailing=|| view! { <span aria-hidden="true">"+"</span> }
+            <IconButton icon=icons::SETTINGS label=crate::i18n::t("Actions") size=12.0 icon_size=5.0
                 on_click=Callback::new(|()| {})/>
-            <IconButton icon=icons::REFRESH label="Leading slot" spinner_stroke=0.5
-                leading=|| view! { <span aria-hidden="true">"↻"</span> } on_async_click=crate::kit::backend().action("leading")/>
+            <IconButton icon=icons::REFRESH label="Pending content" spinner_stroke=0.5
+                pending_content=|| view! { <span aria-hidden="true">"…"</span> } on_async_click=crate::kit::backend().action("pending content")/>
             <IconButton icon=icons::REFRESH label="Content slot" content=|| view! { <span aria-hidden="true">"T1"</span> } on_click=Callback::new(|()| {})/>
         </Example>
         <Example title="Interactive">

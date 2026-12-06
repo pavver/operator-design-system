@@ -1,0 +1,11 @@
+date = "2026-12-06T18:00:00Z"
+status = "draft"
+kind = "fix"
+
+[en]
+summary = "The scrollbar re-measures when an animation or transition inside the scroll area ends. Items sliding in counted as overflow, and with no resize or mutation afterwards the scrollbar stayed visible until the pointer left the area."
+check = "Open ActionStack and open each stack in Side and alignment and Customization: no scrollbar appears while or after the actions slide in."
+
+[uk]
+summary = "Смуга прокрутки перераховує розміри, коли завершується анімація або перехід усередині області прокрутки. Елементи, що з’їжджали на місце, вважались переповненням, а без зміни розміру чи вмісту після цього смуга лишалась видимою, доки курсор не залишав область."
+check = "Відкрийте ActionStack і відкрийте кожен стек у «Бік і вирівнювання» та «Налаштування»: скролбар не з’являється ні під час, ні після появи дій."

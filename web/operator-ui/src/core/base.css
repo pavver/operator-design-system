@@ -63,7 +63,9 @@
 /* Enter and exit transitions (core::transition): one pair of keyframes driven by variables.
    `translate` and `scale` are separate from `transform`, so components keep their own transforms. */
 .op-root [data-op-tr] { transform-origin: var(--op-tr-origin, center); }
-.op-root [data-op-tr="in"] { animation: op-tr-in var(--op-tr-duration) var(--op-ease-standard) var(--op-tr-delay, 0ms) both; }
+/* Enter keeps only the start frame during the delay: the end is the natural state, and a finished
+   fill would keep its slide in the scrollable overflow of a scroll container (Chromium). */
+.op-root [data-op-tr="in"] { animation: op-tr-in var(--op-tr-duration) var(--op-ease-standard) var(--op-tr-delay, 0ms) backwards; }
 .op-root [data-op-tr="out"] { animation: op-tr-out var(--op-tr-duration) var(--op-ease-standard) var(--op-tr-delay, 0ms) both; pointer-events: none; }
 @keyframes op-tr-in { from { opacity: var(--op-tr-opacity, 1); translate: var(--op-tr-x, 0px) var(--op-tr-y, 0px); scale: var(--op-tr-scale, 1); } }
 @keyframes op-tr-out { to { opacity: var(--op-tr-opacity, 1); translate: var(--op-tr-x, 0px) var(--op-tr-y, 0px); scale: var(--op-tr-scale, 1); } }

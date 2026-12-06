@@ -39,12 +39,9 @@ pub fn IconButton(
     new_tab: bool,
     #[prop(optional, into)] size: MaybeProp<f32>,
     #[prop(optional, into)] icon_size: MaybeProp<f32>,
-    #[prop(optional, into)] gap: MaybeProp<f32>,
     #[prop(optional, into)] spinner_stroke: MaybeProp<f32>,
     #[prop(optional, into)] class: MaybeProp<String>,
     #[prop(optional, into)] style: MaybeProp<String>,
-    #[prop(optional, into)] leading: Slot,
-    #[prop(optional, into)] trailing: Slot,
     #[prop(optional, into)] content: Slot,
     /// Replaces the icon while pending, once the spinner has handed over to the border segment.
     #[prop(optional, into)]
@@ -69,7 +66,6 @@ pub fn IconButton(
         Metric::du("--op-button-spinner-stroke", spinner_stroke),
         Metric::du("--op-button-size", size),
         Metric::du("--op-button-icon-size", icon_size),
-        Metric::du("--op-button-gap", gap),
     ];
 
     // The label doubles as the tooltip; an explicit parent Tooltip takes over instead.
@@ -83,9 +79,7 @@ pub fn IconButton(
     let label_content = move || {
         view! {
             <span class="op-icon-btn-content">
-                {leading.run()}
                 {if content.is_set() { content.run() } else { Some(symbol(Signal::stored(icon), ICON_SIZE, None)) }}
-                {trailing.run()}
             </span>
         }
     };

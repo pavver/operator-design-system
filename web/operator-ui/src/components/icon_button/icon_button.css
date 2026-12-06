@@ -17,9 +17,9 @@
 .op-icon-btn[data-state="error"] { --fg: var(--op-button-error, var(--op-error)); }
 
 
-.op-icon-btn { width: var(--op-button-size, var(--op-dim-row-compact)); height: var(--op-button-size, var(--op-dim-row-compact)); gap: var(--op-button-gap, var(--op-dim-gutter)); }
+.op-icon-btn { width: var(--op-button-size, var(--op-dim-row-compact)); height: var(--op-button-size, var(--op-dim-row-compact)); }
 
-.op-icon-btn-content { display: inline-flex; align-items: center; gap: var(--op-button-gap, var(--op-dim-gutter)); }
+.op-icon-btn-content { display: inline-flex; align-items: center; }
 
 /* Family hooks for shared state visuals. */
 .op-icon-btn { --sb-base: var(--op-button-border, var(--op-border)); }
