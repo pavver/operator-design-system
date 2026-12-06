@@ -47,7 +47,7 @@
 | :--- | :--- |
 | `--op-swipe-item-background` | `surface` |
 | `--op-swipe-item-left-bg` | `accent` |
-| `--op-swipe-item-right-bg` | `error` |
+| `--op-swipe-item-right-bg` | `error_fill` |
 
 ## Тексти
 

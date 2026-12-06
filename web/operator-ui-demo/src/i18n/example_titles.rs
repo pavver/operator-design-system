@@ -24,6 +24,7 @@ pub fn ukrainian(key: &str) -> Option<&'static str> {
         "Icon buttons group" => "Група кнопок із піктограмами",
         "Spread mode" => "Розтягування на всю ширину",
         "Vertical mode" => "Вертикальний режим",
+        "Mixed buttons and variants" => "Змішані кнопки й варіанти",
         "Whole group switch" => "Перемикач усієї групи",
         "Parallel actions" => "Паралельні дії",
         "Conversation Thread & Grouping" => "Гілка розмови та групування",

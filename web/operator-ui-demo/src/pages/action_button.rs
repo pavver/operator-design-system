@@ -40,7 +40,7 @@ pub fn action_button() -> AnyView {
             <ActionButton text="Upload" variant=ButtonVariant::Primary on_click=b.action("primary upload")/>
             <ActionButton text="Spinner only" show_pending_border=false on_click=b.action("spinner only")/>
         </Example>
-        <Example title="Variants" block=true note="Each variant changes the idle, hover, pressed and pending colors; results, focus, selection and disabled look the same. The first button in a row runs an action.">
+        <Example title="Variants" block=true note="Each variant changes the idle, hover, pressed and pending colors; focus, selection and disabled look the same. Primary and Danger solid show a result as a solid fill, the others as a tint. The first button in a row runs an action.">
             {VARIANTS.into_iter().map(|(name, v)| view! {
                 <div class="demo-row">
                     <Cell label=name><ActionButton text="Apply" variant=v on_click=b.action(name)/></Cell>

@@ -1,20 +1,21 @@
 /* ------------------------------------------------------------------ */
 /* Button variants (see docs/components/action-button.md#variants)     */
 /* A variant sets the idle, hover, pressed and pending colors only;    */
-/* results, focus, selection and disabled keep the shared look.        */
+/* focus, selection and disabled keep the shared look. Results too,    */
+/* except on the filled variants, which show them as a solid fill.     */
 /* The SplitButton root carries the variant for its icon toggle.       */
 /* ------------------------------------------------------------------ */
 :is(.op-btn, .op-icon-btn, .op-split-button)[data-variant="primary"] {
-  --v-bg: var(--op-button-primary, var(--op-accent));
-  --v-fg: var(--op-button-on-solid, var(--op-on-accent));
+  --v-bg: var(--op-button-primary, var(--op-solid-primary));
+  --v-fg: var(--op-button-on-solid, var(--op-on-solid));
   --v-border: var(--v-bg);
   --v-border-active: var(--v-bg);
   --v-hover: color-mix(in srgb, var(--v-bg) 88%, var(--op-text-primary));
   --v-pressed: color-mix(in srgb, var(--v-bg) 76%, var(--op-text-primary));
 }
 :is(.op-btn, .op-icon-btn, .op-split-button)[data-variant="danger-solid"] {
-  --v-bg: var(--op-button-error, var(--op-error));
-  --v-fg: var(--op-button-on-solid, var(--op-on-accent));
+  --v-bg: var(--op-button-danger-solid, var(--op-solid-danger));
+  --v-fg: var(--op-button-on-solid, var(--op-on-solid));
   --v-border: var(--v-bg);
   --v-border-active: var(--v-bg);
   --v-hover: color-mix(in srgb, var(--v-bg) 88%, var(--op-text-primary));
@@ -69,3 +70,13 @@
 .op-split-button:is([data-variant="primary"], [data-variant="danger-solid"]) > .op-split-button-toggle .op-icon-btn .op-spinner circle,
 :is(.op-btn, .op-icon-btn):is([data-variant="primary"], [data-variant="danger-solid"]) > .op-run rect,
 .op-split-button:is([data-variant="primary"], [data-variant="danger-solid"]) > .op-split-button-toggle .op-icon-btn > .op-run rect { stroke: var(--v-fg); }
+/* A result on a filled variant is a brighter solid fill; a tint would look weaker than the idle fill. */
+:is(:is(.op-btn, .op-icon-btn):is([data-variant="primary"], [data-variant="danger-solid"]), .op-split-button:is([data-variant="primary"], [data-variant="danger-solid"]) > .op-split-button-toggle .op-icon-btn)[data-state="success"] { --bg: var(--op-button-success-fill, var(--op-success-fill)); }
+:is(:is(.op-btn, .op-icon-btn):is([data-variant="primary"], [data-variant="danger-solid"]), .op-split-button:is([data-variant="primary"], [data-variant="danger-solid"]) > .op-split-button-toggle .op-icon-btn)[data-state="error"] { --bg: var(--op-button-error-fill, var(--op-error-fill)); }
+:is(:is(.op-btn, .op-icon-btn):is([data-variant="primary"], [data-variant="danger-solid"]), .op-split-button:is([data-variant="primary"], [data-variant="danger-solid"]) > .op-split-button-toggle .op-icon-btn):is([data-state="success"], [data-state="error"]) {
+  --fg: var(--op-button-on-result, var(--op-on-result));
+  --ic: var(--fg);
+  --sb-base: var(--bg);
+}
+:is(:is(.op-btn, .op-icon-btn):is([data-variant="primary"], [data-variant="danger-solid"]), .op-split-button:is([data-variant="primary"], [data-variant="danger-solid"]) > .op-split-button-toggle .op-icon-btn) .op-tone:is([data-state="success"], [data-state="error"]) { color: var(--op-button-on-result, var(--op-on-result)); }
+:is(:is(.op-btn, .op-icon-btn):is([data-variant="primary"], [data-variant="danger-solid"]), .op-split-button:is([data-variant="primary"], [data-variant="danger-solid"]) > .op-split-button-toggle .op-icon-btn)::before { display: none; }

@@ -31,8 +31,8 @@
 
 /* The submit button is a Primary ActionButton; the form variables feed its variant colors. */
 .op-form-submit {
-  --op-button-primary: var(--op-form-submit-background, var(--op-accent));
-  --op-button-on-solid: var(--op-form-submit-text, var(--op-on-accent));
+  --op-button-primary: var(--op-form-submit-background, var(--op-solid-primary));
+  --op-button-on-solid: var(--op-form-submit-text, var(--op-on-solid));
 }
 .op-form .op-form-submit[data-variant] {
   --v-border: var(--op-form-submit-border, var(--v-bg));

@@ -21,8 +21,8 @@
   box-shadow: inset 0 0 0 var(--op-dim-border) var(--op-counter-neutral-border, var(--op-border));
 }
 .op-counter[data-tone="error"] {
-  background-color: var(--op-counter-error-background, var(--op-error));
-  color: var(--op-counter-error-text, var(--op-on-accent));
+  background-color: var(--op-counter-error-background, var(--op-error-fill));
+  color: var(--op-counter-error-text, var(--op-on-result));
 }
 .op-with-counter { position: relative; display: inline-flex; }
 .op-with-counter-badge {

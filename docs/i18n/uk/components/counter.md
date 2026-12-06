@@ -18,7 +18,7 @@
 | :--- | :--- | :--- |
 | Accent | фон `accent`, текст `on_accent`. | Нові або непрочитані елементи. |
 | Neutral | фон `surface_alt`, контур `border`, текст `text_secondary`. | Звичайні підсумки. |
-| Error | фон `error`, текст `on_accent`. | Збої та тривоги. |
+| Error | фон `error_fill`, текст `on_result`. | Збої та тривоги. |
 
 ## Поведінка
 
@@ -49,8 +49,8 @@
 | `--op-counter-neutral-background` | `surface_alt` |
 | `--op-counter-neutral-text` | `text_secondary` |
 | `--op-counter-neutral-border` | `border` |
-| `--op-counter-error-background` | `error` |
-| `--op-counter-error-text` | `on_accent` |
+| `--op-counter-error-background` | `error_fill` |
+| `--op-counter-error-text` | `on_result` |
 
 `class` і `style` застосовуються до кореня.
 

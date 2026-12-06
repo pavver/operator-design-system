@@ -116,8 +116,12 @@ The existing numeric size props keep their names and DU meaning and now also acc
 | `--op-button-ripple` | `var(--op-ripple)` |
 | `--op-button-selection` | `var(--op-selection)` |
 | `--op-button-success` | `var(--op-success)` |
-| `--op-button-primary` | `var(--op-accent)` |
-| `--op-button-on-solid` | `var(--op-on-accent)` |
+| `--op-button-primary` | `var(--op-solid-primary)` |
+| `--op-button-danger-solid` | `var(--op-solid-danger)` |
+| `--op-button-on-solid` | `var(--op-on-solid)` |
+| `--op-button-success-fill` | `var(--op-success-fill)` |
+| `--op-button-error-fill` | `var(--op-error-fill)` |
+| `--op-button-on-result` | `var(--op-on-result)` |
 | `--op-button-warning` | `var(--op-warning)` |
 | `--op-button-background` | `var(--op-surface)` |
 | Slot | Place |
@@ -149,6 +153,6 @@ The demo page shows these examples:
 
 * **Customization**: Metric props and slots customize this instance; its translated string follows the language selector.
 * **Interactive**.
-* **Variants**: Each variant changes the idle, hover, pressed and pending colors; results, focus, selection and disabled look the same. The first button in a row runs an action.
+* **Variants**: Each variant changes the idle, hover, pressed and pending colors; focus, selection and disabled look the same. Primary and Danger solid show a result as a solid fill, the others as a tint. The first button in a row runs an action.
 * **Static states**.
 * **Link mode**: With href the button renders a real link styled as an icon button.

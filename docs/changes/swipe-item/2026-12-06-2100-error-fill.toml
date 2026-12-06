@@ -1,0 +1,11 @@
+date = "2026-12-06T21:00:00Z"
+status = "approved"
+kind = "feature"
+
+[en]
+summary = "The right action uses the solid error_fill with on_result text."
+check = "Swipe an item left: the action is saturated red with white text in both modes."
+
+[uk]
+summary = "Права дія має суцільну заливку error_fill з текстом on_result."
+check = "Змахніть елемент ліворуч: дія насичено-червона з білим текстом в обох режимах."

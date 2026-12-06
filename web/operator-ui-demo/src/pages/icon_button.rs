@@ -29,7 +29,7 @@ pub fn icon_button() -> AnyView {
             <IconButton icon=icons::VIDEOCAM label="Camera" size=10.0 icon_size=5.0 on_async_click=b.action("open camera")/>
             <IconButton icon=icons::MORE_VERT label="More" size=6.0 icon_size=4.0 on_click=Callback::new(|()| {})/>
         </Example>
-        <Example title="Variants" block=true note="Each variant changes the idle, hover, pressed and pending colors; results, focus, selection and disabled look the same. The first button in a row runs an action.">
+        <Example title="Variants" block=true note="Each variant changes the idle, hover, pressed and pending colors; focus, selection and disabled look the same. Primary and Danger solid show a result as a solid fill, the others as a tint. The first button in a row runs an action.">
             {VARIANTS.into_iter().map(|(name, v)| view! {
                 <div class="demo-row">
                     <Cell label=name><IconButton icon=icons::SEARCH label="Search" variant=v on_async_click=b.action(name)/></Cell>

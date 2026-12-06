@@ -41,7 +41,8 @@
 
 .op-swipe-item-action[data-side="right"] {
   margin-left: auto;
-  background-color: var(--op-swipe-item-right-bg, var(--op-error));
+  background-color: var(--op-swipe-item-right-bg, var(--op-error-fill));
+  color: var(--op-on-result);
 }
 
 .op-swipe-item-content {

@@ -71,8 +71,8 @@ Groups fields, coordinates validation on submit or blur, focuses the first inval
 | `--op-form-background` | `surface` |
 | `--op-form-border` | `border` |
 | `--op-form-error` | `error` |
-| `--op-form-submit-background` | `accent` |
-| `--op-form-submit-text` | `on_accent` |
+| `--op-form-submit-background` | `solid_primary` |
+| `--op-form-submit-text` | `on_solid` |
 | `--op-form-submit-border` | `accent` |
 | `--op-form-reset-background` | `surface` |
 | `--op-form-reset-text` | `text_secondary` |

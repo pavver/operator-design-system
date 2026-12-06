@@ -1,0 +1,11 @@
+date = "2026-12-06T20:00:00Z"
+status = "approved"
+kind = "fix"
+
+[en]
+summary = "`spread` with `vertical` no longer collapses the buttons to zero height: in a column every button takes the full width and keeps its height."
+check = "Open Mixed buttons and variants: the vertical Start / Stop group fills the width with buttons of normal height."
+
+[uk]
+summary = "`spread` разом із `vertical` більше не сплющує кнопки до нульової висоти: у колонці кожна кнопка займає всю ширину й зберігає свою висоту."
+check = "Відкрийте «Змішані кнопки й варіанти»: вертикальна група Start / Stop заповнює ширину кнопками звичайної висоти."

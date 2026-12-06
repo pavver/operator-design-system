@@ -155,10 +155,16 @@ accent_muted = "#4A3820"
 on_accent = "#1A1205"
 on_media = "#FFFFFF"
 overlay_scrim = "#0000008C"
-success = "#A1CB89"
+success = "#39BA00"
 warning = "#DCC36A"
-error = "#F3ADA0"
+error = "#FF7969"
 info = "#83BED0"
+solid_primary = "#684E28"
+solid_danger = "#6D3E39"
+on_solid = "#D5D5D5"
+success_fill = "#2E8B12"
+error_fill = "#C8281C"
+on_result = "#FFFFFF"
 pending = "#6FB3C8"
 hover = "#252525"
 pressed = "#2A2A2A"
@@ -234,10 +240,16 @@ accent_muted = "#F5E6D0"
 on_accent = "#FFFFFF"
 on_media = "#FFFFFF"
 overlay_scrim = "#0000008C"
-success = "#477A2E"
+success = "#387E02"
 warning = "#8A6D00"
-error = "#B3361F"
+error = "#BD2402"
 info = "#2C7489"
+solid_primary = "#BA8540"
+solid_danger = "#CE5B41"
+on_solid = "#FFFFFF"
+success_fill = "#387E02"
+error_fill = "#BD2402"
+on_result = "#FFFFFF"
 pending = "#2C7489"
 hover = "#F4F4F4"
 pressed = "#EBEBEB"
@@ -303,7 +315,9 @@ syntax_punctuation = "#616161"
 [contrast.levels]
 body_text = 75       # Body and label text.
 content_text = 60    # Secondary text and text on colored fills.
+signal_text = 50     # Success and error labels: short text whose hue must stay distinct.
 large_text = 45      # Icons, comments and other non-body glyphs.
+signal_active = 40   # Success and error labels on the hover and pressed tints.
 non_text = 30        # Focus rings, selection outlines, strong borders.
 subtle = 15          # Dividers, borders and disabled content that must stay discernible.
 
@@ -329,35 +343,59 @@ bg = ["background", "surface", "surface_alt", "hover", "pressed"]
 name = "Text on accent"
 level = "content_text"
 fg = ["on_accent"]
-bg = ["accent", "mix(accent 88%, text_primary)", "mix(accent 76%, text_primary)", "error", "mix(error 88%, text_primary)", "mix(error 76%, text_primary)"]
+bg = ["accent", "mix(accent 88%, text_primary)", "mix(accent 76%, text_primary)"]
+
+[[contrast.rule]]
+name = "Solid button"
+level = "content_text"
+fg = ["on_solid"]
+bg = ["solid_primary", "solid_danger"]
+
+[[contrast.rule]]
+name = "Solid button active"
+level = "large_text"
+fg = ["on_solid"]
+bg = ["mix(solid_primary 88%, text_primary)", "mix(solid_primary 76%, text_primary)", "mix(solid_danger 88%, text_primary)", "mix(solid_danger 76%, text_primary)"]
+
+[[contrast.rule]]
+name = "Result fill"
+level = "content_text"
+fg = ["on_result"]
+bg = ["success_fill", "error_fill"]
 
 [[contrast.rule]]
 name = "Signal text"
 level = "content_text"
-fg = ["success", "warning", "error", "info"]
+fg = ["warning", "info"]
+bg = ["background", "surface"]
+
+[[contrast.rule]]
+name = "Result text"
+level = "signal_text"
+fg = ["success", "error"]
 bg = ["background", "surface"]
 
 [[contrast.rule]]
 name = "Danger tint"
-level = "content_text"
+level = "large_text"
 fg = ["error"]
 bg = ["mix(error 15%, surface)"]
 
 [[contrast.rule]]
 name = "Danger tint pressed"
-level = "large_text"
+level = "signal_active"
 fg = ["error"]
 bg = ["mix(error 22%, surface)", "mix(error 30%, surface)"]
 
 [[contrast.rule]]
 name = "Success tint"
-level = "content_text"
+level = "large_text"
 fg = ["success"]
 bg = ["mix(success 15%, surface)"]
 
 [[contrast.rule]]
 name = "Success tint pressed"
-level = "large_text"
+level = "signal_active"
 fg = ["success"]
 bg = ["mix(success 22%, surface)", "mix(success 30%, surface)"]
 

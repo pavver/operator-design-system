@@ -58,6 +58,17 @@ fn palette_groups(p: &Palette) -> Vec<(&'static str, Vec<(&'static str, Rgba)>)>
                 ("info", p.info),
             ],
         ),
+        (
+            "Solid fills",
+            vec![
+                ("solid_primary", p.solid_primary),
+                ("solid_danger", p.solid_danger),
+                ("on_solid", p.on_solid),
+                ("success_fill", p.success_fill),
+                ("error_fill", p.error_fill),
+                ("on_result", p.on_result),
+            ],
+        ),
     ]
 }
 

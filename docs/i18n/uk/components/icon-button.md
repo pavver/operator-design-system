@@ -116,8 +116,12 @@ ActionButton та IconButton спільно використовують змі�
 | `--op-button-ripple` | `var(--op-ripple)` |
 | `--op-button-selection` | `var(--op-selection)` |
 | `--op-button-success` | `var(--op-success)` |
-| `--op-button-primary` | `var(--op-accent)` |
-| `--op-button-on-solid` | `var(--op-on-accent)` |
+| `--op-button-primary` | `var(--op-solid-primary)` |
+| `--op-button-danger-solid` | `var(--op-solid-danger)` |
+| `--op-button-on-solid` | `var(--op-on-solid)` |
+| `--op-button-success-fill` | `var(--op-success-fill)` |
+| `--op-button-error-fill` | `var(--op-error-fill)` |
+| `--op-button-on-result` | `var(--op-on-result)` |
 | `--op-button-warning` | `var(--op-warning)` |
 | `--op-button-background` | `var(--op-surface)` |
 | Слот | Розташування |
@@ -149,6 +153,6 @@ ActionButton та IconButton спільно використовують змі�
 
 * **Налаштування**: Параметри розмірів і слоти налаштовують цей екземпляр; переклад напису відповідає вибраній мові.
 * **Інтерактивний приклад**.
-* **Варіанти**: Кожен варіант змінює кольори спокою, наведення, натискання й очікування; результати, фокус, вибір і вимкнений стан однакові. Перша кнопка в рядку виконує дію.
+* **Варіанти**: Кожен варіант змінює кольори спокою, наведення, натискання й очікування; фокус, вибір і вимкнений стан однакові. Primary і Danger solid показують результат суцільною заливкою, решта — відтінком. Перша кнопка в рядку виконує дію.
 * **Статичні стани**.
 * **Режим посилання**: З href кнопка стає справжнім посиланням, оформленим як кнопка з піктограмою.

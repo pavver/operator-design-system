@@ -1,0 +1,11 @@
+date = "2026-12-06T21:00:00Z"
+status = "approved"
+kind = "feature"
+
+[en]
+summary = "More saturated success and error colors, and new tokens for solid fills: solid_primary, solid_danger, on_solid, success_fill, error_fill and on_result. The minimum contrast of success and error text is 50 instead of 60, 45 on the 15% tint and 40 on the hover and pressed tints."
+check = "Compare success and error in the dark mode: they are easy to tell apart."
+
+[uk]
+summary = "Насиченіші кольори success і error та нові токени суцільних заливок: solid_primary, solid_danger, on_solid, success_fill, error_fill і on_result. Мінімальний контраст тексту success і error — 50 замість 60, 45 на відтінку 15% і 40 на відтінках наведення й натискання."
+check = "Порівняйте success і error у темному режимі: їх легко розрізнити."

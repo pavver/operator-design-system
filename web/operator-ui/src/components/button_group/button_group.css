@@ -16,8 +16,23 @@
     width: 100%;
 }
 
-.op-button-group[data-spread] > * {
+/* Spread shares the width in a row; a column keeps each button's height and stretches its width. */
+.op-button-group[data-spread]:not([data-vertical]) > * {
     flex: 1 1 0;
+}
+
+/* Next to text buttons, icon buttons take the text button height (squares in a row). */
+.op-button-group:has(.op-btn) {
+    --op-button-size: var(--op-button-height, var(--op-dim-row-standard));
+}
+
+/* One width in a column: every button, icon buttons included, takes the group width. */
+.op-button-group[data-vertical] > * {
+    align-self: stretch;
+}
+.op-button-group[data-vertical] > .op-icon-btn,
+.op-button-group[data-vertical] > * > .op-icon-btn {
+    width: 100%;
 }
 
 /* Share borders between joined buttons */

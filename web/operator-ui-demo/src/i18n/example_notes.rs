@@ -3,8 +3,8 @@
 pub fn ukrainian(key: &str) -> Option<&'static str> {
     Some(match key {
         "Only one section is open at a time." => "Одночасно відкрито лише один розділ.",
-        "Each variant changes the idle, hover, pressed and pending colors; results, focus, selection and disabled look the same. The first button in a row runs an action." => {
-            "Кожен варіант змінює кольори спокою, наведення, натискання й очікування; результати, фокус, вибір і вимкнений стан однакові. Перша кнопка в рядку виконує дію."
+        "Each variant changes the idle, hover, pressed and pending colors; focus, selection and disabled look the same. Primary and Danger solid show a result as a solid fill, the others as a tint. The first button in a row runs an action." => {
+            "Кожен варіант змінює кольори спокою, наведення, натискання й очікування; фокус, вибір і вимкнений стан однакові. Primary і Danger solid показують результат суцільною заливкою, решта — відтінком. Перша кнопка в рядку виконує дію."
         }
         "The spinner turns in place of the label, then fades into a segment inside the border. pending_content replaces the label from then on: here with a text and with an icon." => {
             "Спінер обертається на місці підпису, а потім плавно змінюється сегментом усередині рамки. Відтоді pending_content замінює підпис: тут текстом і піктограмою."
@@ -52,6 +52,9 @@ pub fn ukrainian(key: &str) -> Option<&'static str> {
             "Коли exclusive вимкнено, кожна кнопка виконує дію незалежно."
         }
         "Stretches buttons to fill available width." => "Розтягує кнопки на всю доступну ширину.",
+        "Icon and text buttons share one row; a variant colors only its own button." => {
+            "Кнопки з піктограмою й текстом ділять один ряд; варіант фарбує лише свою кнопку."
+        }
         "Vertical stack sharing horizontal borders." => {
             "Вертикальний стос зі спільними горизонтальними рамками."
         }

@@ -18,7 +18,7 @@ Compact number badge for unread messages, alarms, or totals.
 | :--- | :--- | :--- |
 | Accent | `accent` background, `on_accent` text. | New or unread items. |
 | Neutral | `surface_alt` background, `border` outline, `text_secondary` text. | Plain totals. |
-| Error | `error` background, `on_accent` text. | Failures and alarms. |
+| Error | `error_fill` background, `on_result` text. | Failures and alarms. |
 
 ## Behavior
 
@@ -49,8 +49,8 @@ Compact number badge for unread messages, alarms, or totals.
 | `--op-counter-neutral-background` | `surface_alt` |
 | `--op-counter-neutral-text` | `text_secondary` |
 | `--op-counter-neutral-border` | `border` |
-| `--op-counter-error-background` | `error` |
-| `--op-counter-error-text` | `on_accent` |
+| `--op-counter-error-background` | `error_fill` |
+| `--op-counter-error-text` | `on_result` |
 
 `class` and `style` apply to the root.
 

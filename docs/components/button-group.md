@@ -19,7 +19,9 @@ Do not use `ButtonGroup` for mutually exclusive single selections when [Segmente
 
 * Adjacent buttons share their dividing borders.
 * When focused or hovered, an active button is elevated above its siblings so its focus outline stays fully visible.
-* In `spread` mode, each child expands equally to fill the full container width.
+* In `spread` mode, each child expands equally to fill the full container width; in a `vertical` group every child takes the full width and keeps its height.
+* All buttons of a row share one height: next to text buttons, an icon button takes the text button height and stays square.
+* All buttons of a `vertical` group share one width, the width of the group; icon buttons also take the text button height.
 * In `vertical` mode, buttons stack vertically with shared horizontal borders.
 * `enabled` switches every [ActionButton](action-button.md) and [IconButton](icon-button.md) inside the group on or off.
 * Each button keeps its own [Pending](../foundations/states.md), success and error feedback.

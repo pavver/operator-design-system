@@ -91,6 +91,28 @@ pub fn button_group() -> AnyView {
                 </ButtonGroup>
             </div>
         </Example>
+        <Example
+            title="Mixed buttons and variants"
+            note="Icon and text buttons share one row; a variant colors only its own button."
+            block=true
+        >
+            <div class="demo-stack demo-narrow">
+                <ButtonGroup>
+                    <IconButton icon=icons::ARROW_BACK label="Back" on_async_click=b.action("back")/>
+                    <ActionButton text="Discard" variant=ButtonVariant::Danger on_click=b.action("discard")/>
+                    <ActionButton text="Save" icon=icons::CHECK variant=ButtonVariant::Primary on_click=b.action("save")/>
+                </ButtonGroup>
+                <ButtonGroup vertical=true>
+                    <IconButton icon=icons::REFRESH label="Refresh" on_async_click=b.action("refresh")/>
+                    <ActionButton text="Restart service" on_click=b.action("restart")/>
+                    <ActionButton text="Stop" variant=ButtonVariant::Danger on_click=b.action("stop")/>
+                </ButtonGroup>
+                <ButtonGroup vertical=true spread=true>
+                    <ActionButton text="Start" variant=ButtonVariant::Success on_click=b.action("start")/>
+                    <ActionButton text="Stop" variant=ButtonVariant::DangerSolid on_click=b.action("stop")/>
+                </ButtonGroup>
+            </div>
+        </Example>
         <Example title="Customization" note="A gap between the buttons instead of shared borders." block=true>
             <div class="demo-stack demo-narrow">
                 <ButtonGroup gap=2.0>

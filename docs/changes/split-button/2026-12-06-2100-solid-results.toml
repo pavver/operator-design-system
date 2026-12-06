@@ -1,0 +1,11 @@
+date = "2026-12-06T21:00:00Z"
+status = "approved"
+kind = "feature"
+
+[en]
+summary = "Primary and DangerSolid have a muted resting fill and show a result as a brighter solid green or red fill. DangerSolid takes its fill from --op-button-danger-solid instead of --op-button-error."
+check = "Run a Primary and a DangerSolid SplitButton with success and error in both modes: the result is brighter than the resting button."
+
+[uk]
+summary = "Primary і DangerSolid мають приглушену заливку у спокої й показують результат яскравішою суцільною зеленою або червоною заливкою. DangerSolid бере заливку з --op-button-danger-solid замість --op-button-error."
+check = "Запустіть SplitButton Primary і DangerSolid з успіхом і помилкою в обох режимах: результат яскравіший за кнопку у спокої."

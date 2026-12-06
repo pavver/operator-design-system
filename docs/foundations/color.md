@@ -51,11 +51,25 @@ That file is the single source of truth; this document explains the roles.
 | :--- | :--- | :--- | :--- |
 | `accent` | `#F0A53A` | `#A35C00` | Focus, selection, the current value. Selected text is highlighted with `accent` at 30% opacity. |
 | `pending` | `#6FB3C8` | `#2C7489` | Work in progress. |
-| `success` | `#A1CB89` | `#477A2E` | Confirmed result. |
-| `error` | `#F3ADA0` | `#B3361F` | Failed result, destructive action. |
+| `success` | `#39BA00` | `#387E02` | Confirmed result. |
+| `error` | `#FF7969` | `#BD2402` | Failed result, destructive action. |
 | `warning` | `#DCC36A` | `#8A6D00` | Attention without failure. |
 | `info` | `#83BED0` | `#2C7489` | Neutral information. |
 | `status_live` | `#DC2626` | `#DC2626` | Active broadcast or recording indicator. |
+
+### Solid fills
+
+The resting fills are muted, so a result is the brightest fill on the screen.
+The result fills are separate from `success` and `error`, which are light in the dark palette to be readable as text.
+
+| Token | Dark | Light | Role |
+| :--- | :--- | :--- | :--- |
+| `solid_primary` | `#684E28` | `#BA8540` | Resting fill of `Primary` buttons. |
+| `solid_danger` | `#6D3E39` | `#CE5B41` | Resting fill of `DangerSolid` buttons. |
+| `on_solid` | `#D5D5D5` | `#FFFFFF` | Content on the resting fills. |
+| `success_fill` | `#2E8B12` | `#387E02` | Solid fill of a confirmed result. |
+| `error_fill` | `#C8281C` | `#BD2402` | Solid fill of a failed result, error counters and destructive swipe actions. |
+| `on_result` | `#FFFFFF` | `#FFFFFF` | Content on `success_fill` and `error_fill`. |
 
 ## Contrast
 
@@ -66,8 +80,10 @@ The token generator fails when a pair is below its level; `cargo run -p operator
 | Level | Minimum `Lc` | Pairs |
 | :--- | :--- | :--- |
 | `body_text` | 75 | `text_primary` on surfaces, hover, pressed and selection; terminal text. |
-| `content_text` | 60 | `text_secondary`; signal colors on surfaces and on their `15%` tint; `on_accent` on `accent` and `error` fills; code. |
-| `large_text` | 45 | Icons; code comments; signal colors on the `22%` and `30%` tints of hover and press. |
+| `content_text` | 60 | `text_secondary`; `warning` and `info` on surfaces; `warning` on its `15%` tint; `on_accent` on `accent`; `on_solid` and `on_result` on their fills; code. |
+| `signal_text` | 50 | `success` and `error` on surfaces. A higher minimum turns both into pastels that are hard to tell apart in the dark palette. |
+| `large_text` | 45 | Icons; code comments; `success` and `error` on their `15%` tint; `warning` on the `22%` and `30%` tints; `on_solid` on hovered and pressed fills. |
+| `signal_active` | 40 | `success` and `error` on the `22%` and `30%` tints of hover and press. |
 | `non_text` | 30 | `accent` and `border_strong` outlines; the `pending` segment. |
 | `subtle` | 15 | `border`; disabled content. |
 

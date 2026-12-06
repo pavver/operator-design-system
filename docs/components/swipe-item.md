@@ -47,7 +47,7 @@ It supports touch and pointer dragging with directional thresholds and automatic
 | :--- | :--- |
 | `--op-swipe-item-background` | `surface` |
 | `--op-swipe-item-left-bg` | `accent` |
-| `--op-swipe-item-right-bg` | `error` |
+| `--op-swipe-item-right-bg` | `error_fill` |
 
 ## Strings
 

@@ -1,0 +1,11 @@
+date = "2026-12-06T21:00:00Z"
+status = "approved"
+kind = "feature"
+
+[en]
+summary = "The submit button uses the muted solid_primary fill with on_solid text."
+check = "The submit button looks like a Primary ActionButton."
+
+[uk]
+summary = "Кнопка надсилання має приглушену заливку solid_primary з текстом on_solid."
+check = "Кнопка надсилання виглядає як ActionButton Primary."

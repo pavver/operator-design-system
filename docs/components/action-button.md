@@ -34,15 +34,16 @@ Rectangular button that runs an async action and shows its outcome.
 ## Variants
 
 `variant` sets the colors of the resting, hover, pressed and pending looks.
-Results, focus, selection and the disabled look are the same for every variant.
+Focus, selection and the disabled look are the same for every variant.
+Results are too, except on `Primary` and `DangerSolid`: there the background is a solid `success_fill` or `error_fill` with `on_result` content, so the result is brighter than the muted resting fill.
 
 | Variant | Use | Background | Content | Outline |
 | :--- | :--- | :--- | :--- | :--- |
 | `Standard` | Most actions. | `surface`; hover `hover`; pressed `pressed` | `text_primary` | `border`; hover and pressed `border_strong` |
-| `Primary` | The main action of a group, such as OK, Save or Next. | `accent`; hover mixed 12% and pressed 24% with `text_primary`, which raises the contrast with `on_accent` in both modes | `on_accent` | `accent` |
+| `Primary` | The main action of a group, such as OK, Save or Next. | `solid_primary`; hover mixed 12% and pressed 24% with `text_primary` | `on_solid` | `solid_primary` |
 | `Ghost` | Secondary actions in toolbars and dense panels. | Transparent; hover `hover`; pressed `pressed` | `text_primary` | None |
 | `Danger` | Destructive actions. | `error` at 15%; hover 22%; pressed 30% | `error` | `border`; hover and pressed `border_strong` |
-| `DangerSolid` | Irreversible actions that need the strongest warning. | `error`; hover mixed 12% and pressed 24% with `text_primary`, which raises the contrast with `on_accent` in both modes | `on_accent` | `error` |
+| `DangerSolid` | Irreversible actions that need the strongest warning. | `solid_danger`; hover mixed 12% and pressed 24% with `text_primary` | `on_solid` | `solid_danger` |
 | `Success` | Confirming a good outcome, such as Accept. | `success` at 15%; hover 22%; pressed 30% | `success` | `border`; hover and pressed `border_strong` |
 | `Warning` | Proceeding despite a risk. | `warning` at 15%; hover 22%; pressed 30% | `warning` | `border`; hover and pressed `border_strong` |
 
@@ -157,8 +158,12 @@ ActionButton and IconButton share `--op-button-*` variables for metrics and colo
 | `--op-button-background` | `var(--op-surface)` |
 | `--op-button-disabled-text` | `var(--op-text-disabled)` |
 | `--op-button-text` | `var(--op-text-primary)` |
-| `--op-button-primary` | `var(--op-accent)` |
-| `--op-button-on-solid` | `var(--op-on-accent)` |
+| `--op-button-primary` | `var(--op-solid-primary)` |
+| `--op-button-danger-solid` | `var(--op-solid-danger)` |
+| `--op-button-on-solid` | `var(--op-on-solid)` |
+| `--op-button-success-fill` | `var(--op-success-fill)` |
+| `--op-button-error-fill` | `var(--op-error-fill)` |
+| `--op-button-on-result` | `var(--op-on-result)` |
 | `--op-button-warning` | `var(--op-warning)` |
 | Slot | Place |
 | :--- | :--- |
@@ -192,7 +197,7 @@ The demo page shows these examples:
 * **Customization**: Metric props and slots customize this instance; its translated string follows the language selector.
 * **Interactive**: Async action with a pending running border, a 500 ms result icon flash and a 300 ms tail. Clicks are blocked while pending.
 * **Pending content**: The spinner turns in place of the label, then fades into a segment inside the border. pending_content replaces the label from then on: here with a text and with an icon.
-* **Variants**: Each variant changes the idle, hover, pressed and pending colors; results, focus, selection and disabled look the same. The first button in a row runs an action.
+* **Variants**: Each variant changes the idle, hover, pressed and pending colors; focus, selection and disabled look the same. Primary and Danger solid show a result as a solid fill, the others as a tint. The first button in a row runs an action.
 * **Static states**.
 * **Long text**.
 * **Link mode**: With href the button renders a real link: crawlers follow it, and middle-click, Ctrl+click, and the context menu work. Only Idle, Pressed, and Disabled apply.

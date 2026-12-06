@@ -1,0 +1,11 @@
+date = "2026-12-06T21:00:00Z"
+status = "approved"
+kind = "feature"
+
+[en]
+summary = "The error tone uses the solid error_fill with on_result text."
+check = "The error counter is saturated red with white digits in both modes."
+
+[uk]
+summary = "Тон помилки має суцільну заливку error_fill з текстом on_result."
+check = "Лічильник помилок насичено-червоний з білими цифрами в обох режимах."

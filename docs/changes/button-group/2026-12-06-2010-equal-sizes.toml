@@ -1,0 +1,11 @@
+date = "2026-12-06T20:10:00Z"
+status = "approved"
+kind = "feature"
+
+[en]
+summary = "Buttons of a group share one size along the cross axis: next to text buttons an icon button takes the text button height (square in a row), and in a vertical group every button, icon buttons included, takes the group width."
+check = "Open Mixed buttons and variants: the back icon button is as tall as Discard and Save; in the vertical group the refresh icon button is as wide and as tall as the text buttons."
+
+[uk]
+summary = "Кнопки групи мають однаковий розмір упоперек групи: поруч із текстовими кнопками кнопка з піктограмою бере висоту текстової (квадрат у ряду), а у вертикальній групі кожна кнопка, зокрема з піктограмою, займає ширину групи."
+check = "Відкрийте «Змішані кнопки й варіанти»: кнопка «назад» така ж висока, як Discard і Save; у вертикальній групі кнопка оновлення така ж широка й висока, як текстові кнопки."
