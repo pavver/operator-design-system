@@ -1,0 +1,11 @@
+date = "2026-12-06T16:00:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "Built-in component texts in English and Ukrainian: new `Locale` (`En`, `Uk`), `ThemeRoot locale=...` (inherited by nested roots, sets `lang`), and `ui_text` resolves the prop, the app lookup, the locale text, then the English default. New `use_ui_preferences(prefix)` keeps theme, mode and locale in `localStorage`; with nothing saved the mode follows the system color scheme and the locale the browser language. A test fails when a `ui_text` key has no Ukrainian text."
+check = "Clear the site data and open the demo: the mode matches the system and the language the browser. Switch the language and the mode, reload: both stay. In Ukrainian, a pending ActionButton announces Завантаження."
+
+[uk]
+summary = "Вбудовані тексти компонентів англійською й українською: новий `Locale` (`En`, `Uk`), `ThemeRoot locale=...` (вкладені корені успадковують, встановлює `lang`), а `ui_text` бере проп, пошук застосунку, текст мови, потім англійський типовий. Новий `use_ui_preferences(prefix)` зберігає тему, режим і мову в `localStorage`; якщо нічого не збережено, режим слідує за системною схемою кольорів, а мова — за мовою браузера. Тест не пропускає ключ `ui_text` без українського тексту."
+check = "Очистьте дані сайту й відкрийте демо: режим відповідає системному, а мова — мові браузера. Змініть мову й режим, перезавантажте: обидва лишаються. Українською ActionButton в очікуванні оголошує «Завантаження»."

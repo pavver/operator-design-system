@@ -79,6 +79,7 @@ On phones, it docks to the bottom edge and replaces the software virtual keyboar
 | `media-keyboard.stickers` | `"Stickers"` | Stickers tab button label. |
 | `media-keyboard.gifs` | `"GIF"` | GIF tab button label. |
 | `media-keyboard.backspace` | `"Backspace"` | Accessible label for backspace button. |
+| `media-keyboard.label` | `"Media keyboard"` | Accessible name of the keyboard. |
 
 ## Icons
 

@@ -1,7 +1,7 @@
 //! Ukrainian built-in component strings, including calendar and editor command lookups.
 
 /// Unknown keys keep the component's English default.
-pub fn ukrainian(key: &str) -> Option<&'static str> {
+pub(crate) fn ukrainian(key: &str) -> Option<&'static str> {
     Some(match key {
         "accordion.expand" => "Розгорнути",
         "accordion.collapse" => "Згорнути",
@@ -343,6 +343,41 @@ pub fn ukrainian(key: &str) -> Option<&'static str> {
         "wizard.loading" => "Обробка",
         "wizard.success" => "Завершено",
         "wizard.error" => "Помилка",
+        "emoji-picker.categories" => "Категорії емодзі",
+        "emoji-picker.empty" => "Емодзі не знайдено",
+        "emoji-picker.search-prefix" => "Пошук",
+        "gallery-viewer.thumbnails" => "Мініатюри медіа",
+        "gallery-viewer.video-error" => "Відео недоступне",
+        "gif-picker.tags" => "Популярні теги GIF",
+        "launcher-tile.error" => "Помилка",
+        "launcher-tile.loading" => "Завантаження",
+        "launcher-tile.success" => "Успішно",
+        "media-keyboard.backspace" => "Видалити",
+        "media-record.locked-label" => "Запис зафіксовано (натисніть, щоб зупинити)",
+        "pull-to-refresh.error" => "Не вдалося оновити",
+        "pull-to-refresh.success" => "Оновлено",
+        "reaction-picker.empty" => "Немає доступних реакцій",
+        "reaction-picker.more" => "Більше реакцій",
+        "reaction-picker.quick-reactions" => "Швидкі реакції",
+        "sticker-picker.empty" => "Стікерів не знайдено",
+        "sticker-picker.packs" => "Набори стікерів",
+        "sticker-picker.recent" => "Нещодавні стікери",
+        "sticker-picker.search-prefix" => "Результати пошуку",
+        "video-stream.connecting" => "Підключення потоку…",
+        "video-stream.load-error" => "Не вдалося завантажити відеопотік",
+        "media-keyboard.label" => "Медіаклавіатура",
+        "chat-message.add-reaction" => "Додати реакцію",
+        "chat-message.mentioned" => "Вас згадано",
+        "chat-message.pinned" => "Закріплено",
+        "chat-message.muted" => "Без звуку",
+        "chat-message.link-preview" => "Зображення попереднього перегляду посилання",
+        "chat-message.story" => "Тло історії",
+        "chat-message.copy-code" => "Копіювати код",
+        "chat-message.video-note" => "Обкладинка відеоповідомлення",
+        "chat-message.sticker" => "Стікер",
+        "carousel.role" => "карусель",
+        "carousel.slide-role" => "слайд",
+        "wizard.steps" => "Кроки",
         _ => return None,
     })
 }

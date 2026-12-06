@@ -150,7 +150,7 @@ pub fn MediaKeyboard(
                 style=stl
                 data-phone=move || (!is_desktop.get()).then_some("true")
                 role="region"
-                aria-label="Media keyboard"
+                aria-label=ui_text(None::<String>.into(), "media-keyboard.label", "Media keyboard")
             >
                 <div class="op-media-keyboard__content">
                     {move || match current_tab.get() {

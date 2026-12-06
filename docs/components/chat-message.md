@@ -104,6 +104,19 @@ When displaying standalone 1 to 3 emojis, `ChatMessage` automatically switches t
 `ChatMessage` does not hardcode user visible copy.
 All text labels, headers, and excerpt texts are provided via props.
 Built-in utility labels (`edited`, `COPIED`, `SPOILER`, `PAID`) can be tailored through application props or customized slots.
+Accessible names and alternative texts use these keys:
+
+| Key | Default (en) | Description |
+| :--- | :--- | :--- |
+| `chat-message.add-reaction` | `Add reaction` | Accessible name of the add-reaction button. |
+| `chat-message.mentioned` | `Mentioned` | Status name of the mention badge. |
+| `chat-message.pinned` | `Pinned` | Status name of the pinned mark. |
+| `chat-message.muted` | `Muted` | Status name of the muted mark. |
+| `chat-message.link-preview` | `Link preview image` | Alternative text of the link preview image. |
+| `chat-message.story` | `Story background` | Alternative text of the story background. |
+| `chat-message.copy-code` | `Copy code to clipboard` | Accessible name of the code copy button. |
+| `chat-message.video-note` | `Video note poster` | Alternative text of the video note poster. |
+| `chat-message.sticker` | `Sticker` | Alternative text of a sticker. |
 
 ### Icons
 

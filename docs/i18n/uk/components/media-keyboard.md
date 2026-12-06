@@ -79,6 +79,7 @@
 | `media-keyboard.stickers` | `"Stickers"` | Підпис вкладки стікерів. |
 | `media-keyboard.gifs` | `"GIF"` | Підпис вкладки GIF. |
 | `media-keyboard.backspace` | `"Backspace"` | Доступна назва кнопки видалення символу. |
+| `media-keyboard.label` | `"Media keyboard"` | Доступна назва клавіатури. |
 
 ## Піктограми
 

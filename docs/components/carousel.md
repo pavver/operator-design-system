@@ -73,6 +73,8 @@ It supports automatic rotation paused on hover and focus, as well as full keyboa
 | `carousel.prev` | `Previous slide` | Screen reader label for previous button. |
 | `carousel.next` | `Next slide` | Screen reader label for next button. |
 | `carousel.label` | `Carousel` | Region label for the carousel. |
+| `carousel.role` | `carousel` | Role description of the carousel region. |
+| `carousel.slide-role` | `slide` | Role description of each slide. |
 
 ## Icons
 

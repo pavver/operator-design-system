@@ -4,6 +4,7 @@ mod action;
 mod action_scope;
 pub mod custom;
 pub mod glyph;
+mod locale;
 #[cfg(feature = "observers")]
 pub mod observers;
 pub mod overlay;
@@ -11,6 +12,7 @@ mod ripple;
 #[cfg(any(feature = "dialog", feature = "sheet", feature = "gallery-viewer"))]
 mod scroll_lock;
 mod state;
+mod strings_uk;
 #[cfg(any(feature = "code-block", feature = "console-terminal"))]
 pub(crate) mod styled_text;
 pub mod theme;
@@ -25,6 +27,7 @@ pub(crate) use action::copy_action;
 pub use action::{ActionResult, AsyncAction, JobToken, copy_text, sleep_ms};
 pub use action_scope::{ActionScope, join_action_scope};
 pub use custom::*;
+pub use locale::{Locale, UiLocale, UiPreferences, use_locale, use_ui_preferences};
 #[cfg(feature = "observers")]
 pub use observers::*;
 pub use overlay::*;

@@ -1,6 +1,5 @@
 //! Operator UI documentation, generated from the shared Markdown specifications.
 
-mod component_strings;
 mod doc_page;
 mod docs;
 mod history;
@@ -20,7 +19,6 @@ use kit::Backend;
 use leptos::ev;
 use leptos::prelude::*;
 use operator_ui::prelude::*;
-use operator_ui::tokens::Theme as TokenTheme;
 use routing::{current_hash, parse_route, scroll_to};
 use shell::{Sidebar, TopBar};
 
@@ -46,15 +44,12 @@ fn NotFound(slug: String) -> impl IntoView {
 
 #[component]
 fn App() -> impl IntoView {
-    let language = RwSignal::new(i18n::initial_language());
+    // Theme, mode and language survive a reload; the first visit follows the system.
+    let prefs = use_ui_preferences("ods");
+    let language = prefs.locale;
     provide_context(language);
-    // Read the signal inside the lookup so mounted components follow the language picker.
-    let strings = Callback::new(move |key: &'static str| match language.get() {
-        i18n::Lang::En => None,
-        i18n::Lang::Uk => component_strings::ukrainian(key).map(str::to_string),
-    });
-    let theme = RwSignal::new(TokenTheme::Operator);
-    let dark = RwSignal::new(true);
+    let theme = prefs.theme;
+    let dark = prefs.dark;
     provide_context(Backend::new());
 
     let hash = RwSignal::new(current_hash());
@@ -96,7 +91,7 @@ fn App() -> impl IntoView {
     };
 
     view! {
-        <ThemeRoot theme=theme dark=dark strings=strings class="docs-root">
+        <ThemeRoot theme=theme dark=dark locale=language class="docs-root">
             <ToastHost>
                 <TopBar dark=dark menu_open=menu_open/>
                 <div class="docs-layout" data-home=move || slug.with(String::is_empty).then_some("")>

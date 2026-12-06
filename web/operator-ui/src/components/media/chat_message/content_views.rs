@@ -10,6 +10,7 @@ use crate::components::chat_message::types::{
     StoryAttachment, WebPagePreview,
 };
 use crate::components::primitives::Icon;
+use crate::core::ui_text;
 use leptos::prelude::*;
 use operator_ui_tokens::dim;
 use operator_ui_tokens::icons;
@@ -151,7 +152,7 @@ pub fn WebPagePreviewView(
             }
         >
             {web_page.preview_image_url.map(|img_url| view! {
-                <img class="op-chat-webpage-thumb" src=img_url alt="Link preview image" />
+                <img class="op-chat-webpage-thumb" src=img_url alt=ui_text(None::<String>.into(), "chat-message.link-preview", "Link preview image") />
             })}
             <div class="op-chat-webpage-body">
                 <div class="op-chat-webpage-bar" />
@@ -252,7 +253,7 @@ pub fn StoryAttachmentView(
                 }
             }
         >
-            <img class="op-chat-story-media" src=story.media_url alt="Story background" />
+            <img class="op-chat-story-media" src=story.media_url alt=ui_text(None::<String>.into(), "chat-message.story", "Story background") />
             <div class="op-chat-story-overlay" />
             <div class="op-chat-story-header">
                 {if let Some(avatar) = story.author_avatar_url {
@@ -313,7 +314,7 @@ pub fn CodeBlockView(
                             let _ = &code_for_copy;
                         }
                     }
-                    aria-label="Copy code to clipboard"
+                    aria-label=ui_text(None::<String>.into(), "chat-message.copy-code", "Copy code to clipboard")
                 >
                     <Icon icon=if is_copied.get() { icons::CHECK } else { icons::CONTENT_COPY } size=dim::ICON_XSMALL />
                     <span>{move || if is_copied.get() { "COPIED" } else { "COPY" }}</span>

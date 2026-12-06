@@ -6,6 +6,7 @@ use crate::components::chat_message::types::{
     AudioAttachment, ChatMediaItem, DeliveryStatus, StickerAttachment, StickerFormat,
     VideoNoteAttachment, VoiceAttachment,
 };
+use crate::core::ui_text;
 use leptos::prelude::*;
 
 /// Formats byte count into human-readable units.
@@ -222,7 +223,7 @@ pub fn VideoNoteView(
                 }
             >
                 {video_note.thumbnail_url.map(|thumb| view! {
-                    <img class="op-chat-video-note-thumb" src=thumb alt="Video note poster" />
+                    <img class="op-chat-video-note-thumb" src=thumb alt=ui_text(None::<String>.into(), "chat-message.video-note", "Video note poster") />
                 })}
                 <span class="op-chat-video-note-play">"▶"</span>
                 <span class="op-chat-video-note-duration">{dur_text}</span>
@@ -270,7 +271,7 @@ pub fn StickerView(
                             class="op-chat-sticker-svg"
                             aria-label=sticker.emoji.clone().unwrap_or_else(|| "Sticker".to_string())
                         >
-                            <img class="op-chat-sticker-img" src=sticker.url alt="Sticker" />
+                            <img class="op-chat-sticker-img" src=sticker.url alt=ui_text(None::<String>.into(), "chat-message.sticker", "Sticker") />
                         </div>
                     }.into_any(),
                 }}

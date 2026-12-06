@@ -6,77 +6,19 @@ mod example_titles;
 use leptos::prelude::*;
 use operator_ui::prelude::*;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Lang {
-    En,
-    Uk,
-}
+/// The site language is the library's locale, so components follow it with no extra lookup.
+pub use operator_ui::prelude::Locale as Lang;
 
-impl Lang {
-    pub const ALL: &[Lang] = &[Self::En, Self::Uk];
-
-    pub fn code(self) -> &'static str {
-        match self {
-            Self::En => "en",
-            Self::Uk => "uk",
-        }
-    }
-
-    pub fn from_code(code: &str) -> Option<Self> {
-        let trimmed = code.trim();
-        Self::ALL
-            .iter()
-            .copied()
-            .find(|&lang| lang.code().eq_ignore_ascii_case(trimmed))
-    }
-
-    pub fn to_operator_language(self) -> Option<Language> {
-        Language::from_code(self.code())
-    }
-
-    pub fn to_language_option(self) -> LanguageOption {
-        if let Some(op_lang) = self.to_operator_language() {
-            LanguageOption::from(op_lang)
-        } else {
-            LanguageOption::new(self.code(), self.code(), self.code())
-        }
-    }
+fn language_option(lang: Lang) -> LanguageOption {
+    Language::from_code(lang.code()).map_or_else(
+        || LanguageOption::new(lang.code(), lang.code(), lang.code()),
+        LanguageOption::from,
+    )
 }
 
 /// Returns the site's supported languages mapped to Operator UI LanguageOptions.
 pub fn supported_languages() -> Vec<LanguageOption> {
-    Lang::ALL.iter().map(|&l| l.to_language_option()).collect()
-}
-
-/// Storage may be unavailable in private browsing or restricted embedded contexts.
-pub fn initial_language() -> Lang {
-    let Some(window) = web_sys::window() else {
-        return Lang::En;
-    };
-    let stored = window
-        .local_storage()
-        .ok()
-        .flatten()
-        .and_then(|storage| storage.get_item("ods-lang").ok().flatten());
-    if let Some(lang) = stored.as_deref().and_then(Lang::from_code) {
-        return lang;
-    }
-    if let Some(nav_lang) = window.navigator().language() {
-        let nav_lower = nav_lang.to_ascii_lowercase();
-        for &lang in Lang::ALL {
-            if nav_lower.starts_with(lang.code()) {
-                return lang;
-            }
-        }
-    }
-    Lang::En
-}
-
-pub fn select_language(language: RwSignal<Lang>, value: Lang) {
-    language.set(value);
-    if let Some(storage) = web_sys::window().and_then(|w| w.local_storage().ok().flatten()) {
-        let _ = storage.set_item("ods-lang", value.code());
-    }
+    Lang::ALL.iter().map(|&l| language_option(l)).collect()
 }
 
 pub fn lang() -> Lang {

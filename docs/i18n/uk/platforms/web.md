@@ -33,9 +33,11 @@ use operator_ui::prelude::*;
 
 #[component]
 fn Settings() -> impl IntoView {
+    // Theme, mode and locale survive a reload; the first visit follows the system.
+    let prefs = use_ui_preferences("my-app");
     let name = RwSignal::new("Gate-North".to_string());
     view! {
-        <ThemeRoot>
+        <ThemeRoot theme=prefs.theme dark=prefs.dark locale=prefs.locale>
             <TextField
                 value=name
                 placeholder="Device name"
@@ -49,6 +51,8 @@ fn Settings() -> impl IntoView {
     }
 }
 ```
+
+Вбудовані тексти компонентів слідують за `locale` (англійська й українська); див. [Налаштування](../foundations/customization.md).
 
 Застосунок надає Cascadia Code через `@font-face`.
 Сайт документації показує, як це зробити, у [demo.css](../../web/operator-ui-demo/demo.css).

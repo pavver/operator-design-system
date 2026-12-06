@@ -67,10 +67,27 @@ A scoped slot receives data from the component, for example the option it render
 
 Components never show hard-coded text.
 Every built-in text (button labels, accessible names, placeholders, month names) has a key such as `search-field.clear` and an English default.
-Resolution order: the component prop, then the application's lookup for the key, then the English default.
+Resolution order: the component prop, then the application's lookup for the key, then the built-in text of the active locale, then the English default.
 
-The application provides one lookup for the whole tree through the theme root (`ThemeRoot strings=...` on the web); it reads its current language inside the lookup, so every string follows a language switch.
-Each specification lists its keys in the **Strings** table.
+The library ships built-in texts for every key in these locales:
+
+| Locale | Code |
+| :--- | :--- |
+| English | `en` |
+| Ukrainian | `uk` |
+
+* The theme root takes the active locale (`ThemeRoot locale=...` on the web); nested roots inherit it, and it sets the `lang` attribute of the root.
+* The application may still override single keys through one lookup for the whole tree (`ThemeRoot strings=...` on the web); it reads its current language inside the lookup, so every string follows a language switch.
+* A test fails the build when a key has no text in a built-in locale.
+* Each specification lists its keys in the **Strings** table.
+
+### Saved preferences
+
+`use_ui_preferences(prefix)` returns the theme, mode and locale signals for the theme root and keeps them in `localStorage` under `<prefix>.theme`, `<prefix>.mode` and `<prefix>.locale`.
+
+* Nothing saved yet: the mode follows the operating system (`prefers-color-scheme`) and keeps following it until the user picks one; the locale is the first preferred browser language with built-in texts, else English.
+* A value is saved only when it changes, so an untouched setting keeps following the system.
+* Without storage (private browsing) the values last for the session.
 
 ## 5. Icons
 

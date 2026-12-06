@@ -145,7 +145,7 @@ pub fn Wizard(
 
     view! {
         <div class=class_fn style=style_fn>
-            <nav class="op-wizard-header" aria-label="Steps">
+            <nav class="op-wizard-header" aria-label=ui_text(None::<String>.into(), "wizard.steps", "Steps")>
                 {steps.into_iter().enumerate().map(|(idx, step)| {
                     let is_active = Signal::derive(move || current.get() == idx);
                     let is_done = Signal::derive(move || current.get() > idx);

@@ -246,9 +246,9 @@ pub mod prelude {
         provide_motion_settings, resolve_transition, use_presence,
     };
     pub use crate::core::{
-        ActionResult, AsyncAction, ButtonVariant, ControlState, Metric, ScopedSlot, Slot, UiIcons,
-        UiStrings, du, root_class, root_style, sleep_ms, tu, ui_icon, ui_text,
-        use_pending_indicator,
+        ActionResult, AsyncAction, ButtonVariant, ControlState, Locale, Metric, ScopedSlot, Slot,
+        UiIcons, UiLocale, UiPreferences, UiStrings, du, root_class, root_style, sleep_ms, tu,
+        ui_icon, ui_text, use_locale, use_pending_indicator, use_ui_preferences,
     };
     pub use operator_ui_tokens::{dim, icons, motion};
 }

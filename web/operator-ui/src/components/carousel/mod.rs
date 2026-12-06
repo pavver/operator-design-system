@@ -115,7 +115,7 @@ pub fn Carousel(
             class=class_fn
             style=style_fn
             role="region"
-            aria-roledescription="carousel"
+            aria-roledescription=ui_text(None::<String>.into(), "carousel.role", "carousel")
             aria-label=move || carousel_label.get()
             tabindex="0"
             on:keydown=on_keydown
@@ -275,7 +275,7 @@ pub fn CarouselSlide(
             class=class_fn
             style=style_fn
             role="group"
-            aria-roledescription="slide"
+            aria-roledescription=ui_text(None::<String>.into(), "carousel.slide-role", "slide")
         >
             {children()}
         </div>

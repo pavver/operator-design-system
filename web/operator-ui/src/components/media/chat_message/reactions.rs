@@ -2,6 +2,7 @@
 
 use crate::components::chat_message::types::MessageReaction;
 use crate::components::primitives::Icon;
+use crate::core::ui_text;
 use crate::core::{root_class, root_style};
 use leptos::prelude::*;
 use operator_ui_tokens::dim;
@@ -53,7 +54,7 @@ pub fn ReactionsRow(
                     type="button"
                     class="op-reaction-add-btn"
                     on:click=move |_| cb.run(())
-                    aria-label="Add reaction"
+                    aria-label=ui_text(None::<String>.into(), "chat-message.add-reaction", "Add reaction")
                 >
                     <Icon icon=icons::ADD size=dim::ICON_XSMALL />
                 </button>

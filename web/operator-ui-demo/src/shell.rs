@@ -1,6 +1,6 @@
 //! Shared documentation navigation and top bar.
 
-use crate::i18n::{Lang, lang, select_language, t};
+use crate::i18n::{Lang, lang, t};
 use crate::nav::NAV;
 use crate::routing::Route;
 use crate::{REPO_URL, VERSION, docs};
@@ -131,7 +131,7 @@ pub fn TopBar(dark: RwSignal<bool>, menu_open: RwSignal<bool>) -> impl IntoView 
                     languages=Signal::derive(crate::i18n::supported_languages)
                     on_select=Callback::new(move |code: String| {
                         if let Some(l) = Lang::from_code(&code) {
-                            select_language(language, l);
+                            language.set(l);
                         }
                     })
                     height=8.0

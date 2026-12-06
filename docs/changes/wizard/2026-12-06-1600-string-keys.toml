@@ -1,0 +1,11 @@
+date = "2026-12-06T16:00:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "Hard-coded accessible texts now go through string keys (`wizard.steps`) and are translated with the locale."
+check = "Switch the demo to Ukrainian and inspect the component: its accessible names are in Ukrainian."
+
+[uk]
+summary = "Захардкоджені доступні тексти тепер проходять через ключі рядків (`wizard.steps`) і перекладаються разом із мовою."
+check = "Перемкніть демо українською й перевірте компонент: його доступні назви українською."

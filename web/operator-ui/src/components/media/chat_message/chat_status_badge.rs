@@ -3,6 +3,7 @@
 use crate::components::chat_message::delivery_status::DeliveryStatusView;
 use crate::components::chat_message::types::DeliveryStatus;
 use crate::components::primitives::ProgressIndicator;
+use crate::core::ui_text;
 use crate::core::{root_class, root_style};
 use leptos::prelude::*;
 
@@ -56,7 +57,7 @@ pub fn ChatStatusBadge(
                                     "@".to_string()
                                 };
                                 view! {
-                                    <span class="op-chat-badge-mention" role="status" aria-label="Mentioned">
+                                    <span class="op-chat-badge-mention" role="status" aria-label=ui_text(None::<String>.into(), "chat-message.mentioned", "Mentioned")>
                                         {mention_text}
                                     </span>
                                 }
@@ -90,12 +91,12 @@ pub fn ChatStatusBadge(
                     />
                 }.into_any(),
                 ChatStatus::Pinned => view! {
-                    <span class="op-chat-status-pinned" role="status" aria-label="Pinned">
+                    <span class="op-chat-status-pinned" role="status" aria-label=ui_text(None::<String>.into(), "chat-message.pinned", "Pinned")>
                         <span class="op-chat-pin-mark">"📌"</span>
                     </span>
                 }.into_any(),
                 ChatStatus::Muted => view! {
-                    <span class="op-chat-status-muted" role="status" aria-label="Muted">
+                    <span class="op-chat-status-muted" role="status" aria-label=ui_text(None::<String>.into(), "chat-message.muted", "Muted")>
                         <span class="op-chat-mute-mark">"🔕"</span>
                     </span>
                 }.into_any(),

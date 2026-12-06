@@ -71,6 +71,7 @@ Do not confuse with the numeric [Stepper](stepper.md) component, which handles `
 | `wizard.next` | `Next` | Text for the forward navigation button. |
 | `wizard.back` | `Back` | Text for the backward navigation button. |
 | `wizard.finish` | `Finish` | Text for the final completion button. |
+| `wizard.steps` | `Steps` | Accessible name of the step header. |
 | `wizard.loading` | `Processing` | Pending state message. |
 | `wizard.success` | `Completed` | Success state message. |
 | `wizard.error` | `Error` | Error state message. |

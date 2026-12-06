@@ -79,7 +79,7 @@ pub fn root_style(
 /// Lookup of translated component strings, provided by [`ThemeRoot`](crate::core::ThemeRoot).
 ///
 /// The callback receives a key such as `"search-field.clear"` and returns the text for the current
-/// language, or `None` to keep the English default. Read the language from a signal inside the
+/// language, or `None` to keep the built-in text of the active locale. Read the language from a signal inside the
 /// callback so every string follows a language switch.
 #[derive(Clone, Copy)]
 pub struct UiStrings(pub Callback<&'static str, Option<String>>);
@@ -91,16 +91,19 @@ pub struct UiStrings(pub Callback<&'static str, Option<String>>);
 #[derive(Clone, Copy)]
 pub struct UiIcons(pub Callback<&'static str, Option<Icon>>);
 
-/// A component string: the caller's prop, else the app's translation for `key`, else `default`.
+/// A component string: the caller's prop, else the app's translation for `key`, else the built-in
+/// text of the active [`Locale`](crate::core::Locale), else the English `default`.
 pub fn ui_text(
     prop: MaybeProp<String>,
     key: &'static str,
     default: &'static str,
 ) -> Signal<String> {
     let strings = use_context::<UiStrings>();
+    let locale = crate::core::use_locale();
     Signal::derive(move || {
         prop.get()
             .or_else(|| strings.and_then(|s| s.0.try_run(key).flatten()))
+            .or_else(|| locale.get().text(key).map(str::to_string))
             .unwrap_or_else(|| default.to_string())
     })
 }

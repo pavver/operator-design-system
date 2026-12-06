@@ -250,6 +250,7 @@ fn stylesheet() -> &'static str {
 pub struct OperatorTheme {
     pub theme: RwSignal<Theme>,
     pub dark: RwSignal<bool>,
+    pub locale: RwSignal<crate::core::Locale>,
 }
 
 impl OperatorTheme {
@@ -258,6 +259,7 @@ impl OperatorTheme {
         use_context::<Self>().unwrap_or_else(|| Self {
             theme: RwSignal::new(Theme::Operator),
             dark: RwSignal::new(true),
+            locale: RwSignal::new(crate::core::Locale::En),
         })
     }
 }
@@ -270,6 +272,10 @@ impl OperatorTheme {
 pub fn ThemeRoot(
     #[prop(optional)] theme: Option<RwSignal<Theme>>,
     #[prop(optional)] dark: Option<RwSignal<bool>>,
+    /// Language of built-in component strings; nested roots inherit the outer one when unset.
+    /// Use [`use_ui_preferences`](crate::core::use_ui_preferences) to keep it across reloads.
+    #[prop(optional)]
+    locale: Option<RwSignal<crate::core::Locale>>,
     #[prop(optional, into)] class: String,
     /// Translations of component strings; nested roots inherit the outer lookup when unset.
     #[prop(optional, into)]
@@ -297,7 +303,13 @@ pub fn ThemeRoot(
                 .map(|p| p.dark)
                 .unwrap_or_else(|| RwSignal::new(true))
         }),
+        locale: locale.unwrap_or_else(|| {
+            parent
+                .map(|p| p.locale)
+                .unwrap_or_else(|| RwSignal::new(crate::core::Locale::En))
+        }),
     };
+    provide_context(crate::core::UiLocale(ctx.locale.into()));
     provide_context(ctx);
     let host = NodeRef::<leptos::html::Div>::new();
     provide_context(crate::core::overlay::OverlayHost(host));
@@ -307,6 +319,7 @@ pub fn ThemeRoot(
             class=format!("op-root {class}")
             data-op-theme=move || ctx.theme.get().id()
             data-op-mode=move || if ctx.dark.get() { "dark" } else { "light" }
+            lang=move || ctx.locale.get().code()
         >
             {inject.then(|| view! { <style>{stylesheet()}</style> })}
             {children()}
