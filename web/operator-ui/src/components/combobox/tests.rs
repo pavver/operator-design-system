@@ -47,6 +47,59 @@ fn filtering_matches_label_or_value_and_drops_empty_sections() {
     assert!(filter_rows(&opts(), "zzz").is_empty());
 }
 
+fn values(rows: &[ComboRow]) -> Vec<String> {
+    rows.iter().map(ComboRow::key).collect()
+}
+
+#[test]
+fn options_starting_with_the_query_come_first() {
+    let options: Vec<ComboOption> = ["Apparent power", "Power", "Reactive power", "Power factor"]
+        .map(ComboOption::from)
+        .to_vec();
+    assert_eq!(
+        values(&filter_rows(&options, "pow")),
+        ["Power", "Power factor", "Apparent power", "Reactive power"]
+    );
+    // Without a query the caller's order stays.
+    assert_eq!(values(&filter_rows(&options, ""))[0], "Apparent power");
+}
+
+#[test]
+fn ranking_keeps_sections_together() {
+    let options = vec![
+        ComboOption::new("a").label("Wall lamp").section("Home"),
+        ComboOption::new("b").label("Lamp").section("Garden"),
+        ComboOption::new("c").label("Old lamp").section("Garden"),
+        ComboOption::new("lamp.d").label("Torch").section("Shed"),
+    ];
+    assert_eq!(
+        values(&filter_rows(&options, "LAMP")),
+        [
+            "\u{1}Garden",
+            "b",
+            "c",
+            "\u{1}Shed",
+            "lamp.d",
+            "\u{1}Home",
+            "a"
+        ]
+    );
+}
+
+#[test]
+fn keywords_are_searched_and_an_equal_one_ranks_high() {
+    let options = vec![
+        ComboOption::new("energy").keywords(["kWh", "watt hour"]),
+        ComboOption::new("power").keywords(["W", "kW"]),
+        ComboOption::new("ratio")
+            .label("Percentage")
+            .keywords(["%"]),
+    ];
+    assert_eq!(values(&filter_rows(&options, "kw")), ["power", "energy"]);
+    assert_eq!(values(&filter_rows(&options, "%")), ["ratio"]);
+    assert!(find_exact(&options, "%").is_none());
+}
+
 #[test]
 fn step_wraps_and_survives_empty_lists() {
     assert_eq!(step(0, 3, -1), 2);

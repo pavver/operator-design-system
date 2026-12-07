@@ -1,0 +1,13 @@
+date = "2026-12-07T17:50:00Z"
+status = "draft"
+kind = "breaking"
+
+[en]
+summary = "`options` accepts `DropdownOption`s with a value and a label, and signals, so translated names no longer have to be the committed values."
+check = "In Values with labels choose an option and switch the page language: the field and list texts change, the value stays."
+migration = "Plain string lists still work; write `vec![\"One\"]` instead of `vec![\"One\".into()]` and bind an empty list to a `Vec<DropdownOption>` variable, because the element type is no longer fixed. The `option` slot receives a `DropdownOption`; use `text()` for its text."
+
+[uk]
+summary = "`options` приймає `DropdownOption` зі значенням і підписом, а також сигнали, тож перекладені назви більше не мусять бути зафіксованими значеннями."
+check = "У прикладі зі значеннями й підписами виберіть варіант і перемкніть мову сторінки: тексти поля й списку змінюються, значення лишається."
+migration = "Звичайні списки рядків працюють і далі; пишіть `vec![\"One\"]` замість `vec![\"One\".into()]`, а порожній список винесіть у змінну типу `Vec<DropdownOption>`, бо тип елемента більше не фіксований. Слот `option` отримує `DropdownOption`; його текст повертає `text()`."

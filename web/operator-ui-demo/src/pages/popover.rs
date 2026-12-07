@@ -41,7 +41,7 @@ pub fn popover() -> AnyView {
                 </div>
                 <DropdownMenu
                     label="Camera"
-                    options=vec!["Gate North".into(), "Gate South".into(), "Parking".into(), "Lobby".into()]
+                    options=vec!["Gate North", "Gate South", "Parking", "Lobby"]
                     selected=camera
                 />
             </div>

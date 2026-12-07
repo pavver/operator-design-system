@@ -53,6 +53,7 @@ pub fn ukrainian(key: &str) -> Option<&'static str> {
         "Wrapped, no header" => "З перенесенням рядків, без заголовка",
         "Template field" => "Поле шаблону",
         "Pick from a list" => "Вибір зі списку",
+        "Values with labels" => "Значення з підписами",
         "Large list" => "Великий список",
         "Rich options" => "Варіанти з додатковим вмістом",
         "At the pointer" => "Біля вказівника",

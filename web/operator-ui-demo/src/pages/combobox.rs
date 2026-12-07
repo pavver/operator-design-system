@@ -29,11 +29,16 @@ pub fn combobox() -> AnyView {
             .section("Lights"),
         ComboOption::new("sensor.outdoor")
             .label("Outdoor temperature")
+            .keywords(["weather", "погода"])
             .detail("°C")
             .section("Sensors"),
         ComboOption::new("sensor.power")
             .label("Battery power")
             .detail("W")
+            .section("Sensors"),
+        ComboOption::new("sensor.power_factor")
+            .label("Power factor")
+            .detail("%")
             .section("Sensors"),
     ];
     let popup = RwSignal::new(false);
@@ -49,7 +54,7 @@ pub fn combobox() -> AnyView {
             .section("Text"),
     ];
     view! {
-        <Example title="Pick from a list" note="Type to filter, use the arrow keys and Enter. Unknown text reverts on blur." block=true>
+        <Example title="Pick from a list" note="Focus selects the text: type to replace it and filter, or press an arrow key to continue it. Unknown text reverts on blur." block=true>
             <div class="demo-grid-2">
                 <Combobox
                     label="Camera"
@@ -70,7 +75,7 @@ pub fn combobox() -> AnyView {
         <Example title="Large list" note="20 000 options; the list renders only the visible window." block=true>
             <Combobox label="Entity" options=entities selected=entity placeholder="sensor.probe_…"/>
         </Example>
-        <Example title="Rich options" note="Sections, icons and details; the field shows the label, the value is the entity id." block=true>
+        <Example title="Rich options" note="Sections, icons and details; the field shows the label, the value is the entity id. Type pow: Power factor comes before Battery power. Type weather: a keyword finds Outdoor temperature." block=true>
             <div class="demo-grid-2">
                 <Combobox label="Device" options=devices selected=device on_select=Callback::new(move |v: String| b.log(format!("[UI] device={v}")))/>
                 <Combobox

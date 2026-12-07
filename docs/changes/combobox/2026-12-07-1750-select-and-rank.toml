@@ -1,0 +1,11 @@
+date = "2026-12-07T17:50:00Z"
+status = "draft"
+kind = "feature"
+
+[en]
+summary = "Focus selects the whole text, so typing replaces the value at once and an arrow key continues it. Filtered options are ranked: labels that start with the typed text come first, then equal keywords, then values that start with it, then other matches; sections stay together. `ComboOption::keywords` adds hidden search words."
+check = "Click the Camera field and type: the old text is replaced. Click it again after leaving, press Arrow Right and type: the text continues. Pick an option and type again without leaving the field. In Rich options type pow: Power factor is above Battery power; type weather: Outdoor temperature is found."
+
+[uk]
+summary = "Фокус виділяє весь текст, тож введення одразу замінює значення, а стрілка дає його продовжити. Відфільтровані опції впорядковано: спершу мітки, що починаються з введеного тексту, потім рівні ключові слова, потім значення з таким початком, далі інші збіги; секції не розриваються. `ComboOption::keywords` додає приховані слова для пошуку."
+check = "Клацніть поле Camera й друкуйте: старий текст замінюється. Вийдіть, клацніть знову, натисніть стрілку вправо й друкуйте: текст продовжується. Виберіть опцію й друкуйте далі, не виходячи з поля. У прикладі з додатковим вмістом введіть pow: Power factor стоїть над Battery power; введіть weather: знайдеться Outdoor temperature."

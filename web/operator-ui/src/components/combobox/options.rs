@@ -15,6 +15,8 @@ pub struct ComboOption {
     pub icon: Option<IconData>,
     /// Section header; consecutive options with the same section are grouped under one header.
     pub section: Option<String>,
+    /// Hidden search words: synonyms, symbols, other languages.
+    pub keywords: Vec<String>,
 }
 
 impl ComboOption {
@@ -25,6 +27,7 @@ impl ComboOption {
             detail: None,
             icon: None,
             section: None,
+            keywords: Vec::new(),
         }
     }
 
@@ -48,6 +51,11 @@ impl ComboOption {
         self
     }
 
+    pub fn keywords(mut self, keywords: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.keywords = keywords.into_iter().map(Into::into).collect();
+        self
+    }
+
     /// The text shown for the option.
     pub fn text(&self) -> &str {
         if self.label.is_empty() {
@@ -57,11 +65,16 @@ impl ComboOption {
         }
     }
 
-    /// Case-insensitive match of an already lowercased query against the text or the value.
+    /// Case-insensitive match of an already lowercased query against the text, the value or a
+    /// keyword.
     pub fn matches(&self, lower_query: &str) -> bool {
         lower_query.is_empty()
             || self.text().to_lowercase().contains(lower_query)
             || self.value.to_lowercase().contains(lower_query)
+            || self
+                .keywords
+                .iter()
+                .any(|k| k.to_lowercase().contains(lower_query))
     }
 }
 
@@ -140,12 +153,50 @@ impl ComboRow {
     }
 }
 
-/// Rows for `query`: matching options in their order, with a header before each new section.
+/// How well an option matches a lowercased query; lower is better.
+fn match_rank(option: &ComboOption, lower_query: &str) -> u8 {
+    if option.text().to_lowercase().starts_with(lower_query) {
+        0
+    } else if option
+        .keywords
+        .iter()
+        .any(|k| k.to_lowercase() == lower_query)
+    {
+        1
+    } else if option.value.to_lowercase().starts_with(lower_query) {
+        2
+    } else {
+        3
+    }
+}
+
+/// Matching options, best matches first: labels that start with the query, then keywords equal
+/// to it, then values that start with it, then the rest. A section stays together and moves as far up as its best option; otherwise the
+/// caller's order is kept.
+fn ranked<'a>(options: &'a [ComboOption], lower_query: &str) -> Vec<&'a ComboOption> {
+    let matching = options.iter().filter(|o| o.matches(lower_query));
+    if lower_query.is_empty() {
+        return matching.collect();
+    }
+    let ranked: Vec<(u8, &ComboOption)> =
+        matching.map(|o| (match_rank(o, lower_query), o)).collect();
+    let mut groups: Vec<Vec<(u8, &ComboOption)>> = ranked
+        .chunk_by(|a, b| a.1.section == b.1.section)
+        .map(<[_]>::to_vec)
+        .collect();
+    for group in &mut groups {
+        group.sort_by_key(|(rank, _)| *rank);
+    }
+    groups.sort_by_key(|group| group.first().map(|(rank, _)| *rank));
+    groups.into_iter().flatten().map(|(_, o)| o).collect()
+}
+
+/// Rows for `query`: matching options, best matches first, with a header before each new section.
 pub fn filter_rows(options: &[ComboOption], query: &str) -> Vec<ComboRow> {
     let q = query.to_lowercase();
     let mut rows = Vec::new();
     let mut section: Option<&str> = None;
-    for (pos, option) in options.iter().filter(|o| o.matches(&q)).enumerate() {
+    for (pos, option) in ranked(options, &q).into_iter().enumerate() {
         let current = option.section.as_deref();
         if current != section {
             if let Some(name) = current {

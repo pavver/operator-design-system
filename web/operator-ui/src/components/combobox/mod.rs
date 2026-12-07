@@ -19,7 +19,7 @@ use crate::components::primitives::Icon;
 use crate::core::{
     ControlState, Metric, ScopedSlot, Slot, field_state, root_class, root_style, ui_icon, ui_text,
 };
-use input::ComboboxInput;
+use input::{ComboboxInput, select_when_focused};
 use leptos::prelude::*;
 pub(crate) use list::ComboList;
 use operator_ui_tokens::dim;
@@ -196,6 +196,7 @@ pub fn Combobox(
         reveal_active(true);
     };
 
+    let input_ref = NodeRef::<leptos::html::Input>::new();
     let commit_value = move |value: String| {
         if blocked() {
             return;
@@ -204,6 +205,7 @@ pub fn Combobox(
         selected.set(value.clone());
         open.set(false);
         filtering.set(false);
+        select_when_focused(input_ref);
         if let Some(cb) = on_select {
             cb.run(value);
         }
@@ -287,6 +289,7 @@ pub fn Combobox(
                     trailing=true pending_run=true
                 >
                     <ComboboxInput
+                        input_ref=input_ref
                         query=query
                         open=open
                         active=active

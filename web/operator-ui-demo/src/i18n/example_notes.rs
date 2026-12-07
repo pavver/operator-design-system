@@ -100,14 +100,17 @@ pub fn ukrainian(key: &str) -> Option<&'static str> {
         "Custom typography, gutter, completion rows and diagnostic help; type {{ to open completion." => {
             "Власна типографіка, поле номерів рядків, рядки доповнення та діагностичні підказки; введіть {{, щоб відкрити доповнення."
         }
-        "Type to filter, use the arrow keys and Enter. Unknown text reverts on blur." => {
-            "Вводьте текст для фільтрування, використовуйте стрілки та Enter. Невідомий текст скидається після втрати фокуса."
+        "Focus selects the text: type to replace it and filter, or press an arrow key to continue it. Unknown text reverts on blur." => {
+            "Фокус виділяє текст: введіть новий для заміни й фільтрування або натисніть стрілку, щоб продовжити наявний. Невідомий текст скидається після втрати фокуса."
         }
         "20 000 options; the list renders only the visible window." => {
             "20 000 варіантів; список відображає лише видиму частину."
         }
-        "Sections, icons and details; the field shows the label, the value is the entity id." => {
-            "Розділи, піктограми та деталі; поле показує підпис, а значенням є ідентифікатор сутності."
+        "Sections, icons and details; the field shows the label, the value is the entity id. Type pow: Power factor comes before Battery power. Type weather: a keyword finds Outdoor temperature." => {
+            "Розділи, піктограми та деталі; поле показує підпис, а значенням є ідентифікатор сутності. Введіть pow: Power factor стоїть перед Battery power. Введіть weather: ключове слово знаходить Outdoor temperature."
+        }
+        "The list and the field show the label, the value is a stable id; the labels follow the language." => {
+            "Список і поле показують підпис, а значенням є сталий ідентифікатор; підписи змінюються разом із мовою."
         }
         "Right-click the area: ComboboxPopup opens at the pointer with the search focused (quick add, wire menus)." => {
             "Клацніть область правою кнопкою: ComboboxPopup відкриється біля вказівника з фокусом у пошуку — для швидкого додавання та меню з’єднань."

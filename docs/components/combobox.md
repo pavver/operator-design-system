@@ -21,6 +21,9 @@ It is a [DropdownMenu](dropdown-menu.md) that can be searched by typing.
 * The option list grows out of the field or the point it opens at and shrinks back when it closes (`grow`, `150 ms`, see [Motion](../foundations/motion.md#transitions)); the transition family is `combobox`.
 * Scrolling the page or another container outside the list closes it; scrolling inside it, or inside its own field, does not.
 * Focus, a click on the field, or Arrow Down opens the list with all options, whatever text is in the field.
+* Getting focus selects the whole text, with the keyboard or with a press: typing replaces it, and Arrow Left or Right drops the selection to continue the text.
+  The text is selected again after an option is chosen or Escape restores the value while the field keeps focus.
+  A further click places the caret as usual.
 * A press on the `prepend` content (such as a flag) or on the arrow focuses the text and opens the list, or closes it when it is open; buttons and links the caller places there keep their own presses.
 * On opening, the selected option is active and scrolled to the middle of the list.
   With nothing selected, the first option that contains the field text is active instead, or the first option.
@@ -46,9 +49,12 @@ An option is a plain string or a `ComboOption`:
 | `detail` | Secondary text at the end of the row in `caption` style, for example a type or a unit. |
 | `icon` | `icon_small` (`4 DU`) icon before the label in `text_secondary`. |
 | `section` | Header above a group; consecutive options with the same section share one header. |
+| `keywords` | Hidden search words: synonyms, symbols, names in other languages. |
 
 * Section headers are list rows of the same height in `caption` style, uppercase `text_secondary`, with a `divider` line above all but the first.
-* Typing matches the label or the value; sections without matches disappear.
+* Typing matches the label, the value or a keyword; sections without matches disappear.
+* Options whose label starts with the typed text come first, then those with a keyword equal to it, then those whose value starts with it, then other matches; equal matches keep their order.
+  A section stays together and moves up with its best match.
 * The options can be a signal, so a list loaded on demand fills in while the list is open.
 
 ## Typed values
@@ -220,9 +226,9 @@ Popup content inherits the resolved `--op-field-*` variables from the field root
 
 The demo page shows these examples:
 
-* **Pick from a list**: Type to filter, use the arrow keys and Enter. Unknown text reverts on blur.
+* **Pick from a list**: Focus selects the text: type to replace it and filter, or press an arrow key to continue it. Unknown text reverts on blur.
 * **Large list**: 20 000 options; the list renders only the visible window.
-* **Rich options**: Sections, icons and details; the field shows the label, the value is the entity id.
+* **Rich options**: Sections, icons and details; the field shows the label, the value is the entity id. Type pow: Power factor comes before Battery power. Type weather: a keyword finds Outdoor temperature.
 * **At the pointer**: Right-click the area: ComboboxPopup opens at the pointer with the search focused (quick add, wire menus).
 * **Customization**.
 * **Empty and label slots**: Type something that matches nothing to see the empty slot.

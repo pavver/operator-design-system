@@ -4,6 +4,7 @@ use crate::components::field::{Field, FieldMetrics, FieldVariant};
 use crate::components::popover::{Placement, Popover, PopoverAnchor};
 use crate::components::primitives::{Icon, ProgressIndicator};
 mod field_list;
+mod options;
 pub(super) mod portal_style;
 use crate::core::glyph::pending_swap;
 use crate::core::{
@@ -13,6 +14,7 @@ use crate::core::{
 pub(crate) use field_list::{FieldList, FieldListHandle};
 use leptos::prelude::*;
 use operator_ui_tokens::{Icon as IconData, dim, icons};
+pub use options::{DropdownOption, DropdownOptions};
 pub(crate) use portal_style::{field_popup_label, field_popup_style};
 
 pub(crate) const CSS: &str = include_str!("dropdown_menu.css");
@@ -23,7 +25,10 @@ pub(crate) const MENU_MAX_HEIGHT: f32 = 50.0;
 /// Rectangular dropdown with a scrollable option list (max 50 DU).
 #[component]
 pub fn DropdownMenu(
-    options: Vec<String>,
+    /// Choices: plain strings or [`DropdownOption`]s, fixed or as a signal.
+    #[prop(into)]
+    options: DropdownOptions,
+    /// Committed value.
     selected: RwSignal<String>,
     #[prop(optional, into)] state: Signal<Option<ControlState>>,
     #[prop(default = true.into(), into)] enabled: Signal<bool>,
@@ -54,7 +59,7 @@ pub fn DropdownMenu(
     #[prop(optional, into)] max_height: MaybeProp<f32>,
     #[prop(optional, into)] option_padding_x: MaybeProp<f32>,
     #[prop(optional, into)] trigger_gap: MaybeProp<f32>,
-    #[prop(optional)] option: Option<ScopedSlot<String>>,
+    #[prop(optional)] option: Option<ScopedSlot<DropdownOption>>,
     #[prop(optional, into)] empty: Slot,
     #[prop(optional, into)] before_options: Slot,
     #[prop(optional, into)] after_options: Slot,
@@ -116,7 +121,7 @@ pub fn DropdownMenu(
         }
     });
 
-    let options = StoredValue::new(options);
+    let options = options.0;
     let list = FieldListHandle::new();
     let anchor_ref = NodeRef::<leptos::html::Div>::new();
     let anchor = anchor_signal(anchor_ref);
@@ -126,8 +131,9 @@ pub fn DropdownMenu(
     // Opening scrolls the selected option into the middle of the list.
     Effect::new(move |_| {
         if expanded.get()
-            && let Some(index) =
-                options.with_value(|o| o.iter().position(|v| selected.with_untracked(|s| s == v)))
+            && let Some(index) = options.with_untracked(|o| {
+                selected.with_untracked(|s| o.iter().position(|v| v.value == *s))
+            })
         {
             list.reveal(index, true);
         }
@@ -170,7 +176,7 @@ pub fn DropdownMenu(
                         }
                     }
                 >
-                    <span class="op-dropdown-value">{move || selected.get()}</span>
+                    <span class="op-dropdown-value">{move || options.with(|o| selected.with(|s| options::shown_text(o, s)))}</span>
                     {pending_swap(
                         phase,
                         move || view! {
@@ -191,19 +197,22 @@ pub fn DropdownMenu(
                     <div class="op-dropdown-list" style=move || popup_style.get()>
                         {header.run()}
                         {before_options.run()}
-                        {options.with_value(Vec::is_empty).then(|| empty.run())}
+                        {
+                            let empty = empty.clone();
+                            move || options.with(Vec::is_empty).then(|| empty.run())
+                        }
                         <FieldList
-                            items=Signal::derive(move || options.get_value())
+                            items=options
                             handle=list
-                            key=|option: &String| option.clone()
+                            key=|option: &DropdownOption| (option.value.clone(), option.label.clone())
                             let:row
                         >
                             {
                                 let option = row.1;
-                                let value = option.clone();
+                                let value = option.value.clone();
                                 let is_selected = {
-                                    let option = option.clone();
-                                    move || selected.with(|s| *s == option)
+                                    let value = value.clone();
+                                    move || selected.with(|s| *s == value)
                                 };
                                 view! {
                                     <button
@@ -221,7 +230,7 @@ pub fn DropdownMenu(
                                             expanded.set(false);
                                         }
                                     >
-                                        {match option_slot { Some(slot) => slot.run(option), None => option.into_any() }}
+                                        {match option_slot { Some(slot) => slot.run(option), None => option.text().to_string().into_any() }}
                                     </button>
                                 }
                             }

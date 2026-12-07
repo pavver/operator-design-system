@@ -40,12 +40,22 @@ Selection field that opens a list of options directly below it.
 
 | Property | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `options` | list of strings | required | The options. |
-| `selected` | read-write string | required | The current option. |
+| `options` | list of strings or `DropdownOption`s, fixed or a signal | required | The options; see below. |
+| `selected` | read-write string | required | The value of the current option. |
 | `state` | `ControlState?` | none | External state override. |
 | `enabled` | bool | `true` | Interactivity. |
 | `label` | string | none | Label above the field. |
-| `on_select` | callback `(String)` | none | Called after a choice. |
+| `on_select` | callback `(String)` | none | Called with the value after a choice. |
+
+A `DropdownOption` separates the value from its text, for example a stable id from a translated name:
+
+| Field | Description |
+| :--- | :--- |
+| `value` | Committed value. |
+| `label` | Text in the list and in the field; the value when empty. |
+
+* A selected value that is not among the options is shown as it is.
+* Options given as a signal update the list and the field text, for example on a language switch.
 
 ### Customization API
 
@@ -79,7 +89,7 @@ Labels are visible above the box; use `aria_label` for an accessible name alone.
 | `max_height` | `number` | unset | DropdownMenu | Metric override; see below. |
 | `option_padding_x` | `number` | unset | DropdownMenu | Metric override; see below. |
 | `trigger_gap` | `number` | unset | DropdownMenu | Metric override; see below. |
-| `option` | `Option<ScopedSlot<String>>` | none | DropdownMenu | Scoped option content: ComboOption for Combobox, String for DropdownMenu. |
+| `option` | `Option<ScopedSlot<DropdownOption>>` | none | DropdownMenu | Scoped option content: ComboOption for Combobox, DropdownOption for DropdownMenu. |
 | `empty` | `slot` | none | DropdownMenu | Replaces the empty list message. |
 | `before_options` | `slot` | none | DropdownMenu | Before the option rows. |
 | `after_options` | `slot` | none | DropdownMenu | After the option rows. |
@@ -128,7 +138,7 @@ All text-like inputs provide the same six field slots.
 | `after` | Outside the box after it. |
 | `label_slot` | Replaces the visible label. |
 | `hint_slot` | Replaces the hint and error line. |
-| `option` | Scoped option content: ComboOption for Combobox, String for DropdownMenu. |
+| `option` | Scoped option content: ComboOption for Combobox, DropdownOption for DropdownMenu. |
 | `empty` | Replaces the empty list message. |
 | `before_options` | Before the option rows. |
 | `after_options` | After the option rows. |
@@ -156,6 +166,7 @@ Popup content inherits the resolved `--op-field-*` variables from the field root
 The demo page shows these examples:
 
 * **Variants**.
+* **Values with labels**: The list and the field show the label, the value is a stable id; the labels follow the language.
 * **Customization**.
 * **Field slots, hint and error**: Inner icon and text slots, outer slots, label and hint slots, borderless, a hint and an error.
 * **List slots and metrics**: Open the lists: header, before and after options, the empty slot, and every metric at a non-default value.

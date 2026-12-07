@@ -124,7 +124,7 @@ pub fn SimBar() -> impl IntoView {
                 </div>
                 <div class="docs-sim-latency">
                     <DropdownMenu
-                        options=vec!["150 ms".into(), "600 ms".into(), "1200 ms".into(), "3000 ms".into(), "8000 ms".into()]
+                        options=vec!["150 ms", "600 ms", "1200 ms", "3000 ms", "8000 ms"]
                         selected=latency
                     />
                 </div>

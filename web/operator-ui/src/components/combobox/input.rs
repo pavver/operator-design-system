@@ -21,8 +21,21 @@ pub fn handle_combobox_key(key: &str) -> Option<ComboKeyAction> {
     }
 }
 
+/// Selects the field text once the new value is rendered, if the field still has focus, so typing
+/// replaces the value.
+pub(super) fn select_when_focused(input_ref: NodeRef<leptos::html::Input>) {
+    request_animation_frame(move || {
+        if let Some(input) = input_ref.try_get_untracked().flatten()
+            && input.matches(":focus").unwrap_or(false)
+        {
+            input.select();
+        }
+    });
+}
+
 #[component]
 pub fn ComboboxInput(
+    input_ref: NodeRef<leptos::html::Input>,
     query: RwSignal<String>,
     open: RwSignal<bool>,
     active: RwSignal<usize>,
@@ -40,7 +53,11 @@ pub fn ComboboxInput(
     shown_text: Callback<(), String>,
     blocked: Signal<bool>,
 ) -> impl IntoView {
+    // The press that focuses the field places the caret after `focus`, so the text is selected
+    // again on its click, unless the user dragged a selection of their own.
+    let just_focused = StoredValue::new(false);
     let on_keydown = move |ev: ev::KeyboardEvent| {
+        just_focused.set_value(false);
         if blocked.get() {
             return;
         }
@@ -77,12 +94,14 @@ pub fn ComboboxInput(
                 open.set(false);
                 filtering.set(false);
                 query.set(shown_text.run(()));
+                select_when_focused(input_ref);
             }
         }
     };
 
     view! {
         <input
+            node_ref=input_ref
             class="op-field-input"
             role="combobox"
             aria-label=move || accessible_name.get()
@@ -102,9 +121,22 @@ pub fn ComboboxInput(
             }
             on:focus=move |_| {
                 focused.set(true);
+                just_focused.set_value(true);
+                if let Some(input) = input_ref.get_untracked() {
+                    input.select();
+                }
                 on_open_list.run(());
             }
-            on:click=move |_| on_open_list.run(())
+            on:click=move |_| {
+                if just_focused.get_value()
+                    && let Some(input) = input_ref.get_untracked()
+                    && input.selection_start().ok() == input.selection_end().ok()
+                {
+                    input.select();
+                }
+                just_focused.set_value(false);
+                on_open_list.run(());
+            }
             on:blur=move |_| {
                 focused.set(false);
                 on_settle.run(());
