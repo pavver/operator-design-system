@@ -1,0 +1,11 @@
+date = "2026-12-07T17:15:00Z"
+status = "draft"
+kind = "fix"
+
+[en]
+summary = "Removing a focused control that has a tooltip, such as an IconButton that replaces itself on click, no longer stops the app with a disposed-value panic."
+check = "Click an IconButton whose action removes it from the page: the rest of the page keeps responding and the console has no panic."
+
+[uk]
+summary = "Видалення сфокусованого елемента з підказкою, наприклад IconButton, яка після натискання замінює себе іншим вмістом, більше не зупиняє застосунок панікою через звільнене значення."
+check = "Натисніть IconButton, дія якої прибирає її зі сторінки: решта сторінки й далі реагує, а в консолі немає паніки."

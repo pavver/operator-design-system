@@ -85,9 +85,16 @@ impl JobToken {
     }
 
     /// Starts a new job and returns its id; previous jobs become stale.
+    ///
+    /// Safe after the owner is disposed: removing a focused element fires `focusout` on it, so
+    /// handlers may still run. The returned id is then never current.
     pub fn next(&self) -> u64 {
-        self.0.update_value(|v| *v += 1);
-        self.0.get_value()
+        self.0
+            .try_update_value(|v| {
+                *v += 1;
+                *v
+            })
+            .unwrap_or_default()
     }
 
     pub fn is_current(&self, id: u64) -> bool {
@@ -218,4 +225,31 @@ pub async fn copy_text(text: String) -> ActionResult {
 #[cfg(any(feature = "code-block", feature = "property-list"))]
 pub(crate) fn copy_action(text: Signal<String>) -> AsyncAction {
     AsyncAction::new(move |()| copy_text(text.get_untracked()))
+}
+
+#[cfg(test)]
+mod job_token_tests {
+    use super::*;
+
+    #[test]
+    fn test_next_makes_previous_jobs_stale() {
+        let owner = Owner::new();
+        owner.with(|| {
+            let job = JobToken::new();
+            let first = job.next();
+            assert!(job.is_current(first));
+            let second = job.next();
+            assert!(!job.is_current(first));
+            assert!(job.is_current(second));
+        });
+    }
+
+    #[test]
+    fn test_next_after_dispose_does_not_panic() {
+        let owner = Owner::new();
+        let job = owner.with(JobToken::new);
+        owner.cleanup();
+        let id = job.next();
+        assert!(!job.is_current(id));
+    }
 }
