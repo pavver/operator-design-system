@@ -27,6 +27,8 @@ full = [
     "field",
     "icon-button",
     "kbd",
+    "menu",
+    "popover",
     "segmented-control",
     "slider",
     "switch",
@@ -45,6 +47,8 @@ dialog = ["action-button", "icon-button"]
 field = []
 icon-button = ["tooltip"]
 kbd = []
+menu = ["icon-button", "popover"]
+popover = []
 segmented-control = []
 slider = []
 switch = []

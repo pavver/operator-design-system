@@ -3,6 +3,7 @@
 mod buttons;
 mod fields;
 mod layers;
+mod menus;
 mod sliders;
 mod toggles;
 
@@ -22,6 +23,8 @@ pub enum Page {
     Checkbox,
     Toast,
     Dialog,
+    Popover,
+    Menu,
     Kbd,
     ThemeToggle,
     Field,
@@ -31,7 +34,7 @@ pub enum Page {
 }
 
 impl Page {
-    pub const ALL: [Page; 15] = [
+    pub const ALL: [Page; 17] = [
         Page::Buttons,
         Page::IconButtons,
         Page::ButtonGroup,
@@ -41,6 +44,8 @@ impl Page {
         Page::Checkbox,
         Page::Toast,
         Page::Dialog,
+        Page::Popover,
+        Page::Menu,
         Page::Kbd,
         Page::ThemeToggle,
         Page::Field,
@@ -60,6 +65,8 @@ impl Page {
             Page::Checkbox => "AsyncCheckbox",
             Page::Toast => "Toast",
             Page::Dialog => "Dialog",
+            Page::Popover => "Popover",
+            Page::Menu => "Menu",
             Page::Kbd => "Kbd",
             Page::ThemeToggle => "ThemeToggle",
             Page::Field => "Field",
@@ -80,6 +87,7 @@ pub struct Values {
     pub dialog_destructive: bool,
     pub dark_toggle: bool,
     pub forms: fields::FormValues,
+    pub menus: menus::MenuValues,
     pub sliders: sliders::SliderValues,
 }
 
@@ -107,6 +115,8 @@ pub fn show(
         Page::Checkbox => toggles::checkboxes(ui, values, backend),
         Page::Toast => layers::toasts(ui, toasts, backend),
         Page::Dialog => layers::dialogs(ui, values, backend),
+        Page::Popover => menus::popovers(ui, &mut values.menus),
+        Page::Menu => menus::menus(ui, &mut values.menus),
         Page::Kbd => layers::kbd(ui),
         Page::ThemeToggle => toggles::theme_toggle(ui, values),
         Page::Field => fields::field(ui, &mut values.forms),

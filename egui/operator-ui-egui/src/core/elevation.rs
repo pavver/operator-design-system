@@ -4,7 +4,7 @@
 use std::f32::consts::FRAC_PI_2;
 
 use egui::epaint::{Mesh, Vertex, WHITE_UV};
-use egui::{Color32, Painter, Pos2, Rect, Stroke, StrokeKind, vec2};
+use egui::{Color32, Painter, Pos2, Rect, Shape, Stroke, StrokeKind, vec2};
 
 use super::palette::{Palette, tint};
 use super::units::{BORDER, du};
@@ -72,9 +72,14 @@ pub fn shadow_mesh(rect: Rect, width: f32, color: Color32, strength: f32) -> Mes
     mesh
 }
 
+/// The raised shadow of a layer occupying `rect`, `blur` DU wide, as a [`Shape`].
+pub fn raised_shadow_shape(rect: Rect, blur: f32, palette: &Palette) -> Shape {
+    Shape::mesh(shadow_mesh(rect, du(blur), palette.shadow, EDGE_STRENGTH))
+}
+
 /// Paints the raised shadow of a layer occupying `rect`, `blur` DU wide (default `raised_shadow`).
 pub fn paint_raised_shadow(painter: &Painter, rect: Rect, blur: f32, palette: &Palette) {
-    painter.add(shadow_mesh(rect, du(blur), palette.shadow, EDGE_STRENGTH));
+    painter.add(raised_shadow_shape(rect, blur, palette));
 }
 
 /// Paints the `0.25 DU` `accent` outline of a raised layer.

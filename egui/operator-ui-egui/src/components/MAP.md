@@ -10,7 +10,9 @@ Each module declares `SYNCED_TO`, the last change of its history it implements.
 - `field/` - Field: the shell of text-like inputs with label, slots, hint and error
 - `icon_button/` - IconButton: the square icon button with a tooltip
 - `kbd/` - Kbd: keyboard keys and shortcuts
+- `menu/` - Menu, MenuButton and ContextMenu: floating command lists and submenus
 - `mod.rs` - the feature-gated module list
+- `popover/` - Popover: the floating layer with viewport placement, transitions and dismissal
 - `slider/` - Slider: a track and a thumb with steps, a tooltip and an async commit
 - `segmented_control/` - SegmentedControl: one choice of a few segments, with async select
 - `switch/` - AsyncSwitch: an on and off switch that commits after its action succeeds

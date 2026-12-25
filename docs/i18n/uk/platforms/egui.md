@@ -74,7 +74,7 @@ TextField приймає значення як `&mut String`; NumberField при
 | `full` | Усі портовані компоненти (за замовчуванням). |
 | `<component>` | Один компонент і компоненти, які він використовує, з тими самими назвами, що й у вебі, наприклад `action-button` або `toast`. |
 
-Портовані компоненти: `action-button`, `button-group`, `checkbox`, `dialog`, `field`, `icon-button`, `kbd`, `segmented-control`, `slider`, `switch`, `text-field`, `theme-toggle`, `toast`, `tooltip`, `value-fields`.
+Портовані компоненти: `action-button`, `button-group`, `checkbox`, `dialog`, `field`, `icon-button`, `kbd`, `menu`, `popover`, `segmented-control`, `slider`, `switch`, `text-field`, `theme-toggle`, `toast`, `tooltip`, `value-fields`.
 Можливість `value-fields` поки що містить лише ParsedField і NumberField; поля з вибором цієї родини ще не портовані, хоча її `SYNCED_TO` вказує на останню зміну родини.
 Спільні примітиви в `core` збираються завжди, крім частин для кнопок і перемикачів, які приходять разом із компонентами, що їх використовують.
 
@@ -130,6 +130,13 @@ scripts/egui-sync-status.py
   Переходи `enter` і `exit` залежать лише від режиму руху; властивостей переходу для окремого сповіщення немає.
 * Dialog: прапорцем `open` володіє той, хто викликає; діалог скидає його, коли закривається сам.
   Слотів `header` і `footer` немає.
+* Popover: прапорцем `open` володіє той, хто викликає; шар скидає його при закритті.
+  Він малюється в `egui::Area` (`Order::Foreground`, або `Order::Tooltip` для `passive`) без окремого хоста накладок.
+  Перевизначення переходів рівня застосунку за `family` не реалізовані; `enter` і `exit` приймають `Transition` напряму й підкоряються `Theme::motion`.
+* Menu: `Menu::show`, `MenuButton::show` і `ContextMenu::show` повертають `Option<String>` з ідентифікатором обраної команди замість зворотного виклику `on_select`.
+  `ContextMenu` відкривається правим кліком (`secondary_clicked`); egui не має вбудованого довгого натискання на сенсорному екрані.
+  `MenuButton` показує `ControlState::Selected`, поки меню відкрите, без атрибутів `aria-haspopup` і `aria-expanded`, яких немає в `WidgetInfo` egui.
+  Межі ширини меню (від `45 DU` до `80 DU`) взяті зі специфікації без токенів.
 * Сегмент очікування та пульсація результату малюються штрихами egui всередині меж; капсула Switch має власний шлях сегмента.
 * Field: видимий підпис має власний вузол доступності; TextField і NumberField дають своєму полю введення підпис як назву, а елемент керування, переданий у `Field::show`, називає себе сам.
   Зовнішній слот, вищий за рамку, не робить рядок вищим: рядок має висоту рамки.

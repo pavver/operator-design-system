@@ -43,5 +43,11 @@ pub mod slider;
 #[cfg(feature = "kbd")]
 pub mod kbd;
 
+#[cfg(feature = "popover")]
+pub mod popover;
+
+#[cfg(feature = "menu")]
+pub mod menu;
+
 #[cfg(feature = "theme-toggle")]
 pub mod theme_toggle;

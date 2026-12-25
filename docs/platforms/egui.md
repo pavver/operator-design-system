@@ -74,7 +74,7 @@ It commits on Enter or when focus leaves, rolls invalid text back with an error 
 | `full` | Every ported component (default). |
 | `<component>` | One component and the components it uses, named as on the web, for example `action-button` or `toast`. |
 
-Ported components: `action-button`, `button-group`, `checkbox`, `dialog`, `field`, `icon-button`, `kbd`, `segmented-control`, `slider`, `switch`, `text-field`, `theme-toggle`, `toast`, `tooltip`, `value-fields`.
+Ported components: `action-button`, `button-group`, `checkbox`, `dialog`, `field`, `icon-button`, `kbd`, `menu`, `popover`, `segmented-control`, `slider`, `switch`, `text-field`, `theme-toggle`, `toast`, `tooltip`, `value-fields`.
 The `value-fields` feature holds ParsedField and NumberField so far; the pickers of that family are not ported yet, although its `SYNCED_TO` names the latest change of the family.
 The shared primitives in `core` are always built, except the button and toggle parts, which come with the components that use them.
 
@@ -130,6 +130,13 @@ A change file describes a change of the component itself and starts a review of 
   `enter` and `exit` transitions follow the motion mode only; per-toast transition props are missing.
 * Dialog: the caller owns the `open` flag; the dialog clears it when it closes itself.
   `header` and `footer` slots are missing.
+* Popover: the caller owns the `open` flag; the layer clears it when dismissed.
+  It renders in an `egui::Area` (`Order::Foreground`, or `Order::Tooltip` when `passive`) without a separate overlay host.
+  Application-level `family` transition overrides are not implemented; `enter` and `exit` accept a `Transition` directly and follow `Theme::motion`.
+* Menu: `Menu::show`, `MenuButton::show` and `ContextMenu::show` return `Option<String>` with the chosen command id instead of taking an `on_select` callback.
+  `ContextMenu` opens on right-click (`secondary_clicked`); egui has no built-in touch long press.
+  `MenuButton` shows `ControlState::Selected` while open without `aria-haspopup` or `aria-expanded` attributes, which egui's `WidgetInfo` does not carry.
+  The menu width bounds (`45 DU` to `80 DU`) come from the specification without tokens.
 * The pending segment and the result pulse are drawn as egui strokes inside the bounds; the capsule of the Switch has its own segment path.
 * Field: the visible label is an accessibility node of its own; TextField and NumberField give their input the label as its name, while a control passed to `Field::show` names itself.
   An outer slot taller than the box does not make the row taller: the row is as high as the box.
