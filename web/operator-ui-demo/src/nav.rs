@@ -6,6 +6,7 @@ pub const NAV: &[(&str, &[&str])] = &[
         "Getting started",
         &[
             "platforms/web",
+            "platforms/egui",
             "tokens",
             "porting",
             "releasing",

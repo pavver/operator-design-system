@@ -125,7 +125,7 @@ Specifications live in [docs/components](docs/components).
 | [Units: DU and TU](docs/foundations/units.md) | [Tokens and code generation](docs/tokens.md) |
 | [Color](docs/foundations/color.md) | [Porting to a new platform](docs/porting.md) |
 | [Typography](docs/foundations/typography.md) | [Releasing](docs/releasing.md) |
-| [Iconography](docs/foundations/iconography.md) | |
+| [Iconography](docs/foundations/iconography.md) | [egui](docs/platforms/egui.md) |
 | [Motion](docs/foundations/motion.md) | |
 | [States and async feedback](docs/foundations/states.md) | |
 
