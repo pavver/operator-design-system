@@ -50,5 +50,6 @@ For every component, check each item in dark and light mode:
 
 ## 5. Status Tracking
 
-Record the platform implementation as a change in the component history described in [releasing.md](releasing.md#component-change-history).
-The documentation site shows each component's status from that history.
+The component history described in [releasing.md](releasing.md#component-change-history) records changes of the component itself; the documentation site shows each component's status from it.
+A platform implementation may instead track how far it follows that history on its own side, without adding change files.
+The egui platform does this: each component module declares `SYNCED_TO`, the last change it implements, and `scripts/egui-sync-status.py` lists the newer changes; see [egui](platforms/egui.md#keeping-up-with-the-specifications).
