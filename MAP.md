@@ -6,7 +6,7 @@ Not here: applications that use the libraries.
 
 - `.tasks/` - shared task templates and one-off scripts that migrated the change history
 - `crates/operator-ui-tokens/` - the design tokens as Rust constants, shared by every Rust library
-- `assets/` - brand images and screenshots used by the README and the site
+- `assets/` - brand images, screenshots, and the Cascadia Code font shared by the web site and the egui library
 - `docs/` - the specifications, foundations and change history, in Markdown
 - `egui/` - the egui implementation: the component library and its gallery
 - `scripts/` - checks and release helpers run by hand and in CI

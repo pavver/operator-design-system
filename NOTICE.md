@@ -2,8 +2,8 @@
 
 ## Cascadia Code
 
-[web/operator-ui-demo/assets/fonts/CascadiaCode.ttf](web/operator-ui-demo/assets/fonts/CascadiaCode.ttf) is the unmodified Cascadia Code font by Microsoft.
-It is licensed under the SIL Open Font License 1.1, see [CascadiaCode-OFL.txt](web/operator-ui-demo/assets/fonts/CascadiaCode-OFL.txt).
+[assets/fonts/CascadiaCode.ttf](assets/fonts/CascadiaCode.ttf) is the unmodified Cascadia Code font by Microsoft.
+It is licensed under the SIL Open Font License 1.1, see [CascadiaCode-OFL.txt](assets/fonts/CascadiaCode-OFL.txt).
 The font is not covered by the MIT or Apache-2.0 license of this repository.
 
 ## Icons

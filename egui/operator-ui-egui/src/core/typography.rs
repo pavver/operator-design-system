@@ -8,8 +8,7 @@ use operator_ui_tokens::{TypeStyle, typography as t};
 use super::units::{Metric, tu};
 
 /// Cascadia Code, unmodified (SIL Open Font License 1.1).
-pub const CASCADIA_CODE: &[u8] =
-    include_bytes!("../../../../web/operator-ui-demo/assets/fonts/CascadiaCode.ttf");
+pub const CASCADIA_CODE: &[u8] = include_bytes!("../../../../assets/fonts/CascadiaCode.ttf");
 
 /// The weights in use besides the regular one of a style.
 pub const REGULAR: u16 = 400;
