@@ -8,6 +8,7 @@ repository.workspace = true
 
 [dependencies]
 egui = { workspace = true, features = ["default_fonts"] }
+log.workspace = true
 operator-ui-tokens.workspace = true
 resvg.workspace = true
 
@@ -23,13 +24,17 @@ full = [
     "button-group",
     "checkbox",
     "dialog",
+    "field",
     "icon-button",
     "kbd",
     "segmented-control",
+    "slider",
     "switch",
+    "text-field",
     "theme-toggle",
     "toast",
     "tooltip",
+    "value-fields",
 ]
 
 # Component features. Each lists the component features it uses, as on the web.
@@ -37,13 +42,17 @@ action-button = []
 button-group = []
 checkbox = []
 dialog = ["action-button", "icon-button"]
+field = []
 icon-button = ["tooltip"]
 kbd = []
 segmented-control = []
+slider = []
 switch = []
+text-field = ["action-button", "field"]
 theme-toggle = []
 toast = ["icon-button"]
 tooltip = []
+value-fields = ["field"]
 
 [lints.rust]
 dead_code = "deny"

@@ -9,7 +9,7 @@ use crate::core::action::Outcome;
 use crate::core::border::paint_focus_ring;
 use crate::core::button::{
     Body, ButtonCommon, ButtonProps, Driven, accessible_name, drive, flash_icon, hover_cursor,
-    paint_body, paint_button_border, result_icon,
+    paint_body, paint_button_border,
 };
 use crate::core::group::GroupScope;
 use crate::core::icon::{Icon, paint_icon};
@@ -54,6 +54,7 @@ pub struct ActionButton<'a> {
     metrics: ButtonMetrics,
     success_icon: Option<Icon>,
     error_icon: Option<Icon>,
+    width_range: Option<(f32, f32)>,
 }
 
 impl<'a> ButtonProps<'a> for ActionButton<'a> {
@@ -73,6 +74,7 @@ impl<'a> ActionButton<'a> {
             metrics: ButtonMetrics::default(),
             success_icon: None,
             error_icon: None,
+            width_range: None,
         }
     }
 
@@ -100,6 +102,13 @@ impl<'a> ActionButton<'a> {
     pub fn result_icons(mut self, success: Icon, error: Icon) -> Self {
         self.success_icon = Some(success);
         self.error_icon = Some(error);
+        self
+    }
+
+    /// Keeps the width between `min` and `max` points, as the save button of a text field does.
+    #[cfg(feature = "text-field")]
+    pub(crate) fn width_range(mut self, min: f32, max: f32) -> Self {
+        self.width_range = Some((min, max.max(min)));
         self
     }
 
@@ -153,7 +162,7 @@ impl<'a> ActionButton<'a> {
                 Outcome::Success => self.success_icon,
                 Outcome::Error => self.error_icon,
             };
-            let icon = result_icon(&theme, "action-button", outcome, custom);
+            let icon = theme.result_icon("action-button", outcome, custom);
             paint_icon(ui, icon, rect.center(), layout.icon_size, body.content);
         } else {
             self.paint_content(surface, &layout, &look, &body, handoff);
@@ -191,6 +200,9 @@ impl<'a> ActionButton<'a> {
         let width = scope
             .and_then(|scope| scope.width)
             .unwrap_or((content + 2.0 * du(m.padding_x.or(dim::MARGIN_SCREEN))).ceil());
+        let width = self
+            .width_range
+            .map_or(width, |(min, max)| width.clamp(min, max));
         let height = scope
             .and_then(|scope| scope.height)
             .unwrap_or(du(m.height.or(dim::ROW_STANDARD)))

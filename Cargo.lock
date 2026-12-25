@@ -2942,6 +2942,7 @@ version = "0.6.0"
 dependencies = [
  "egui",
  "egui_kittest",
+ "log",
  "operator-ui-tokens",
  "resvg",
 ]

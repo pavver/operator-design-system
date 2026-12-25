@@ -2,27 +2,8 @@
 
 use egui::{CursorIcon, Response};
 
-use crate::core::action::Outcome;
-use crate::core::icon::{Icon, icons};
 use crate::core::state::{ControlState, Look};
 use crate::core::theme::Theme;
-
-/// The icon of `outcome` for the component whose strings start with `prefix`: the prop, then
-/// the icon lookup, then a check or a cross.
-pub fn result_icon(theme: &Theme, prefix: &str, outcome: Outcome, prop: Option<Icon>) -> Icon {
-    match outcome {
-        Outcome::Success => theme.icon(
-            prop,
-            &format!("{prefix}.success"),
-            Icon::system(&icons::CHECK),
-        ),
-        Outcome::Error => theme.icon(
-            prop,
-            &format!("{prefix}.error"),
-            Icon::system(&icons::CLOSE),
-        ),
-    }
-}
 
 /// The accessible name: `idle`, or the loading, success or error string while the button
 /// shows that state.
@@ -47,6 +28,7 @@ pub fn hover_cursor(response: Response, enabled: bool, look: &Look) -> Response 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::core::action::Outcome;
 
     #[test]
     fn the_name_follows_the_state() {

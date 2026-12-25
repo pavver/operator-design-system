@@ -118,14 +118,21 @@ fn texture(ctx: &Context, icon: Icon, pixels: u32) -> Option<TextureHandle> {
         return found;
     }
     // The SVG was checked when the icon was made, so only a size past what a pixmap can hold
-    // fails here, and an icon that large is not drawn.
+    // fails here, and an icon that large is not drawn. The failure is cached under its key, so
+    // it is logged once.
     let made = match rasterize(&icon.svg(), pixels, pixels) {
         Ok(image) => Some(ctx.load_texture(
             format!("icon {} {pixels}", icon.name()),
             image,
             TextureOptions::LINEAR,
         )),
-        Err(_) => None,
+        Err(error) => {
+            log::warn!(
+                "icon `{}` at {pixels} px is not drawn: {error}",
+                icon.name()
+            );
+            None
+        }
     };
     ctx.data_mut(|data| {
         data.get_temp_mut_or_default::<Textures>(textures_id())
@@ -151,6 +158,18 @@ pub fn paint_icon(ui: &Ui, icon: Icon, center: Pos2, size: f32, color: Color32) 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::core::test_log;
+
+    #[test]
+    fn an_icon_too_large_to_draw_is_logged_once() {
+        test_log::install();
+        let ctx = Context::default();
+        let icon = Icon::system(&icons::LOCK);
+        let pixels = 600_000_000;
+        assert!(texture(&ctx, icon, pixels).is_none());
+        assert!(texture(&ctx, icon, pixels).is_none());
+        assert_eq!(test_log::count("icon `lock` at 600000000 px"), 1);
+    }
 
     #[test]
     fn the_icons_the_components_use_draw_something() {

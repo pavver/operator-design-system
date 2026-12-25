@@ -5,7 +5,8 @@ use std::sync::Arc;
 
 use egui::{Context, Id, RichText};
 
-use super::icon::Icon;
+use super::action::Outcome;
+use super::icon::{Icon, icons};
 use super::motion::MotionMode;
 use super::palette::{DARK, LIGHT, Palette};
 use super::strings::Locale;
@@ -92,6 +93,16 @@ impl Theme {
             .unwrap_or(default)
     }
 
+    /// The icon of `outcome` for the component whose keys start with `prefix`: the prop, then
+    /// the icon lookup, then a check or a cross.
+    pub fn result_icon(&self, prefix: &str, outcome: Outcome, prop: Option<Icon>) -> Icon {
+        let (key, default) = match outcome {
+            Outcome::Success => ("success", &icons::CHECK),
+            Outcome::Error => ("error", &icons::CLOSE),
+        };
+        self.icon(prop, &format!("{prefix}.{key}"), Icon::system(default))
+    }
+
     /// Text in `style` and `color` at this theme's text scale.
     pub fn rich(
         &self,
@@ -106,7 +117,6 @@ impl Theme {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::core::icon::icons;
 
     #[test]
     fn a_string_resolves_prop_then_lookup_then_locale_then_english() {
@@ -131,6 +141,18 @@ mod tests {
         theme.icons = Some(Arc::new(|_| Some(Icon::system(&icons::REMOVE))));
         assert_eq!(theme.icon(None, "dialog.close", close).name(), "remove");
         assert_eq!(theme.icon(Some(close), "dialog.close", close), close);
+    }
+
+    #[test]
+    fn a_result_icon_is_a_check_or_a_cross_unless_replaced() {
+        let theme = Theme::default();
+        assert_eq!(
+            theme.result_icon("x", Outcome::Success, None).name(),
+            "check"
+        );
+        assert_eq!(theme.result_icon("x", Outcome::Error, None).name(), "close");
+        let own = Icon::system(&icons::INFO);
+        assert_eq!(theme.result_icon("x", Outcome::Error, Some(own)), own);
     }
 
     #[test]

@@ -1,7 +1,9 @@
 //! The gallery pages: one per component, each showing its variants and states.
 
 mod buttons;
+mod fields;
 mod layers;
+mod sliders;
 mod toggles;
 
 use eframe::egui::{RichText, Ui};
@@ -22,10 +24,14 @@ pub enum Page {
     Dialog,
     Kbd,
     ThemeToggle,
+    Field,
+    TextField,
+    NumberField,
+    Slider,
 }
 
 impl Page {
-    pub const ALL: [Page; 11] = [
+    pub const ALL: [Page; 15] = [
         Page::Buttons,
         Page::IconButtons,
         Page::ButtonGroup,
@@ -37,6 +43,10 @@ impl Page {
         Page::Dialog,
         Page::Kbd,
         Page::ThemeToggle,
+        Page::Field,
+        Page::TextField,
+        Page::NumberField,
+        Page::Slider,
     ];
 
     pub const fn title(self) -> &'static str {
@@ -52,6 +62,10 @@ impl Page {
             Page::Dialog => "Dialog",
             Page::Kbd => "Kbd",
             Page::ThemeToggle => "ThemeToggle",
+            Page::Field => "Field",
+            Page::TextField => "TextField",
+            Page::NumberField => "NumberField",
+            Page::Slider => "Slider",
         }
     }
 }
@@ -65,6 +79,8 @@ pub struct Values {
     pub dialog_open: bool,
     pub dialog_destructive: bool,
     pub dark_toggle: bool,
+    pub forms: fields::FormValues,
+    pub sliders: sliders::SliderValues,
 }
 
 /// An example heading.
@@ -93,5 +109,9 @@ pub fn show(
         Page::Dialog => layers::dialogs(ui, values, backend),
         Page::Kbd => layers::kbd(ui),
         Page::ThemeToggle => toggles::theme_toggle(ui, values),
+        Page::Field => fields::field(ui, &mut values.forms),
+        Page::TextField => fields::text_field(ui, &mut values.forms, backend),
+        Page::NumberField => fields::number_field(ui, &mut values.forms),
+        Page::Slider => sliders::sliders(ui, &mut values.sliders, backend),
     }
 }

@@ -55,14 +55,23 @@ impl Picture {
     /// The picture kept under `key` while `svg` and `pixels` stay the same, else a new one.
     fn cached(ctx: &egui::Context, key: egui::Id, svg: String, pixels: [u32; 2]) -> Self {
         let kept: Option<Picture> = ctx.data(|data| data.get_temp(key));
+        let failed_before = kept
+            .as_ref()
+            .is_some_and(|kept| kept.texture.is_none() && kept.pixels == pixels);
         if let Some(picture) = kept.filter(|kept| kept.svg == svg && kept.pixels == pixels) {
             return picture;
         }
         // The SVG is built here from fixed parts and numbers, so it always parses; only a size
-        // past what a pixmap holds fails, and then nothing is drawn.
+        // past what a pixmap holds fails, and then nothing is drawn. The failure depends on the
+        // size alone, so it is logged once per size.
         let texture = match rasterize(&svg, pixels[0], pixels[1]) {
             Ok(image) => Some(ctx.load_texture("theme toggle", image, TextureOptions::LINEAR)),
-            Err(_) => None,
+            Err(error) => {
+                if !failed_before {
+                    log::warn!("theme toggle at {pixels:?} px is not drawn: {error}");
+                }
+                None
+            }
         };
         Self {
             svg,
@@ -173,6 +182,21 @@ mod tests {
     use egui_kittest::kittest::Queryable;
 
     use super::*;
+    use crate::core::test_log;
+
+    #[test]
+    fn a_picture_too_large_to_draw_is_logged_once_per_size() {
+        test_log::install();
+        let ctx = egui::Context::default();
+        let key = egui::Id::unique("too large");
+        let pixels = [600_000_001, 10];
+        for frame in 0..3 {
+            let picture = Picture::cached(&ctx, key, format!("<svg>{frame}</svg>"), pixels);
+            assert!(picture.texture.is_none());
+            ctx.data_mut(|data| data.insert_temp(key, picture));
+        }
+        assert_eq!(test_log::count("[600000001, 10]"), 1);
+    }
 
     #[test]
     fn the_picture_is_valid_svg_in_both_modes() {

@@ -215,13 +215,35 @@ pub fn along_outline(rect: Rect, start: f32, length: f32) -> Vec<Pos2> {
 
 /// The `0.5 DU` accent ring `0.5 DU` outside a control that has keyboard focus.
 pub fn paint_focus_ring(painter: &Painter, rect: Rect, palette: &Palette) {
-    let ring = rect.expand(du(dim::GAP_MICRO));
-    painter.rect_stroke(
-        ring,
-        0.0,
-        Stroke::new(BORDER_THICK, palette.accent),
-        StrokeKind::Outside,
-    );
+    let ring = Ring {
+        width: BORDER_THICK,
+        gap: du(dim::GAP_MICRO),
+        color: palette.accent,
+    };
+    ring.paint(painter, Bounds::Rect(rect));
+}
+
+/// A focus ring of a given width, gap and colour.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Ring {
+    pub width: f32,
+    /// Space between the control and the ring.
+    pub gap: f32,
+    pub color: Color32,
+}
+
+impl Ring {
+    /// Paints the ring outside `bounds`; a capsule keeps its rounding.
+    pub fn paint(self, painter: &Painter, bounds: impl Into<Bounds>) {
+        let bounds = bounds.into();
+        let radius = match bounds {
+            Bounds::Rect(_) => 0.0,
+            Bounds::Capsule(_) => bounds.radius() + self.gap,
+        };
+        let ring = bounds.rect().expand(self.gap);
+        let stroke = Stroke::new(self.width, self.color);
+        painter.rect_stroke(ring, radius, stroke, StrokeKind::Outside);
+    }
 }
 
 #[cfg(test)]

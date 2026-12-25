@@ -20,6 +20,13 @@ pub enum ControlState {
     Disabled,
 }
 
+impl ControlState {
+    /// Whether a control in this state ignores input: disabled, or waiting on its request.
+    pub const fn blocks_input(self) -> bool {
+        matches!(self, Self::Pending | Self::Disabled)
+    }
+}
+
 /// What a control shows of its request at one moment.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Look {
@@ -233,6 +240,23 @@ impl StateVisual {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_pending_and_disabled_block_input() {
+        let blocking = [ControlState::Pending, ControlState::Disabled];
+        for state in [
+            ControlState::Idle,
+            ControlState::Pressed,
+            ControlState::Focused,
+            ControlState::Selected,
+            ControlState::Pending,
+            ControlState::Success,
+            ControlState::Error,
+            ControlState::Disabled,
+        ] {
+            assert_eq!(state.blocks_input(), blocking.contains(&state), "{state:?}");
+        }
+    }
 
     #[test]
     fn a_result_is_held_then_fades_and_is_gone() {

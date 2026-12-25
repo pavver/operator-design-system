@@ -7,7 +7,7 @@ use crate::components::tooltip::Tooltip;
 use crate::core::border::paint_focus_ring;
 use crate::core::button::{
     Body, ButtonCommon, ButtonProps, Driven, accessible_name, drive, flash_icon, hover_cursor,
-    paint_body, paint_button_border, result_icon,
+    paint_body, paint_button_border,
 };
 use crate::core::group::GroupScope;
 use crate::core::icon::{Icon, paint_icon};
@@ -124,7 +124,7 @@ impl<'a> IconButton<'a> {
             let icon_size = du(self.metrics.icon_size.or(dim::ICON_SMALL));
             let handoff = look.handoff();
             if let Some(outcome) = flash_icon(&look, keep) {
-                let icon = result_icon(&theme, "icon-button", outcome, None);
+                let icon = theme.result_icon("icon-button", outcome, None);
                 paint_icon(ui, icon, rect.center(), icon_size, body.content);
             } else {
                 self.paint_icon(surface, &look, &body, icon_size);

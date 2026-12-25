@@ -28,6 +28,18 @@ pub mod toast;
 #[cfg(feature = "dialog")]
 pub mod dialog;
 
+#[cfg(feature = "field")]
+pub mod field;
+
+#[cfg(feature = "text-field")]
+pub mod text_field;
+
+#[cfg(feature = "value-fields")]
+pub mod value_fields;
+
+#[cfg(feature = "slider")]
+pub mod slider;
+
 #[cfg(feature = "kbd")]
 pub mod kbd;
 

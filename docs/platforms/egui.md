@@ -16,6 +16,7 @@ It also sets the simulated backend: the next result (success, error, or alternat
 ## Usage
 
 Install the font once and apply a theme whenever it changes.
+The library embeds Cascadia Code from [assets/fonts](../../assets/fonts), the same file the web site serves.
 Every component reads the theme from the egui context.
 
 ```rust
@@ -52,6 +53,19 @@ A control that is given an external `ControlState` shows that state instead of i
 
 Checkbox, Switch and SegmentedControl take the value as `&mut`.
 With an action they change it only after success; without one a click changes it at once.
+Slider also takes `&mut f32`: it moves at once and rolls back when the commit fails.
+
+### Fields
+
+Every text-like input is built on the public `Field` shell.
+`Field::new().label(..).show(ui, |ui| control)` lays out the label, the state-bordered box and the hint or error line around any control; the control owns the value.
+The props every field shares (`label`, `hint`, `error`, `variant`, `state`, `enabled`, `metrics` and the six slots) come from the `FieldProps` builder trait, so they read the same on every field.
+A slot is a `Slot`: an icon, a text, or `Slot::ui(|ui| ..)` with any egui content.
+`FieldButton` is the square icon button that built-in field controls use; an application can put it in a slot too.
+
+TextField takes the value as `&mut String`; NumberField takes `&mut Option<f64>`, which is `None` only when `allow_empty` lets the field be empty.
+`ParsedField<T>` is the base of the value fields: a `format` and a `parse` function turn a value into text and back.
+It commits on Enter or when focus leaves, rolls invalid text back with an error pulse, and reports the commit in `ValueResponse::committed`.
 
 ## Cargo Features
 
@@ -60,7 +74,8 @@ With an action they change it only after success; without one a click changes it
 | `full` | Every ported component (default). |
 | `<component>` | One component and the components it uses, named as on the web, for example `action-button` or `toast`. |
 
-Ported components: `action-button`, `button-group`, `checkbox`, `dialog`, `icon-button`, `kbd`, `segmented-control`, `switch`, `theme-toggle`, `toast`, `tooltip`.
+Ported components: `action-button`, `button-group`, `checkbox`, `dialog`, `field`, `icon-button`, `kbd`, `segmented-control`, `slider`, `switch`, `text-field`, `theme-toggle`, `toast`, `tooltip`, `value-fields`.
+The `value-fields` feature holds ParsedField and NumberField so far; the pickers of that family are not ported yet, although its `SYNCED_TO` names the latest change of the family.
 The shared primitives in `core` are always built, except the button and toggle parts, which come with the components that use them.
 
 ## Keeping Up With the Specifications
@@ -83,7 +98,7 @@ It lists, per component, the change files newer than its `SYNCED_TO`, with their
 It fails when a `SYNCED_TO` names a change that does not exist.
 Port the listed changes, then move `SYNCED_TO` to the last one.
 
-The egui implementation does not add files to the change history.
+`SYNCED_TO` and `scripts/egui-sync-status.py` are the official way to track the egui implementation, as [porting](../porting.md#5-status-tracking) allows; the egui implementation does not add files to the change history.
 A change file describes a change of the component itself and starts a review of its web examples; porting a component to egui changes neither.
 
 ## Customization
@@ -98,7 +113,7 @@ A change file describes a change of the component itself and starts a review of 
 
 ## Deviations From the Web Library
 
-* Slots are not ported yet, except `pending_content` of the buttons, which takes a text or an icon.
+* Slots are ported for the fields (`Slot`) and the Slider thumb; the other components have none yet, except `pending_content` of the buttons, which takes a text or an icon.
 * ActionButton and IconButton: link mode opens the URL through `Context::open_url`.
   The accessible name changes to the loading, success or error string while the button shows that state.
 * IconButton always shows its label as the tooltip; a tooltip with another text cannot replace it yet.
@@ -116,6 +131,19 @@ A change file describes a change of the component itself and starts a review of 
 * Dialog: the caller owns the `open` flag; the dialog clears it when it closes itself.
   `header` and `footer` slots are missing.
 * The pending segment and the result pulse are drawn as egui strokes inside the bounds; the capsule of the Switch has its own segment path.
+* Field: the visible label is an accessibility node of its own; TextField and NumberField give their input the label as its name, while a control passed to `Field::show` names itself.
+  An outer slot taller than the box does not make the row taller: the row is as high as the box.
+  Slots at the end of the box are placed by their width from the frame before; a change of that width lays the frame out again.
+  The error pulse of a value field (`1000 ms`) and the lead with which SAVE starts hiding (`100 ms`) come from the specification; they have no token.
+* Values the specifications give with no token are written as numbers where they are used: the SAVE width range (`12 DU` to `30 DU`); the Slider rail inset (`3 DU`), track height (`2 DU`), spinner (`3 DU`) and tooltip offset (`10 DU`); and the Slider fill and tick opacities (`35%`, `70%`, `40%`, `60%`).
+* TextField: the input stays editable while a save runs, as the specification says; the web input turns read-only.
+  The password input reports the password role and an empty value to accessibility.
+* NumberField has no `icon_size` metric for its steppers yet.
+  Invalid input is reported through the accessibility node's invalid flag, since egui's widget info has none.
+* Slider: the `thumb` slot is a closure that paints into the thumb rectangle in the content color.
+  egui has no cancelled pointer gesture; a drag ends with a release and a commit, unless the slider becomes disabled or pending during the drag, which cancels it and restores the committed value.
+  The tooltip is painted in the tooltip layer and has no accessibility node of its own.
+* An icon or ThemeToggle picture too large to rasterize is not drawn; the library reports it once through the `log` crate as a warning.
 * The raised shadow is a mesh of rings that follows the falloff curve of [elevation](../foundations/elevation.md).
 
 ## Tests
@@ -124,5 +152,5 @@ A change file describes a change of the component itself and starts a review of 
 cargo test -p operator-ui-egui -p operator-ui-egui-demo
 ```
 
-Unit tests cover the primitives (job token, request cycle, state visual, segment path, shadow, strings).
+Unit tests cover the primitives (job token, request cycle, state visual, segment path, shadow, strings) and the pure parts of components (number text, save cycle, slider arithmetic).
 Component tests drive real frames through `egui_kittest` and check what the accessibility tree reports.

@@ -5,7 +5,7 @@ mod content;
 mod drive;
 mod paint;
 
-pub use content::{accessible_name, hover_cursor, result_icon};
+pub use content::{accessible_name, hover_cursor};
 pub use drive::{Driven, drive, flash_icon};
 pub use paint::{Body, paint_body, paint_button_border};
 

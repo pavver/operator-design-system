@@ -18,6 +18,8 @@ struct Gallery {
     dark: bool,
     uk: bool,
     applied: Option<(bool, bool)>,
+    /// The height of the top bar in the frame before.
+    bar_height: f32,
     backend: Backend,
     toasts: Toasts,
     values: pages::Values,
@@ -30,6 +32,7 @@ impl Gallery {
             dark: true,
             uk: false,
             applied: None,
+            bar_height: 0.0,
             backend: Backend::default(),
             toasts: Toasts::default(),
             values: pages::Values::default(),
@@ -47,6 +50,15 @@ impl Gallery {
                 },
             );
             self.applied = Some((self.dark, self.uk));
+        }
+    }
+
+    /// A panel clips its contents to the size it had in the frame before, so a top bar that
+    /// changed its height (the first frame, a wrap) is laid out once more at once.
+    fn keep_bar_height(&mut self, ctx: &egui::Context, height: f32) {
+        if height != self.bar_height {
+            self.bar_height = height;
+            ctx.request_discard("the top bar changed its height");
         }
     }
 
@@ -78,11 +90,13 @@ impl Gallery {
     }
 }
 
-impl eframe::App for Gallery {
-    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+impl Gallery {
+    /// One frame of the gallery: the top bar, the page list and the current page.
+    fn frame(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         self.apply_theme(&ctx);
-        Panel::top("top").show(ui, |ui| self.top_bar(ui));
+        let bar = Panel::top("top").show(ui, |ui| self.top_bar(ui));
+        self.keep_bar_height(&ctx, bar.response.rect.height());
         Panel::left("pages").show(ui, |ui| {
             for page in Page::ALL {
                 ui.selectable_value(&mut self.page, page, page.title());
@@ -107,6 +121,12 @@ impl eframe::App for Gallery {
     }
 }
 
+impl eframe::App for Gallery {
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        self.frame(ui);
+    }
+}
+
 fn main() -> eframe::Result {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
@@ -119,7 +139,9 @@ fn main() -> eframe::Result {
         options,
         Box::new(|cc| {
             install_fonts(&cc.egui_ctx);
-            Ok(Box::new(Gallery::new()))
+            let mut gallery = Gallery::new();
+            gallery.apply_theme(&cc.egui_ctx);
+            Ok(Box::new(gallery))
         }),
     )
 }
@@ -132,6 +154,22 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_top_bar_that_changed_its_height_is_laid_out_again() {
+        let mut harness = Harness::new_ui_state(
+            |ui, (gallery, height, discards): &mut (Gallery, f32, usize)| {
+                gallery.keep_bar_height(ui.ctx(), *height);
+                *discards += usize::from(ui.ctx().will_discard());
+            },
+            (Gallery::new(), 41.0, 0),
+        );
+        harness.run_steps(3);
+        assert_eq!(harness.state().2, 1, "only the first height is new");
+        harness.state_mut().1 = 60.0;
+        harness.run_steps(2);
+        assert_eq!(harness.state().2, 2);
+    }
+
+    #[test]
     fn every_page_draws_in_both_modes() {
         for dark in [true, false] {
             for page in Page::ALL {
@@ -142,24 +180,10 @@ mod tests {
                 };
                 let mut harness = Harness::builder()
                     .with_size(egui::vec2(1200.0, 820.0))
-                    .build_ui_state(
-                        |ui, gallery: &mut Gallery| {
-                            gallery.apply_theme(ui.ctx());
-                            gallery.top_bar(ui);
-                            let Gallery {
-                                page,
-                                values,
-                                backend,
-                                toasts,
-                                ..
-                            } = gallery;
-                            pages::show(ui, *page, values, backend, toasts);
-                            toasts.show(ui.ctx());
-                        },
-                        gallery,
-                    );
+                    .build_ui_state(|ui, gallery: &mut Gallery| gallery.frame(ui), gallery);
                 harness.run_steps(3);
-                harness.get_by_label(page.title());
+                let shown = harness.query_all_by_label(page.title()).count();
+                assert!(shown >= 2, "{page:?}: the list entry and the page heading");
             }
         }
     }

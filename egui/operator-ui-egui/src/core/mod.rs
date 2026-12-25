@@ -10,6 +10,7 @@ pub mod button;
 pub mod elevation;
 pub mod group;
 pub mod icon;
+pub mod keys;
 pub mod motion;
 pub mod palette;
 pub mod press;
@@ -18,6 +19,8 @@ pub mod state;
 pub mod strings;
 pub mod style;
 pub mod surface;
+#[cfg(test)]
+pub(crate) mod test_log;
 pub mod text;
 pub mod theme;
 #[cfg(any(feature = "checkbox", feature = "switch"))]
