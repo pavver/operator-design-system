@@ -1,0 +1,35 @@
+//! Components, one module per specification in `docs/components/`, each behind its own feature.
+//! Every module declares `SYNCED_TO`, the change of its history it implements.
+
+#[cfg(feature = "tooltip")]
+pub mod tooltip;
+
+#[cfg(feature = "action-button")]
+pub mod action_button;
+
+#[cfg(feature = "icon-button")]
+pub mod icon_button;
+
+#[cfg(feature = "button-group")]
+pub mod button_group;
+
+#[cfg(feature = "checkbox")]
+pub mod checkbox;
+
+#[cfg(feature = "switch")]
+pub mod switch;
+
+#[cfg(feature = "segmented-control")]
+pub mod segmented_control;
+
+#[cfg(feature = "toast")]
+pub mod toast;
+
+#[cfg(feature = "dialog")]
+pub mod dialog;
+
+#[cfg(feature = "kbd")]
+pub mod kbd;
+
+#[cfg(feature = "theme-toggle")]
+pub mod theme_toggle;

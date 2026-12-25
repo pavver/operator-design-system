@@ -1,0 +1,55 @@
+[package]
+name = "operator-ui-egui"
+description = "Operator UI design system for egui."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+egui = { workspace = true, features = ["default_fonts"] }
+operator-ui-tokens.workspace = true
+resvg.workspace = true
+
+[dev-dependencies]
+egui_kittest.workspace = true
+
+[features]
+default = ["full"]
+
+# Group features: every component ported so far.
+full = [
+    "action-button",
+    "button-group",
+    "checkbox",
+    "dialog",
+    "icon-button",
+    "kbd",
+    "segmented-control",
+    "switch",
+    "theme-toggle",
+    "toast",
+    "tooltip",
+]
+
+# Component features. Each lists the component features it uses, as on the web.
+action-button = []
+button-group = []
+checkbox = []
+dialog = ["action-button", "icon-button"]
+icon-button = ["tooltip"]
+kbd = []
+segmented-control = []
+switch = []
+theme-toggle = []
+toast = ["icon-button"]
+tooltip = []
+
+[lints.rust]
+dead_code = "deny"
+unused_must_use = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
